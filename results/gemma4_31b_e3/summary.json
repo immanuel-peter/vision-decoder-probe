@@ -1,0 +1,97 @@
+{
+  "experiment": "E3",
+  "parent": "gemma4_31b",
+  "model_id": "google/gemma-4-31B-it",
+  "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "stem": "This is a photo of a",
+  "lfinal_layer": 60,
+  "conditions": {
+    "occ_0": {
+      "test_images": 300,
+      "first_token_accuracy": 0.096667,
+      "summed_logprob_accuracy": 0.173333,
+      "probe_projected_accuracy": 0.81,
+      "probe_lfinal_accuracy": 0.785556,
+      "gap_first_minus_probe_lfinal": -0.688889,
+      "gap_first_minus_probe_lfinal_ci95": [
+        -0.74,
+        -0.637778
+      ],
+      "gap_summed_minus_probe_lfinal": -0.612222,
+      "gap_summed_minus_probe_lfinal_ci95": [
+        -0.665556,
+        -0.557778
+      ],
+      "gap_first_minus_probe_projected": -0.713333,
+      "gap_first_minus_probe_projected_ci95": [
+        -0.761111,
+        -0.663333
+      ],
+      "gap_summed_minus_probe_projected": -0.636667,
+      "gap_summed_minus_probe_projected_ci95": [
+        -0.688889,
+        -0.582222
+      ],
+      "scoring_mode": "kv_cached_batched",
+      "seconds": 194.36
+    },
+    "occ_25": {
+      "test_images": 300,
+      "first_token_accuracy": 0.06,
+      "summed_logprob_accuracy": 0.15,
+      "probe_projected_accuracy": 0.566667,
+      "probe_lfinal_accuracy": 0.542222,
+      "gap_first_minus_probe_lfinal": -0.482222,
+      "gap_first_minus_probe_lfinal_ci95": [
+        -0.537778,
+        -0.426667
+      ],
+      "gap_summed_minus_probe_lfinal": -0.392222,
+      "gap_summed_minus_probe_lfinal_ci95": [
+        -0.453333,
+        -0.332222
+      ],
+      "gap_first_minus_probe_projected": -0.506667,
+      "gap_first_minus_probe_projected_ci95": [
+        -0.56,
+        -0.453333
+      ],
+      "gap_summed_minus_probe_projected": -0.416667,
+      "gap_summed_minus_probe_projected_ci95": [
+        -0.474444,
+        -0.356667
+      ],
+      "scoring_mode": "kv_cached_batched",
+      "seconds": 192.4
+    },
+    "occ_50": {
+      "test_images": 300,
+      "first_token_accuracy": 0.053333,
+      "summed_logprob_accuracy": 0.073333,
+      "probe_projected_accuracy": 0.233333,
+      "probe_lfinal_accuracy": 0.191111,
+      "gap_first_minus_probe_lfinal": -0.137778,
+      "gap_first_minus_probe_lfinal_ci95": [
+        -0.182222,
+        -0.094444
+      ],
+      "gap_summed_minus_probe_lfinal": -0.117778,
+      "gap_summed_minus_probe_lfinal_ci95": [
+        -0.161111,
+        -0.074416
+      ],
+      "gap_first_minus_probe_projected": -0.18,
+      "gap_first_minus_probe_projected_ci95": [
+        -0.224444,
+        -0.135556
+      ],
+      "gap_summed_minus_probe_projected": -0.16,
+      "gap_summed_minus_probe_projected_ci95": [
+        -0.205556,
+        -0.113333
+      ],
+      "scoring_mode": "kv_cached_batched",
+      "seconds": 192.74
+    }
+  }
+}
