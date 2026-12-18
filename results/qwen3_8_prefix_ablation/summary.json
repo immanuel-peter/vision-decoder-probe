@@ -1,0 +1,201 @@
+{
+  "experiment": "prefix_ablation",
+  "parent": "qwen3_8",
+  "layers": [
+    16,
+    32,
+    48,
+    64
+  ],
+  "prefixes": {
+    "empty": {
+      "prefix_text": "",
+      "prefix_token_ids": []
+    },
+    "default_user": {
+      "prefix_text": "<|im_start|>user\n",
+      "prefix_token_ids": [
+        248045,
+        846,
+        198
+      ]
+    },
+    "system_user": {
+      "prefix_text": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n",
+      "prefix_token_ids": [
+        248045,
+        8678,
+        198,
+        2523,
+        513,
+        264,
+        10631,
+        17313,
+        13,
+        248046,
+        198,
+        248045,
+        846,
+        198
+      ]
+    }
+  },
+  "results": {
+    "in100_2k": {
+      "L16": {
+        "empty": 0.853333,
+        "default_user": 0.855556,
+        "system_user": 0.861111,
+        "empty_minus_default": {
+          "delta": -0.002222,
+          "ci95": [
+            -0.02,
+            0.016667
+          ]
+        },
+        "system_user_minus_default": {
+          "delta": 0.005556,
+          "ci95": [
+            -0.008889,
+            0.021111
+          ]
+        }
+      },
+      "L32": {
+        "empty": 0.882222,
+        "default_user": 0.878889,
+        "system_user": 0.877778,
+        "empty_minus_default": {
+          "delta": 0.003333,
+          "ci95": [
+            -0.012222,
+            0.02
+          ]
+        },
+        "system_user_minus_default": {
+          "delta": -0.001111,
+          "ci95": [
+            -0.015556,
+            0.013333
+          ]
+        }
+      },
+      "L48": {
+        "empty": 0.874444,
+        "default_user": 0.875556,
+        "system_user": 0.848889,
+        "empty_minus_default": {
+          "delta": -0.001111,
+          "ci95": [
+            -0.02,
+            0.017778
+          ]
+        },
+        "system_user_minus_default": {
+          "delta": -0.026667,
+          "ci95": [
+            -0.044444,
+            -0.01
+          ]
+        }
+      },
+      "L64": {
+        "empty": 0.872222,
+        "default_user": 0.89,
+        "system_user": 0.883333,
+        "empty_minus_default": {
+          "delta": -0.017778,
+          "ci95": [
+            -0.04,
+            0.003333
+          ]
+        },
+        "system_user_minus_default": {
+          "delta": -0.006667,
+          "ci95": [
+            -0.018889,
+            0.005556
+          ]
+        }
+      }
+    },
+    "navi": {
+      "L16": {
+        "empty": 0.39115,
+        "default_user": 0.39144,
+        "system_user": 0.39123,
+        "empty_minus_default": {
+          "delta": -0.00029,
+          "ci95": [
+            -0.000843,
+            0.000274
+          ]
+        },
+        "system_user_minus_default": {
+          "delta": -0.000209,
+          "ci95": [
+            -0.000634,
+            0.000217
+          ]
+        }
+      },
+      "L32": {
+        "empty": 0.392692,
+        "default_user": 0.39464,
+        "system_user": 0.394795,
+        "empty_minus_default": {
+          "delta": -0.001948,
+          "ci95": [
+            -0.002948,
+            -0.000997
+          ]
+        },
+        "system_user_minus_default": {
+          "delta": 0.000156,
+          "ci95": [
+            -0.000361,
+            0.000691
+          ]
+        }
+      },
+      "L48": {
+        "empty": 0.337149,
+        "default_user": 0.354981,
+        "system_user": 0.355963,
+        "empty_minus_default": {
+          "delta": -0.017833,
+          "ci95": [
+            -0.021037,
+            -0.014653
+          ]
+        },
+        "system_user_minus_default": {
+          "delta": 0.000981,
+          "ci95": [
+            -0.000189,
+            0.002171
+          ]
+        }
+      },
+      "L64": {
+        "empty": 0.301919,
+        "default_user": 0.323847,
+        "system_user": 0.323797,
+        "empty_minus_default": {
+          "delta": -0.021929,
+          "ci95": [
+            -0.025834,
+            -0.0181
+          ]
+        },
+        "system_user_minus_default": {
+          "delta": -5e-05,
+          "ci95": [
+            -0.001906,
+            0.001796
+          ]
+        }
+      }
+    }
+  }
+}

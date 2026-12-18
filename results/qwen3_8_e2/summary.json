@@ -1,0 +1,600 @@
+{
+  "experiment": "E2",
+  "parent": "qwen3_8",
+  "model_id": "Qwen/Qwen3.8-27B",
+  "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+  "num_layers": 64,
+  "layer_indices": [
+    8,
+    16,
+    24,
+    32,
+    40,
+    48,
+    56,
+    64
+  ],
+  "resolution": 448,
+  "batch_size": 4,
+  "datasets": {
+    "navi": {
+      "dataset": "navi",
+      "metric": "recall_2cm",
+      "pairs": 555,
+      "ab_seconds": 272.51,
+      "ba_seconds": 270.76,
+      "layers": [
+        {
+          "layer_index": 8,
+          "relative_depth": 0.125,
+          "two_ctx": 0.389246,
+          "one_ctx_ab": 0.387795,
+          "one_ctx_ba": 0.385938,
+          "gain_ab": -0.001451,
+          "gain_ab_ci95": [
+            -0.002362,
+            -0.000548
+          ],
+          "gain_ba": -0.003308,
+          "gain_ba_ci95": [
+            -0.00423,
+            -0.002394
+          ],
+          "swap_diff_ab_minus_ba": 0.001857,
+          "swap_diff_ci95": [
+            0.000452,
+            0.003256
+          ],
+          "pairs": 555
+        },
+        {
+          "layer_index": 16,
+          "relative_depth": 0.25,
+          "two_ctx": 0.39144,
+          "one_ctx_ab": 0.388139,
+          "one_ctx_ba": 0.381499,
+          "gain_ab": -0.003301,
+          "gain_ab_ci95": [
+            -0.004473,
+            -0.00212
+          ],
+          "gain_ba": -0.009941,
+          "gain_ba_ci95": [
+            -0.01145,
+            -0.00843
+          ],
+          "swap_diff_ab_minus_ba": 0.00664,
+          "swap_diff_ci95": [
+            0.004877,
+            0.008451
+          ],
+          "pairs": 555
+        },
+        {
+          "layer_index": 24,
+          "relative_depth": 0.375,
+          "two_ctx": 0.392172,
+          "one_ctx_ab": 0.387785,
+          "one_ctx_ba": 0.376747,
+          "gain_ab": -0.004387,
+          "gain_ab_ci95": [
+            -0.006242,
+            -0.002525
+          ],
+          "gain_ba": -0.015424,
+          "gain_ba_ci95": [
+            -0.017569,
+            -0.013296
+          ],
+          "swap_diff_ab_minus_ba": 0.011037,
+          "swap_diff_ci95": [
+            0.008277,
+            0.013779
+          ],
+          "pairs": 555
+        },
+        {
+          "layer_index": 32,
+          "relative_depth": 0.5,
+          "two_ctx": 0.39464,
+          "one_ctx_ab": 0.382747,
+          "one_ctx_ba": 0.369516,
+          "gain_ab": -0.011893,
+          "gain_ab_ci95": [
+            -0.014677,
+            -0.00914
+          ],
+          "gain_ba": -0.025124,
+          "gain_ba_ci95": [
+            -0.028232,
+            -0.022047
+          ],
+          "swap_diff_ab_minus_ba": 0.01323,
+          "swap_diff_ci95": [
+            0.009955,
+            0.016598
+          ],
+          "pairs": 555
+        },
+        {
+          "layer_index": 40,
+          "relative_depth": 0.625,
+          "two_ctx": 0.374175,
+          "one_ctx_ab": 0.365076,
+          "one_ctx_ba": 0.339633,
+          "gain_ab": -0.009099,
+          "gain_ab_ci95": [
+            -0.012825,
+            -0.005273
+          ],
+          "gain_ba": -0.034542,
+          "gain_ba_ci95": [
+            -0.038889,
+            -0.030077
+          ],
+          "swap_diff_ab_minus_ba": 0.025442,
+          "swap_diff_ci95": [
+            0.02061,
+            0.030219
+          ],
+          "pairs": 555
+        },
+        {
+          "layer_index": 48,
+          "relative_depth": 0.75,
+          "two_ctx": 0.354981,
+          "one_ctx_ab": 0.341226,
+          "one_ctx_ba": 0.326238,
+          "gain_ab": -0.013755,
+          "gain_ab_ci95": [
+            -0.017796,
+            -0.009789
+          ],
+          "gain_ba": -0.028744,
+          "gain_ba_ci95": [
+            -0.033193,
+            -0.024364
+          ],
+          "swap_diff_ab_minus_ba": 0.014989,
+          "swap_diff_ci95": [
+            0.010524,
+            0.019449
+          ],
+          "pairs": 555
+        },
+        {
+          "layer_index": 56,
+          "relative_depth": 0.875,
+          "two_ctx": 0.327247,
+          "one_ctx_ab": 0.310336,
+          "one_ctx_ba": 0.30392,
+          "gain_ab": -0.016911,
+          "gain_ab_ci95": [
+            -0.021364,
+            -0.012586
+          ],
+          "gain_ba": -0.023327,
+          "gain_ba_ci95": [
+            -0.027614,
+            -0.01917
+          ],
+          "swap_diff_ab_minus_ba": 0.006417,
+          "swap_diff_ci95": [
+            0.002275,
+            0.010598
+          ],
+          "pairs": 555
+        },
+        {
+          "layer_index": 64,
+          "relative_depth": 1.0,
+          "two_ctx": 0.323847,
+          "one_ctx_ab": 0.306069,
+          "one_ctx_ba": 0.30534,
+          "gain_ab": -0.017778,
+          "gain_ab_ci95": [
+            -0.022488,
+            -0.013277
+          ],
+          "gain_ba": -0.018508,
+          "gain_ba_ci95": [
+            -0.023148,
+            -0.013946
+          ],
+          "swap_diff_ab_minus_ba": 0.000729,
+          "swap_diff_ci95": [
+            -0.003633,
+            0.005198
+          ],
+          "pairs": 555
+        }
+      ]
+    },
+    "scannet": {
+      "dataset": "scannet",
+      "metric": "recall_10px",
+      "pairs": 1500,
+      "ab_seconds": 290.57,
+      "ba_seconds": 290.22,
+      "layers": [
+        {
+          "layer_index": 8,
+          "relative_depth": 0.125,
+          "two_ctx": 0.061699,
+          "one_ctx_ab": 0.060573,
+          "one_ctx_ba": 0.06114,
+          "gain_ab": -0.001127,
+          "gain_ab_ci95": [
+            -0.001375,
+            -0.000877
+          ],
+          "gain_ba": -0.000559,
+          "gain_ba_ci95": [
+            -0.000816,
+            -0.000307
+          ],
+          "swap_diff_ab_minus_ba": -0.000567,
+          "swap_diff_ci95": [
+            -0.00091,
+            -0.000221
+          ],
+          "pairs": 1500
+        },
+        {
+          "layer_index": 16,
+          "relative_depth": 0.25,
+          "two_ctx": 0.062369,
+          "one_ctx_ab": 0.060861,
+          "one_ctx_ba": 0.060323,
+          "gain_ab": -0.001507,
+          "gain_ab_ci95": [
+            -0.001855,
+            -0.001179
+          ],
+          "gain_ba": -0.002045,
+          "gain_ba_ci95": [
+            -0.002412,
+            -0.001679
+          ],
+          "swap_diff_ab_minus_ba": 0.000538,
+          "swap_diff_ci95": [
+            0.000122,
+            0.000955
+          ],
+          "pairs": 1500
+        },
+        {
+          "layer_index": 24,
+          "relative_depth": 0.375,
+          "two_ctx": 0.065662,
+          "one_ctx_ab": 0.063475,
+          "one_ctx_ba": 0.060083,
+          "gain_ab": -0.002187,
+          "gain_ab_ci95": [
+            -0.002681,
+            -0.001703
+          ],
+          "gain_ba": -0.005579,
+          "gain_ba_ci95": [
+            -0.006155,
+            -0.005007
+          ],
+          "swap_diff_ab_minus_ba": 0.003393,
+          "swap_diff_ci95": [
+            0.002787,
+            0.004003
+          ],
+          "pairs": 1500
+        },
+        {
+          "layer_index": 32,
+          "relative_depth": 0.5,
+          "two_ctx": 0.060199,
+          "one_ctx_ab": 0.050775,
+          "one_ctx_ba": 0.051193,
+          "gain_ab": -0.009425,
+          "gain_ab_ci95": [
+            -0.010322,
+            -0.008549
+          ],
+          "gain_ba": -0.009006,
+          "gain_ba_ci95": [
+            -0.009879,
+            -0.008162
+          ],
+          "swap_diff_ab_minus_ba": -0.000419,
+          "swap_diff_ci95": [
+            -0.001131,
+            0.000284
+          ],
+          "pairs": 1500
+        },
+        {
+          "layer_index": 40,
+          "relative_depth": 0.625,
+          "two_ctx": 0.043749,
+          "one_ctx_ab": 0.039394,
+          "one_ctx_ba": 0.033049,
+          "gain_ab": -0.004355,
+          "gain_ab_ci95": [
+            -0.005201,
+            -0.003507
+          ],
+          "gain_ba": -0.010699,
+          "gain_ba_ci95": [
+            -0.011771,
+            -0.009651
+          ],
+          "swap_diff_ab_minus_ba": 0.006345,
+          "swap_diff_ci95": [
+            0.005476,
+            0.007227
+          ],
+          "pairs": 1500
+        },
+        {
+          "layer_index": 48,
+          "relative_depth": 0.75,
+          "two_ctx": 0.029508,
+          "one_ctx_ab": 0.025549,
+          "one_ctx_ba": 0.021321,
+          "gain_ab": -0.003959,
+          "gain_ab_ci95": [
+            -0.004775,
+            -0.003166
+          ],
+          "gain_ba": -0.008187,
+          "gain_ba_ci95": [
+            -0.009123,
+            -0.007289
+          ],
+          "swap_diff_ab_minus_ba": 0.004227,
+          "swap_diff_ci95": [
+            0.003554,
+            0.004931
+          ],
+          "pairs": 1500
+        },
+        {
+          "layer_index": 56,
+          "relative_depth": 0.875,
+          "two_ctx": 0.022325,
+          "one_ctx_ab": 0.021655,
+          "one_ctx_ba": 0.018495,
+          "gain_ab": -0.00067,
+          "gain_ab_ci95": [
+            -0.001378,
+            1.4e-05
+          ],
+          "gain_ba": -0.003831,
+          "gain_ba_ci95": [
+            -0.004579,
+            -0.003127
+          ],
+          "swap_diff_ab_minus_ba": 0.003161,
+          "swap_diff_ci95": [
+            0.002545,
+            0.003776
+          ],
+          "pairs": 1500
+        },
+        {
+          "layer_index": 64,
+          "relative_depth": 1.0,
+          "two_ctx": 0.020823,
+          "one_ctx_ab": 0.019718,
+          "one_ctx_ba": 0.019597,
+          "gain_ab": -0.001105,
+          "gain_ab_ci95": [
+            -0.001785,
+            -0.000456
+          ],
+          "gain_ba": -0.001225,
+          "gain_ba_ci95": [
+            -0.001897,
+            -0.000584
+          ],
+          "swap_diff_ab_minus_ba": 0.000121,
+          "swap_diff_ci95": [
+            -0.000451,
+            0.000687
+          ],
+          "pairs": 1500
+        }
+      ]
+    },
+    "spair": {
+      "dataset": "spair",
+      "metric": "pck_0.1",
+      "pairs": 3600,
+      "ab_seconds": 387.71,
+      "ba_seconds": 387.63,
+      "layers": [
+        {
+          "layer_index": 8,
+          "relative_depth": 0.125,
+          "two_ctx": 0.293659,
+          "one_ctx_ab": 0.288661,
+          "one_ctx_ba": 0.297272,
+          "gain_ab": -0.004998,
+          "gain_ab_ci95": [
+            -0.008242,
+            -0.00161
+          ],
+          "gain_ba": 0.003613,
+          "gain_ba_ci95": [
+            0.001025,
+            0.006272
+          ],
+          "swap_diff_ab_minus_ba": -0.008611,
+          "swap_diff_ci95": [
+            -0.012812,
+            -0.004375
+          ],
+          "pairs": 3408
+        },
+        {
+          "layer_index": 16,
+          "relative_depth": 0.25,
+          "two_ctx": 0.298085,
+          "one_ctx_ab": 0.28949,
+          "one_ctx_ba": 0.294842,
+          "gain_ab": -0.008595,
+          "gain_ab_ci95": [
+            -0.012364,
+            -0.004859
+          ],
+          "gain_ba": -0.003243,
+          "gain_ba_ci95": [
+            -0.00666,
+            0.000154
+          ],
+          "swap_diff_ab_minus_ba": -0.005352,
+          "swap_diff_ci95": [
+            -0.009585,
+            -0.0012
+          ],
+          "pairs": 3408
+        },
+        {
+          "layer_index": 24,
+          "relative_depth": 0.375,
+          "two_ctx": 0.321089,
+          "one_ctx_ab": 0.311679,
+          "one_ctx_ba": 0.309886,
+          "gain_ab": -0.00941,
+          "gain_ab_ci95": [
+            -0.013562,
+            -0.00525
+          ],
+          "gain_ba": -0.011203,
+          "gain_ba_ci95": [
+            -0.01502,
+            -0.007412
+          ],
+          "swap_diff_ab_minus_ba": 0.001793,
+          "swap_diff_ci95": [
+            -0.002936,
+            0.006446
+          ],
+          "pairs": 3408
+        },
+        {
+          "layer_index": 32,
+          "relative_depth": 0.5,
+          "two_ctx": 0.31059,
+          "one_ctx_ab": 0.304669,
+          "one_ctx_ba": 0.283635,
+          "gain_ab": -0.005921,
+          "gain_ab_ci95": [
+            -0.010428,
+            -0.001311
+          ],
+          "gain_ba": -0.026955,
+          "gain_ba_ci95": [
+            -0.03136,
+            -0.022533
+          ],
+          "swap_diff_ab_minus_ba": 0.021035,
+          "swap_diff_ci95": [
+            0.015942,
+            0.026317
+          ],
+          "pairs": 3408
+        },
+        {
+          "layer_index": 40,
+          "relative_depth": 0.625,
+          "two_ctx": 0.312915,
+          "one_ctx_ab": 0.270377,
+          "one_ctx_ba": 0.26243,
+          "gain_ab": -0.042538,
+          "gain_ab_ci95": [
+            -0.049237,
+            -0.036094
+          ],
+          "gain_ba": -0.050485,
+          "gain_ba_ci95": [
+            -0.057181,
+            -0.043919
+          ],
+          "swap_diff_ab_minus_ba": 0.007947,
+          "swap_diff_ci95": [
+            0.000514,
+            0.015236
+          ],
+          "pairs": 3408
+        },
+        {
+          "layer_index": 48,
+          "relative_depth": 0.75,
+          "two_ctx": 0.24908,
+          "one_ctx_ab": 0.26124,
+          "one_ctx_ba": 0.177892,
+          "gain_ab": 0.01216,
+          "gain_ab_ci95": [
+            0.004934,
+            0.01944
+          ],
+          "gain_ba": -0.071188,
+          "gain_ba_ci95": [
+            -0.07868,
+            -0.063599
+          ],
+          "swap_diff_ab_minus_ba": 0.083348,
+          "swap_diff_ci95": [
+            0.074901,
+            0.091642
+          ],
+          "pairs": 3408
+        },
+        {
+          "layer_index": 56,
+          "relative_depth": 0.875,
+          "two_ctx": 0.204358,
+          "one_ctx_ab": 0.200149,
+          "one_ctx_ba": 0.155947,
+          "gain_ab": -0.004208,
+          "gain_ab_ci95": [
+            -0.01175,
+            0.003187
+          ],
+          "gain_ba": -0.048411,
+          "gain_ba_ci95": [
+            -0.054868,
+            -0.041817
+          ],
+          "swap_diff_ab_minus_ba": 0.044203,
+          "swap_diff_ci95": [
+            0.036228,
+            0.052325
+          ],
+          "pairs": 3408
+        },
+        {
+          "layer_index": 64,
+          "relative_depth": 1.0,
+          "two_ctx": 0.226137,
+          "one_ctx_ab": 0.203621,
+          "one_ctx_ba": 0.209287,
+          "gain_ab": -0.022516,
+          "gain_ab_ci95": [
+            -0.029863,
+            -0.015067
+          ],
+          "gain_ba": -0.01685,
+          "gain_ba_ci95": [
+            -0.023422,
+            -0.010157
+          ],
+          "swap_diff_ab_minus_ba": -0.005666,
+          "swap_diff_ci95": [
+            -0.013955,
+            0.002645
+          ],
+          "pairs": 3408
+        }
+      ]
+    }
+  }
+}
