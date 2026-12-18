@@ -1,0 +1,197 @@
+from collections.abc import Sequence
+from typing import Any
+
+import torch
+from PIL import Image
+from torch import nn
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from vtb.adapters.common import default_device
+from vtb.adapters.nemotron_omni import (
+    DOWNSAMPLE,
+    PATCH_SIZE,
+    SOURCE_REPO,
+    SOURCE_REVISION,
+    Preprocess,
+)
+
+from vdp.adapters.base import register_adapter
+from vdp.adapters.qwen3_8 import _locate_spans
+from vdp.types import ParentSpec, PreparedBatch
+
+NEMOTRON3_OMNI_SPEC = ParentSpec(
+    slug="nemotron3_omni",
+    model_id=SOURCE_REPO,
+    revision=SOURCE_REVISION,
+    num_layers=52,
+    hidden_size=2688,
+    default_resolution=448,
+)
+
+IM_START_TOKEN_ID = 10
+USER_TOKEN_ID = 3263
+NEWLINE_TOKEN_ID = 1010
+IMG_START_TOKEN_ID = 19
+IMG_END_TOKEN_ID = 20
+IMAGE_TOKEN_ID = 18
+
+
+@register_adapter("nemotron3_omni")
+class Nemotron3OmniAdapter:
+    """Adapter for nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16 (C-RADIOv4-H + NemotronH)."""
+
+    spec = NEMOTRON3_OMNI_SPEC
+
+    def __init__(
+        self,
+        resolution: int | None = None,
+        dtype: torch.dtype = torch.bfloat16,
+        device: str | None = None,
+    ):
+        self.resolution = self.spec.default_resolution if resolution is None else resolution
+        self.dtype = dtype
+        self.device = default_device() if device is None else device
+        self._preprocess = Preprocess(self.resolution)
+        self._grid_side = self.resolution // PATCH_SIZE
+        self._merged_side = int(self._grid_side * DOWNSAMPLE)
+        self._tokens_per_image = self._merged_side * self._merged_side
+        self.model: Any = None
+        self.tokenizer: Any = None
+
+    def load(self, max_layer: int | None = None) -> None:
+        if max_layer is not None and not 1 <= max_layer <= self.spec.num_layers:
+            raise ValueError(f"max_layer must be in [1, {self.spec.num_layers}], got {max_layer}")
+
+        self.tokenizer = AutoTokenizer.from_pretrained(
+            self.spec.model_id,
+            revision=self.spec.revision,
+            trust_remote_code=True,
+        )
+        self.model = AutoModelForCausalLM.from_pretrained(
+            self.spec.model_id,
+            revision=self.spec.revision,
+            dtype=self.dtype,
+            trust_remote_code=True,
+            device_map=self.device if self.device == "auto" else None,
+        ).eval()
+
+        if max_layer is not None and max_layer < self.spec.num_layers:
+            backbone = self.model.language_model.backbone
+            backbone.layers = nn.ModuleList(list(backbone.layers)[:max_layer])
+
+        if self.device != "auto":
+            self.model.to(self.device)
+        conditioner = self.model.vision_model.radio_model.input_conditioner
+        if hasattr(conditioner, "dtype"):
+            conditioner.dtype = self.dtype
+
+    def decoder_layers(self) -> Sequence[nn.Module]:
+        self._require_loaded()
+        return self.model.language_model.backbone.layers
+
+    def final_norm(self) -> nn.Module:
+        self._require_loaded()
+        return self.model.language_model.backbone.norm_f
+
+    def lm_head(self) -> nn.Module:
+        self._require_loaded()
+        return self.model.language_model.lm_head
+
+    def _build_batch(
+        self,
+        images_per_row: Sequence[Sequence[Image.Image]],
+        row_ids: Sequence[str],
+        *,
+        text_suffix: str = "",
+    ) -> PreparedBatch:
+        self._require_loaded()
+        if len(images_per_row) != len(row_ids):
+            raise ValueError("images_per_row and row_ids must have the same length")
+        n_imgs = len(images_per_row[0])
+        if any(len(row) != n_imgs for row in images_per_row):
+            raise ValueError("every row must have the same number of images")
+
+        flat_images = [img for row in images_per_row for img in row]
+        pixel_values = torch.stack([self._preprocess(img) for img in flat_images], dim=0)
+        image_flags = torch.ones((len(flat_images), 1), dtype=torch.long)
+
+        prefix_ids = [IM_START_TOKEN_ID, USER_TOKEN_ID, NEWLINE_TOKEN_ID]
+        suffix_ids = (
+            self.tokenizer.encode(text_suffix, add_special_tokens=False) if text_suffix else []
+        )
+        img_block = [IMG_START_TOKEN_ID] + [IMAGE_TOKEN_ID] * self._tokens_per_image + [IMG_END_TOKEN_ID]
+        seq = prefix_ids + img_block * n_imgs + suffix_ids
+        input_ids = torch.tensor([seq] * len(images_per_row), dtype=torch.long)
+        attention_mask = torch.ones_like(input_ids)
+        spans = _locate_spans(input_ids, IMAGE_TOKEN_ID)
+
+        return PreparedBatch(
+            model_inputs={
+                "input_ids": input_ids,
+                "attention_mask": attention_mask,
+                "pixel_values": pixel_values,
+                "image_flags": image_flags,
+            },
+            spans=spans,
+            prefix_token_ids=list(prefix_ids),
+            image_ids=list(row_ids),
+        )
+
+    def prepare_inputs(
+        self,
+        images: Sequence[Image.Image],
+        image_ids: Sequence[str],
+        *,
+        text_suffix: str = "",
+    ) -> PreparedBatch:
+        return self._build_batch([[img] for img in images], image_ids, text_suffix=text_suffix)
+
+    def prepare_multi_image_inputs(
+        self,
+        images_per_row: Sequence[Sequence[Image.Image]],
+        row_ids: Sequence[str],
+        *,
+        text_suffix: str = "",
+    ) -> PreparedBatch:
+        return self._build_batch(images_per_row, row_ids, text_suffix=text_suffix)
+
+    @torch.inference_mode()
+    def forward_prefill(
+        self,
+        batch: PreparedBatch,
+        *,
+        output_hidden_states: bool = False,
+    ) -> Any:
+        self._require_loaded()
+        target_device = next(self.model.parameters()).device
+        input_ids = batch.model_inputs["input_ids"].to(target_device)
+        attention_mask = batch.model_inputs["attention_mask"].to(target_device)
+        pixel_values = batch.model_inputs["pixel_values"].to(device=target_device, dtype=self.dtype)
+
+        inputs_embeds = self.model.language_model.get_input_embeddings()(input_ids)
+        bsz, seq_len, dim = inputs_embeds.shape
+        vit_embeds = self.model.extract_feature(pixel_values).to(device=target_device, dtype=inputs_embeds.dtype)
+        flat_embeds = inputs_embeds.reshape(bsz * seq_len, dim)
+        selected = input_ids.reshape(bsz * seq_len) == self.model.img_context_token_id
+        flat_embeds = flat_embeds.clone()
+        flat_embeds[selected] = vit_embeds.reshape(-1, dim)
+        inputs_embeds = flat_embeds.reshape(bsz, seq_len, dim)
+
+        return self.model.language_model(
+            inputs_embeds=inputs_embeds,
+            attention_mask=attention_mask,
+            use_cache=False,
+            output_hidden_states=output_hidden_states,
+            return_dict=True,
+        )
+
+    @torch.inference_mode()
+    def extract_projected(self, batch: PreparedBatch) -> torch.Tensor:
+        self._require_loaded()
+        target_device = next(self.model.vision_model.parameters()).device
+        pixel_values = batch.model_inputs["pixel_values"].to(device=target_device, dtype=self.dtype)
+        projected = self.model.extract_feature(pixel_values)
+        return projected.reshape(len(batch.image_ids), self._tokens_per_image, -1).cpu()
+
+    def _require_loaded(self) -> None:
+        if self.model is None or self.tokenizer is None:
+            raise RuntimeError("call adapter.load() before using the adapter")

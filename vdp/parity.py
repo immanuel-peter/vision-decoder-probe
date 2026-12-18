@@ -51,11 +51,12 @@ def check_hidden_state_parity(
         run_with_early_stop(adapter.forward_prefill, batch)
 
     num_layers = len(adapter.decoder_layers())
+    apply_final_norm = getattr(adapter, "hidden_states_includes_final_norm", True)
     max_diff = 0.0
     for layer_idx in layer_indices:
         expected = batch.extract_image_tokens(hidden_states[layer_idx], image_index=0).cpu()
         actual = captured[layer_idx - 1]
-        if layer_idx == num_layers:
+        if apply_final_norm and layer_idx == num_layers:
             actual = _apply_final_norm(adapter, actual)
         diff = float((actual.float() - expected.float()).abs().max().item())
         max_diff = max(max_diff, diff)
@@ -71,8 +72,8 @@ def check_causal_invariance(
     images: list[Image.Image],
     layer_indices: list[int],
     *,
-    suffix_a: str = "Describe this image.",
-    suffix_b: str = "What is the color of the sky on Mars?",
+    suffix_a: str = "One two three four five six seven eight",
+    suffix_b: str = "Red blue green yellow orange purple pink black",
     atol: float = 0.0,
 ) -> float:
     """Verify image-token hidden states are invariant to text appended after the image."""

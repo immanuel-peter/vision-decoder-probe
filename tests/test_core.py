@@ -144,6 +144,33 @@ def test_residual_tap_early_stop_skips_deeper_blocks():
     assert [layer.calls for layer in adapter.decoder_layers()] == [1, 1, 1, 1, 0, 0, 0, 0]
 
 
+def test_residual_tap_supports_looped_layers():
+    b0 = _CausalBlock(16)
+    b1 = _CausalBlock(16)
+    b2 = _CausalBlock(16)
+    schedule = [b0, b1, b1, b1, b2]
+    x = torch.randn(1, 4, 16)
+
+    expected = []
+    h = x
+    for layer in schedule:
+        h = layer(h)
+        expected.append(h.clone())
+
+    def run_all() -> None:
+        h2 = x
+        for layer in schedule:
+            h2 = layer(h2)
+
+    with ResidualTap(schedule, [1, 3, 4], early_stop=True, to_cpu=True) as captured:
+        run_with_early_stop(run_all)
+
+    assert sorted(captured) == [1, 3, 4]
+    assert torch.equal(captured[1], expected[1])
+    assert torch.equal(captured[3], expected[3])
+    assert torch.equal(captured[4], expected[4])
+
+
 def test_token_map_strips_separators_and_thumbnails():
     span = ImageSpan(
         start=2,

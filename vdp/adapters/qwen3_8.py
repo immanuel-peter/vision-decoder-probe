@@ -114,21 +114,25 @@ class Qwen38Adapter:
         self._require_loaded()
         return self.model.lm_head
 
-    def prepare_inputs(
+    def _build_batch(
         self,
-        images: Sequence[Image.Image],
-        image_ids: Sequence[str],
+        images_per_row: Sequence[Sequence[Image.Image]],
+        row_ids: Sequence[str],
         *,
         text_suffix: str = "",
     ) -> PreparedBatch:
         self._require_loaded()
-        if len(images) != len(image_ids):
-            raise ValueError("images and image_ids must have the same length")
+        if len(images_per_row) != len(row_ids):
+            raise ValueError("images_per_row and row_ids must have the same length")
+        n_imgs = len(images_per_row[0])
+        if any(len(row) != n_imgs for row in images_per_row):
+            raise ValueError("every row must have the same number of images")
 
-        patches = [self._preprocess(img) for img in images]
+        flat_images = [img for row in images_per_row for img in row]
+        patches = [self._preprocess(img) for img in flat_images]
         pixel_values = torch.cat(patches, dim=0)
         image_grid_thw = torch.tensor(
-            [[1, self._grid_side, self._grid_side]] * len(images),
+            [[1, self._grid_side, self._grid_side]] * len(flat_images),
             dtype=torch.long,
         )
 
@@ -138,14 +142,13 @@ class Qwen38Adapter:
             if text_suffix
             else []
         )
-        seq = (
-            list(prefix_ids)
-            + [VISION_START_TOKEN_ID]
+        img_block = (
+            [VISION_START_TOKEN_ID]
             + [IMAGE_TOKEN_ID] * self._tokens_per_image
             + [VISION_END_TOKEN_ID]
-            + suffix_ids
         )
-        input_ids = torch.tensor([seq] * len(images), dtype=torch.long)
+        seq = list(prefix_ids) + img_block * n_imgs + suffix_ids
+        input_ids = torch.tensor([seq] * len(images_per_row), dtype=torch.long)
         attention_mask = torch.ones_like(input_ids)
         mm_token_type_ids = (input_ids == IMAGE_TOKEN_ID).to(torch.long)
         spans = _locate_spans(input_ids, IMAGE_TOKEN_ID)
@@ -160,8 +163,26 @@ class Qwen38Adapter:
             },
             spans=spans,
             prefix_token_ids=list(prefix_ids),
-            image_ids=list(image_ids),
+            image_ids=list(row_ids),
         )
+
+    def prepare_inputs(
+        self,
+        images: Sequence[Image.Image],
+        image_ids: Sequence[str],
+        *,
+        text_suffix: str = "",
+    ) -> PreparedBatch:
+        return self._build_batch([[img] for img in images], image_ids, text_suffix=text_suffix)
+
+    def prepare_multi_image_inputs(
+        self,
+        images_per_row: Sequence[Sequence[Image.Image]],
+        row_ids: Sequence[str],
+        *,
+        text_suffix: str = "",
+    ) -> PreparedBatch:
+        return self._build_batch(images_per_row, row_ids, text_suffix=text_suffix)
 
     @torch.inference_mode()
     def forward_prefill(

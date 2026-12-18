@@ -31,12 +31,29 @@ def ResidualTap(
         if not 0 <= idx < len(layers):
             raise IndexError(f"block index {idx} out of range for {len(layers)} layers")
 
+    wanted = set(unique_blocks)
     deepest = unique_blocks[-1]
     captured: dict[int, torch.Tensor] = {}
     handles = []
 
-    def make_hook(block_idx: int):
+    positions_by_module: dict[int, list[int]] = {}
+    module_by_id: dict[int, nn.Module] = {}
+    for pos, module in enumerate(layers):
+        mid = id(module)
+        positions_by_module.setdefault(mid, []).append(pos)
+        module_by_id[mid] = module
+
+    def make_hook(positions: list[int]):
+        call_count = 0
+
         def hook(_module: nn.Module, _args: tuple[Any, ...], output: Any) -> None:
+            nonlocal call_count
+            if call_count >= len(positions):
+                return
+            block_idx = positions[call_count]
+            call_count += 1
+            if block_idx not in wanted:
+                return
             hidden = _unwrap_hidden(output).detach()
             if transform is not None:
                 hidden = transform(hidden)
@@ -47,8 +64,9 @@ def ResidualTap(
         return hook
 
     try:
-        for idx in unique_blocks:
-            handles.append(layers[idx].register_forward_hook(make_hook(idx)))
+        for mid, positions in positions_by_module.items():
+            if any(pos in wanted for pos in positions):
+                handles.append(module_by_id[mid].register_forward_hook(make_hook(positions)))
         yield captured
     finally:
         for handle in handles:

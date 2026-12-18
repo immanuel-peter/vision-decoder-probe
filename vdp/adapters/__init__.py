@@ -1,3 +1,7 @@
+from vdp.adapters import gemma4_31b as _gemma4_31b  # noqa: F401
+from vdp.adapters import inkling2_mini as _inkling2_mini  # noqa: F401
+from vdp.adapters import muse_glimmer as _muse_glimmer  # noqa: F401
+from vdp.adapters import nemotron3_omni as _nemotron3_omni  # noqa: F401
 from vdp.adapters import qwen3_8 as _qwen3_8  # noqa: F401
 from vdp.adapters.base import (
     ParentAdapter,

@@ -1,0 +1,794 @@
+{
+  "method": {
+    "id": "train-channel-standardized-pca-v1",
+    "fit_split": "train",
+    "sample_std_correction": 1,
+    "scale_floor": 1e-06,
+    "svd_oversample": 16,
+    "fit_seed": 0
+  },
+  "images": 13000,
+  "feature_provenance": {
+    "cache_run": "/data/vdp/cache/imagenet100/inkling2_mini_640_pool4",
+    "metadata_file": null
+  },
+  "protocol": {
+    "readout": "attention",
+    "capacity_matched": true,
+    "width": 512,
+    "classes": 100,
+    "epochs": 20,
+    "batch_size": 256,
+    "device": "cuda",
+    "learning_rates": [
+      1e-05,
+      3e-05,
+      0.0001,
+      0.0003,
+      0.001,
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0
+    ],
+    "learning_rate_search_seed": 0,
+    "retraining_seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "label_fraction": 1.0,
+  "standardize_channels": true,
+  "train_images": 9100,
+  "full_train_images": 9100,
+  "cells": [
+    {
+      "learning_rate": 0.0001,
+      "learning_rate_search": {
+        "1e-05": 0.6344,
+        "3e-05": 0.8487,
+        "0.0001": 0.8846,
+        "0.0003": 0.8795,
+        "0.001": 0.8728,
+        "0.003": 0.8713,
+        "0.01": 0.8313,
+        "0.03": 0.7549,
+        "0.1": 0.561,
+        "0.3": 0.0092,
+        "1": 0.0092
+      },
+      "val_accuracy": 0.8846,
+      "test_accuracy": 0.8726,
+      "test_std": 0.0015,
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "test_accuracy_by_seed": [
+        0.8728205128205129,
+        0.8707692307692307,
+        0.8743589743589744
+      ],
+      "learning_rate_search_unrounded": {
+        "1e-05": 0.6343589743589744,
+        "3e-05": 0.8487179487179487,
+        "0.0001": 0.8846153846153846,
+        "0.0003": 0.8794871794871795,
+        "0.001": 0.8728205128205129,
+        "0.003": 0.8712820512820513,
+        "0.01": 0.8312820512820512,
+        "0.03": 0.7548717948717949,
+        "0.1": 0.561025641025641,
+        "0.3": 0.009230769230769232,
+        "1": 0.009230769230769232
+      },
+      "validation_accuracy_unrounded": 0.8846153846153846,
+      "fit_device": "cuda",
+      "fit_threads": 72,
+      "method": {
+        "id": "train-channel-standardized-pca-v1",
+        "fit_split": "train",
+        "sample_std_correction": 1,
+        "scale_floor": 1e-06,
+        "svd_oversample": 16,
+        "fit_seed": 0
+      },
+      "model_id": "thinkingmachines/Inkling-2-Mini",
+      "stage": "llm",
+      "layer_index": 6,
+      "relative_depth": 0.125,
+      "token_width": 2304,
+      "trainable_parameters": 1627748,
+      "label_fraction": 1.0,
+      "standardize_channels": true,
+      "train_images": 9100,
+      "full_train_images": 9100,
+      "sample_ids_sha256": "dafe080741b398e323b400d2377c85df6587d6f4689c5b8f53c72ee1ec6463be",
+      "split_ids_sha256": {
+        "train": "f45c3ec8d4104f2fdf50dd09ace6a2c1d8c33ebc445e9a2c3ec299880b63bbce",
+        "val": "144b15ded4241f1ae10651619024ed2f4490da7c6ce52c73d604087b16fcf847",
+        "test": "acd13de463bd070d61bfdd8fe2a5c728a5d5e995bbc0dca837c22305745a6081"
+      }
+    },
+    {
+      "learning_rate": 0.0001,
+      "learning_rate_search": {
+        "1e-05": 0.7492,
+        "3e-05": 0.8723,
+        "0.0001": 0.8969,
+        "0.0003": 0.8892,
+        "0.001": 0.8856,
+        "0.003": 0.8687,
+        "0.01": 0.8456,
+        "0.03": 0.8272,
+        "0.1": 0.0092,
+        "0.3": 0.0092,
+        "1": 0.0092
+      },
+      "val_accuracy": 0.8969,
+      "test_accuracy": 0.8853,
+      "test_std": 0.0011,
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "test_accuracy_by_seed": [
+        0.8851282051282051,
+        0.8866666666666667,
+        0.884102564102564
+      ],
+      "learning_rate_search_unrounded": {
+        "1e-05": 0.7492307692307693,
+        "3e-05": 0.8723076923076923,
+        "0.0001": 0.8969230769230769,
+        "0.0003": 0.8892307692307693,
+        "0.001": 0.8856410256410256,
+        "0.003": 0.8687179487179487,
+        "0.01": 0.8456410256410256,
+        "0.03": 0.8271794871794872,
+        "0.1": 0.009230769230769232,
+        "0.3": 0.009230769230769232,
+        "1": 0.009230769230769232
+      },
+      "validation_accuracy_unrounded": 0.8969230769230769,
+      "fit_device": "cuda",
+      "fit_threads": 72,
+      "method": {
+        "id": "train-channel-standardized-pca-v1",
+        "fit_split": "train",
+        "sample_std_correction": 1,
+        "scale_floor": 1e-06,
+        "svd_oversample": 16,
+        "fit_seed": 0
+      },
+      "model_id": "thinkingmachines/Inkling-2-Mini",
+      "stage": "llm",
+      "layer_index": 12,
+      "relative_depth": 0.25,
+      "token_width": 2304,
+      "trainable_parameters": 1627748,
+      "label_fraction": 1.0,
+      "standardize_channels": true,
+      "train_images": 9100,
+      "full_train_images": 9100,
+      "sample_ids_sha256": "dafe080741b398e323b400d2377c85df6587d6f4689c5b8f53c72ee1ec6463be",
+      "split_ids_sha256": {
+        "train": "f45c3ec8d4104f2fdf50dd09ace6a2c1d8c33ebc445e9a2c3ec299880b63bbce",
+        "val": "144b15ded4241f1ae10651619024ed2f4490da7c6ce52c73d604087b16fcf847",
+        "test": "acd13de463bd070d61bfdd8fe2a5c728a5d5e995bbc0dca837c22305745a6081"
+      }
+    },
+    {
+      "learning_rate": 0.0001,
+      "learning_rate_search": {
+        "1e-05": 0.7456,
+        "3e-05": 0.8733,
+        "0.0001": 0.8979,
+        "0.0003": 0.8908,
+        "0.001": 0.8903,
+        "0.003": 0.8703,
+        "0.01": 0.8462,
+        "0.03": 0.8041,
+        "0.1": 0.7364,
+        "0.3": 0.0092,
+        "1": 0.0092
+      },
+      "val_accuracy": 0.8979,
+      "test_accuracy": 0.8901,
+      "test_std": 0.0021,
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "test_accuracy_by_seed": [
+        0.8923076923076924,
+        0.8907692307692308,
+        0.8871794871794871
+      ],
+      "learning_rate_search_unrounded": {
+        "1e-05": 0.7456410256410256,
+        "3e-05": 0.8733333333333333,
+        "0.0001": 0.897948717948718,
+        "0.0003": 0.8907692307692308,
+        "0.001": 0.8902564102564102,
+        "0.003": 0.8702564102564102,
+        "0.01": 0.8461538461538461,
+        "0.03": 0.8041025641025641,
+        "0.1": 0.7364102564102564,
+        "0.3": 0.009230769230769232,
+        "1": 0.009230769230769232
+      },
+      "validation_accuracy_unrounded": 0.897948717948718,
+      "fit_device": "cuda",
+      "fit_threads": 72,
+      "method": {
+        "id": "train-channel-standardized-pca-v1",
+        "fit_split": "train",
+        "sample_std_correction": 1,
+        "scale_floor": 1e-06,
+        "svd_oversample": 16,
+        "fit_seed": 0
+      },
+      "model_id": "thinkingmachines/Inkling-2-Mini",
+      "stage": "llm",
+      "layer_index": 18,
+      "relative_depth": 0.375,
+      "token_width": 2304,
+      "trainable_parameters": 1627748,
+      "label_fraction": 1.0,
+      "standardize_channels": true,
+      "train_images": 9100,
+      "full_train_images": 9100,
+      "sample_ids_sha256": "dafe080741b398e323b400d2377c85df6587d6f4689c5b8f53c72ee1ec6463be",
+      "split_ids_sha256": {
+        "train": "f45c3ec8d4104f2fdf50dd09ace6a2c1d8c33ebc445e9a2c3ec299880b63bbce",
+        "val": "144b15ded4241f1ae10651619024ed2f4490da7c6ce52c73d604087b16fcf847",
+        "test": "acd13de463bd070d61bfdd8fe2a5c728a5d5e995bbc0dca837c22305745a6081"
+      }
+    },
+    {
+      "learning_rate": 0.0001,
+      "learning_rate_search": {
+        "1e-05": 0.7308,
+        "3e-05": 0.8662,
+        "0.0001": 0.8913,
+        "0.0003": 0.8754,
+        "0.001": 0.8779,
+        "0.003": 0.8672,
+        "0.01": 0.839,
+        "0.03": 0.7985,
+        "0.1": 0.0092,
+        "0.3": 0.0092,
+        "1": 0.0092
+      },
+      "val_accuracy": 0.8913,
+      "test_accuracy": 0.8793,
+      "test_std": 0.001,
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "test_accuracy_by_seed": [
+        0.877948717948718,
+        0.88,
+        0.88
+      ],
+      "learning_rate_search_unrounded": {
+        "1e-05": 0.7307692307692307,
+        "3e-05": 0.8661538461538462,
+        "0.0001": 0.8912820512820513,
+        "0.0003": 0.8753846153846154,
+        "0.001": 0.877948717948718,
+        "0.003": 0.8671794871794872,
+        "0.01": 0.838974358974359,
+        "0.03": 0.7984615384615384,
+        "0.1": 0.009230769230769232,
+        "0.3": 0.009230769230769232,
+        "1": 0.009230769230769232
+      },
+      "validation_accuracy_unrounded": 0.8912820512820513,
+      "fit_device": "cuda",
+      "fit_threads": 72,
+      "method": {
+        "id": "train-channel-standardized-pca-v1",
+        "fit_split": "train",
+        "sample_std_correction": 1,
+        "scale_floor": 1e-06,
+        "svd_oversample": 16,
+        "fit_seed": 0
+      },
+      "model_id": "thinkingmachines/Inkling-2-Mini",
+      "stage": "llm",
+      "layer_index": 24,
+      "relative_depth": 0.5,
+      "token_width": 2304,
+      "trainable_parameters": 1627748,
+      "label_fraction": 1.0,
+      "standardize_channels": true,
+      "train_images": 9100,
+      "full_train_images": 9100,
+      "sample_ids_sha256": "dafe080741b398e323b400d2377c85df6587d6f4689c5b8f53c72ee1ec6463be",
+      "split_ids_sha256": {
+        "train": "f45c3ec8d4104f2fdf50dd09ace6a2c1d8c33ebc445e9a2c3ec299880b63bbce",
+        "val": "144b15ded4241f1ae10651619024ed2f4490da7c6ce52c73d604087b16fcf847",
+        "test": "acd13de463bd070d61bfdd8fe2a5c728a5d5e995bbc0dca837c22305745a6081"
+      }
+    },
+    {
+      "learning_rate": 0.0001,
+      "learning_rate_search": {
+        "1e-05": 0.6815,
+        "3e-05": 0.8723,
+        "0.0001": 0.8944,
+        "0.0003": 0.8856,
+        "0.001": 0.8769,
+        "0.003": 0.8651,
+        "0.01": 0.8318,
+        "0.03": 0.7785,
+        "0.1": 0.0092,
+        "0.3": 0.0092,
+        "1": 0.0092
+      },
+      "val_accuracy": 0.8944,
+      "test_accuracy": 0.8874,
+      "test_std": 0.0021,
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "test_accuracy_by_seed": [
+        0.8897435897435897,
+        0.8876923076923077,
+        0.8846153846153846
+      ],
+      "learning_rate_search_unrounded": {
+        "1e-05": 0.6815384615384615,
+        "3e-05": 0.8723076923076923,
+        "0.0001": 0.8943589743589744,
+        "0.0003": 0.8856410256410256,
+        "0.001": 0.8769230769230769,
+        "0.003": 0.8651282051282051,
+        "0.01": 0.8317948717948718,
+        "0.03": 0.7784615384615384,
+        "0.1": 0.009230769230769232,
+        "0.3": 0.009230769230769232,
+        "1": 0.009230769230769232
+      },
+      "validation_accuracy_unrounded": 0.8943589743589744,
+      "fit_device": "cuda",
+      "fit_threads": 72,
+      "method": {
+        "id": "train-channel-standardized-pca-v1",
+        "fit_split": "train",
+        "sample_std_correction": 1,
+        "scale_floor": 1e-06,
+        "svd_oversample": 16,
+        "fit_seed": 0
+      },
+      "model_id": "thinkingmachines/Inkling-2-Mini",
+      "stage": "llm",
+      "layer_index": 30,
+      "relative_depth": 0.625,
+      "token_width": 2304,
+      "trainable_parameters": 1627748,
+      "label_fraction": 1.0,
+      "standardize_channels": true,
+      "train_images": 9100,
+      "full_train_images": 9100,
+      "sample_ids_sha256": "dafe080741b398e323b400d2377c85df6587d6f4689c5b8f53c72ee1ec6463be",
+      "split_ids_sha256": {
+        "train": "f45c3ec8d4104f2fdf50dd09ace6a2c1d8c33ebc445e9a2c3ec299880b63bbce",
+        "val": "144b15ded4241f1ae10651619024ed2f4490da7c6ce52c73d604087b16fcf847",
+        "test": "acd13de463bd070d61bfdd8fe2a5c728a5d5e995bbc0dca837c22305745a6081"
+      }
+    },
+    {
+      "learning_rate": 0.0001,
+      "learning_rate_search": {
+        "1e-05": 0.5815,
+        "3e-05": 0.8467,
+        "0.0001": 0.881,
+        "0.0003": 0.8682,
+        "0.001": 0.8718,
+        "0.003": 0.8585,
+        "0.01": 0.8108,
+        "0.03": 0.7872,
+        "0.1": 0.6123,
+        "0.3": 0.0092,
+        "1": 0.0092
+      },
+      "val_accuracy": 0.881,
+      "test_accuracy": 0.8744,
+      "test_std": 0.0025,
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "test_accuracy_by_seed": [
+        0.8774358974358974,
+        0.8712820512820513,
+        0.8743589743589744
+      ],
+      "learning_rate_search_unrounded": {
+        "1e-05": 0.5815384615384616,
+        "3e-05": 0.8466666666666667,
+        "0.0001": 0.8810256410256411,
+        "0.0003": 0.8682051282051282,
+        "0.001": 0.8717948717948718,
+        "0.003": 0.8584615384615385,
+        "0.01": 0.8107692307692308,
+        "0.03": 0.7871794871794872,
+        "0.1": 0.6123076923076923,
+        "0.3": 0.009230769230769232,
+        "1": 0.009230769230769232
+      },
+      "validation_accuracy_unrounded": 0.8810256410256411,
+      "fit_device": "cuda",
+      "fit_threads": 72,
+      "method": {
+        "id": "train-channel-standardized-pca-v1",
+        "fit_split": "train",
+        "sample_std_correction": 1,
+        "scale_floor": 1e-06,
+        "svd_oversample": 16,
+        "fit_seed": 0
+      },
+      "model_id": "thinkingmachines/Inkling-2-Mini",
+      "stage": "llm",
+      "layer_index": 36,
+      "relative_depth": 0.75,
+      "token_width": 2304,
+      "trainable_parameters": 1627748,
+      "label_fraction": 1.0,
+      "standardize_channels": true,
+      "train_images": 9100,
+      "full_train_images": 9100,
+      "sample_ids_sha256": "dafe080741b398e323b400d2377c85df6587d6f4689c5b8f53c72ee1ec6463be",
+      "split_ids_sha256": {
+        "train": "f45c3ec8d4104f2fdf50dd09ace6a2c1d8c33ebc445e9a2c3ec299880b63bbce",
+        "val": "144b15ded4241f1ae10651619024ed2f4490da7c6ce52c73d604087b16fcf847",
+        "test": "acd13de463bd070d61bfdd8fe2a5c728a5d5e995bbc0dca837c22305745a6081"
+      }
+    },
+    {
+      "learning_rate": 0.0001,
+      "learning_rate_search": {
+        "1e-05": 0.7728,
+        "3e-05": 0.8815,
+        "0.0001": 0.9031,
+        "0.0003": 0.8903,
+        "0.001": 0.8918,
+        "0.003": 0.8795,
+        "0.01": 0.8379,
+        "0.03": 0.8282,
+        "0.1": 0.0092,
+        "0.3": 0.0092,
+        "1": 0.0092
+      },
+      "val_accuracy": 0.9031,
+      "test_accuracy": 0.8899,
+      "test_std": 0.0026,
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "test_accuracy_by_seed": [
+        0.8933333333333333,
+        0.8892307692307693,
+        0.8871794871794871
+      ],
+      "learning_rate_search_unrounded": {
+        "1e-05": 0.7728205128205128,
+        "3e-05": 0.8815384615384615,
+        "0.0001": 0.9030769230769231,
+        "0.0003": 0.8902564102564102,
+        "0.001": 0.8917948717948718,
+        "0.003": 0.8794871794871795,
+        "0.01": 0.837948717948718,
+        "0.03": 0.8282051282051283,
+        "0.1": 0.009230769230769232,
+        "0.3": 0.009230769230769232,
+        "1": 0.009230769230769232
+      },
+      "validation_accuracy_unrounded": 0.9030769230769231,
+      "fit_device": "cuda",
+      "fit_threads": 72,
+      "method": {
+        "id": "train-channel-standardized-pca-v1",
+        "fit_split": "train",
+        "sample_std_correction": 1,
+        "scale_floor": 1e-06,
+        "svd_oversample": 16,
+        "fit_seed": 0
+      },
+      "model_id": "thinkingmachines/Inkling-2-Mini",
+      "stage": "llm",
+      "layer_index": 42,
+      "relative_depth": 0.875,
+      "token_width": 2304,
+      "trainable_parameters": 1627748,
+      "label_fraction": 1.0,
+      "standardize_channels": true,
+      "train_images": 9100,
+      "full_train_images": 9100,
+      "sample_ids_sha256": "dafe080741b398e323b400d2377c85df6587d6f4689c5b8f53c72ee1ec6463be",
+      "split_ids_sha256": {
+        "train": "f45c3ec8d4104f2fdf50dd09ace6a2c1d8c33ebc445e9a2c3ec299880b63bbce",
+        "val": "144b15ded4241f1ae10651619024ed2f4490da7c6ce52c73d604087b16fcf847",
+        "test": "acd13de463bd070d61bfdd8fe2a5c728a5d5e995bbc0dca837c22305745a6081"
+      }
+    },
+    {
+      "learning_rate": 0.0001,
+      "learning_rate_search": {
+        "1e-05": 0.7482,
+        "3e-05": 0.8733,
+        "0.0001": 0.8918,
+        "0.0003": 0.8851,
+        "0.001": 0.8856,
+        "0.003": 0.8754,
+        "0.01": 0.8308,
+        "0.03": 0.8169,
+        "0.1": 0.0092,
+        "0.3": 0.0092,
+        "1": 0.0092
+      },
+      "val_accuracy": 0.8918,
+      "test_accuracy": 0.8831,
+      "test_std": 0.0052,
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "test_accuracy_by_seed": [
+        0.8902564102564102,
+        0.877948717948718,
+        0.8810256410256411
+      ],
+      "learning_rate_search_unrounded": {
+        "1e-05": 0.7482051282051282,
+        "3e-05": 0.8733333333333333,
+        "0.0001": 0.8917948717948718,
+        "0.0003": 0.8851282051282051,
+        "0.001": 0.8856410256410256,
+        "0.003": 0.8753846153846154,
+        "0.01": 0.8307692307692308,
+        "0.03": 0.816923076923077,
+        "0.1": 0.009230769230769232,
+        "0.3": 0.009230769230769232,
+        "1": 0.009230769230769232
+      },
+      "validation_accuracy_unrounded": 0.8917948717948718,
+      "fit_device": "cuda",
+      "fit_threads": 72,
+      "method": {
+        "id": "train-channel-standardized-pca-v1",
+        "fit_split": "train",
+        "sample_std_correction": 1,
+        "scale_floor": 1e-06,
+        "svd_oversample": 16,
+        "fit_seed": 0
+      },
+      "model_id": "thinkingmachines/Inkling-2-Mini",
+      "stage": "llm",
+      "layer_index": 48,
+      "relative_depth": 1.0,
+      "token_width": 2304,
+      "trainable_parameters": 1627748,
+      "label_fraction": 1.0,
+      "standardize_channels": true,
+      "train_images": 9100,
+      "full_train_images": 9100,
+      "sample_ids_sha256": "dafe080741b398e323b400d2377c85df6587d6f4689c5b8f53c72ee1ec6463be",
+      "split_ids_sha256": {
+        "train": "f45c3ec8d4104f2fdf50dd09ace6a2c1d8c33ebc445e9a2c3ec299880b63bbce",
+        "val": "144b15ded4241f1ae10651619024ed2f4490da7c6ce52c73d604087b16fcf847",
+        "test": "acd13de463bd070d61bfdd8fe2a5c728a5d5e995bbc0dca837c22305745a6081"
+      }
+    },
+    {
+      "learning_rate": 0.0001,
+      "learning_rate_search": {
+        "1e-05": 0.8138,
+        "3e-05": 0.8985,
+        "0.0001": 0.9015,
+        "0.0003": 0.8944,
+        "0.001": 0.8979,
+        "0.003": 0.8969,
+        "0.01": 0.8656,
+        "0.03": 0.8436,
+        "0.1": 0.8215,
+        "0.3": 0.0092,
+        "1": 0.0092
+      },
+      "val_accuracy": 0.9015,
+      "test_accuracy": 0.8969,
+      "test_std": 0.0021,
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "test_accuracy_by_seed": [
+        0.8994871794871795,
+        0.8969230769230769,
+        0.8943589743589744
+      ],
+      "learning_rate_search_unrounded": {
+        "1e-05": 0.8138461538461539,
+        "3e-05": 0.8984615384615384,
+        "0.0001": 0.9015384615384615,
+        "0.0003": 0.8943589743589744,
+        "0.001": 0.897948717948718,
+        "0.003": 0.8969230769230769,
+        "0.01": 0.8656410256410256,
+        "0.03": 0.8435897435897436,
+        "0.1": 0.8215384615384616,
+        "0.3": 0.009230769230769232,
+        "1": 0.009230769230769232
+      },
+      "validation_accuracy_unrounded": 0.9015384615384615,
+      "fit_device": "cuda",
+      "fit_threads": 72,
+      "method": {
+        "id": "train-channel-standardized-pca-v1",
+        "fit_split": "train",
+        "sample_std_correction": 1,
+        "scale_floor": 1e-06,
+        "svd_oversample": 16,
+        "fit_seed": 0
+      },
+      "model_id": "thinkingmachines/Inkling-2-Mini",
+      "stage": "projected",
+      "layer_index": 48,
+      "relative_depth": 1.0,
+      "token_width": 2304,
+      "trainable_parameters": 1627748,
+      "label_fraction": 1.0,
+      "standardize_channels": true,
+      "train_images": 9100,
+      "full_train_images": 9100,
+      "sample_ids_sha256": "dafe080741b398e323b400d2377c85df6587d6f4689c5b8f53c72ee1ec6463be",
+      "split_ids_sha256": {
+        "train": "f45c3ec8d4104f2fdf50dd09ace6a2c1d8c33ebc445e9a2c3ec299880b63bbce",
+        "val": "144b15ded4241f1ae10651619024ed2f4490da7c6ce52c73d604087b16fcf847",
+        "test": "acd13de463bd070d61bfdd8fe2a5c728a5d5e995bbc0dca837c22305745a6081"
+      }
+    }
+  ],
+  "deltas_vs_projected": {
+    "llm@L6": {
+      "layer_index": 6,
+      "relative_depth": 0.125,
+      "delta_llm_minus_projected": -0.024273501709103584,
+      "bootstrap_95ci": {
+        "point_estimate": -0.024273501709103584,
+        "confidence": 0.95,
+        "lower": -0.032991454005241394,
+        "upper": -0.015555555000901222,
+        "resamples": 10000,
+        "bootstrap_seed": 0
+      }
+    },
+    "llm@L12": {
+      "layer_index": 12,
+      "relative_depth": 0.25,
+      "delta_llm_minus_projected": -0.011623931117355824,
+      "bootstrap_95ci": {
+        "point_estimate": -0.011623931117355824,
+        "confidence": 0.95,
+        "lower": -0.02034187875688076,
+        "upper": -0.003076923079788685,
+        "resamples": 10000,
+        "bootstrap_seed": 0
+      }
+    },
+    "llm@L18": {
+      "layer_index": 18,
+      "relative_depth": 0.375,
+      "delta_llm_minus_projected": -0.006837606895714998,
+      "bootstrap_95ci": {
+        "point_estimate": -0.006837606895714998,
+        "confidence": 0.95,
+        "lower": -0.014188033528625965,
+        "upper": 0.0005128209595568478,
+        "resamples": 10000,
+        "bootstrap_seed": 0
+      }
+    },
+    "llm@L24": {
+      "layer_index": 24,
+      "relative_depth": 0.5,
+      "delta_llm_minus_projected": -0.017606837674975395,
+      "bootstrap_95ci": {
+        "point_estimate": -0.017606837674975395,
+        "confidence": 0.95,
+        "lower": -0.026324784383177757,
+        "upper": -0.009059828706085682,
+        "resamples": 10000,
+        "bootstrap_seed": 0
+      }
+    },
+    "llm@L30": {
+      "layer_index": 30,
+      "relative_depth": 0.625,
+      "delta_llm_minus_projected": -0.009572649374604225,
+      "bootstrap_95ci": {
+        "point_estimate": -0.009572649374604225,
+        "confidence": 0.95,
+        "lower": -0.01777777634561062,
+        "upper": -0.0013675206573680043,
+        "resamples": 10000,
+        "bootstrap_seed": 0
+      }
+    },
+    "llm@L36": {
+      "layer_index": 36,
+      "relative_depth": 0.75,
+      "delta_llm_minus_projected": -0.022564101964235306,
+      "bootstrap_95ci": {
+        "point_estimate": -0.022564101964235306,
+        "confidence": 0.95,
+        "lower": -0.031794868409633636,
+        "upper": -0.013846151530742645,
+        "resamples": 10000,
+        "bootstrap_seed": 0
+      }
+    },
+    "llm@L42": {
+      "layer_index": 42,
+      "relative_depth": 0.875,
+      "delta_llm_minus_projected": -0.007008546497672796,
+      "bootstrap_95ci": {
+        "point_estimate": -0.007008546497672796,
+        "confidence": 0.95,
+        "lower": -0.014358974061906338,
+        "upper": 0.0005128209013491869,
+        "resamples": 10000,
+        "bootstrap_seed": 0
+      }
+    },
+    "llm@L48": {
+      "layer_index": 48,
+      "relative_depth": 1.0,
+      "delta_llm_minus_projected": -0.013846153393387794,
+      "bootstrap_95ci": {
+        "point_estimate": -0.013846153393387794,
+        "confidence": 0.95,
+        "lower": -0.022393161430954933,
+        "upper": -0.0051282052882015705,
+        "resamples": 10000,
+        "bootstrap_seed": 0
+      }
+    }
+  }
+}
