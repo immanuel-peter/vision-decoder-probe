@@ -36,6 +36,6 @@ url = "https://download.pytorch.org/whl/cu129"
 explicit = true
 
 [tool.uv.sources]
-vision-tower-bench = { path = "../vision-tower-bench", editable = true }
+vision-tower-bench = { git = "https://github.com/immanuel-peter/vision-tower-bench.git" }
 torch = [{ index = "pytorch-cu129", marker = "sys_platform == 'linux'" }]
 torchvision = [{ index = "pytorch-cu129", marker = "sys_platform == 'linux'" }]

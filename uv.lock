@@ -1747,7 +1747,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "vision-tower-bench", editable = "../vision-tower-bench" }]
+requires-dist = [{ name = "vision-tower-bench", git = "https://github.com/immanuel-peter/vision-tower-bench.git" }]
 
 [package.metadata.requires-dev]
 dev = [
@@ -1758,7 +1758,7 @@ dev = [
 [[package]]
 name = "vision-tower-bench"
 version = "1.1.0"
-source = { editable = "../vision-tower-bench" }
+source = { git = "https://github.com/immanuel-peter/vision-tower-bench.git#89f4f5bf8f79053ed8d90c6511db52faaca2886b" }
 dependencies = [
     { name = "einops" },
     { name = "huggingface-hub" },
@@ -1774,34 +1774,6 @@ dependencies = [
     { name = "torchvision", version = "0.29.2", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'linux'" },
     { name = "transformers" },
 ]
-
-[package.metadata]
-requires-dist = [
-    { name = "datasets", marker = "extra == 'bench'", specifier = ">=5.0" },
-    { name = "einops", specifier = ">=0.8" },
-    { name = "huggingface-hub", specifier = ">=1.0" },
-    { name = "numpy", specifier = ">=1.26" },
-    { name = "open-clip-torch", specifier = ">=3.3" },
-    { name = "pillow", specifier = ">=10.0" },
-    { name = "requests", specifier = ">=2.31" },
-    { name = "safetensors", specifier = ">=0.4.3" },
-    { name = "scipy", marker = "extra == 'bench'", specifier = ">=1.11" },
-    { name = "timm", specifier = ">=1.0.29" },
-    { name = "torch", marker = "sys_platform != 'linux'", specifier = ">=2.13.0" },
-    { name = "torch", marker = "sys_platform == 'linux'", specifier = ">=2.13.0", index = "https://download.pytorch.org/whl/cu129" },
-    { name = "torchvision", marker = "sys_platform != 'linux'", specifier = ">=0.28.0" },
-    { name = "torchvision", marker = "sys_platform == 'linux'", specifier = ">=0.28.0", index = "https://download.pytorch.org/whl/cu129" },
-    { name = "transformers", specifier = ">=5.16.1" },
-]
-provides-extras = ["bench"]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pytest", specifier = ">=9.1.1" },
-    { name = "ruff", specifier = ">=0.17.5" },
-    { name = "vision-tower-bench", extras = ["bench"] },
-]
-figures = [{ name = "matplotlib", specifier = ">=3.11.1" }]
 
 [[package]]
 name = "wcwidth"
