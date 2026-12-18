@@ -104,6 +104,17 @@ class Nemotron3OmniAdapter:
             _compat_create_causal_mask._vdp_compat = True  # type: ignore[attr-defined]
             nemotron_h_mod.create_causal_mask = _compat_create_causal_mask
 
+        cache_cls = getattr(nemotron_h_mod, "NemotronHHybridDynamicCache", None)
+        if cache_cls is not None:
+            if not hasattr(cache_cls, "get_query_offset"):
+                cache_cls.get_query_offset = lambda self, layer_idx=0: self.get_seq_length(layer_idx)
+            if not hasattr(cache_cls, "get_mask_sizes"):
+                cache_cls.get_mask_sizes = (
+                    lambda self, query_length, layer_idx=0: (self.get_seq_length(layer_idx) + query_length, 0)
+                )
+            if not hasattr(cache_cls, "is_sliding"):
+                cache_cls.is_sliding = property(lambda self: [False] * len(self.layers_block_type))
+
         rm = self.model.vision_model.radio_model
         rm.summary_idxs.copy_(torch.arange(rm.summary_idxs.numel(), device=rm.summary_idxs.device))
         cond_weights = load_prefixed(

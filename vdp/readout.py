@@ -1,7 +1,9 @@
 import argparse
+import copy
 import json
 import time
 from pathlib import Path
+from typing import Any
 
 import torch
 import torch.nn.functional as F
@@ -28,6 +30,154 @@ def _class_token_lists(tokenizer, class_names: dict[str, str]) -> list[list[int]
     return token_lists
 
 
+def _repeat_cache(cache_obj: Any, batch_size: int) -> Any:
+    repeated = copy.copy(cache_obj)
+    if hasattr(repeated, "layers") and isinstance(repeated.layers, list):
+        new_layers = []
+        for layer in repeated.layers:
+            nl = copy.copy(layer)
+            for attr in ("keys", "values", "conv_states", "recurrent_states"):
+                t = getattr(nl, attr, None)
+                if isinstance(t, torch.Tensor) and t.numel() > 0:
+                    setattr(nl, attr, t.repeat_interleave(batch_size, dim=0).contiguous())
+            new_layers.append(nl)
+        repeated.layers = new_layers
+    for attr in ("conv_states", "ssm_states", "key_cache", "value_cache"):
+        container = getattr(repeated, attr, None)
+        if isinstance(container, list):
+            setattr(
+                repeated,
+                attr,
+                [
+                    t.repeat_interleave(batch_size, dim=0).contiguous()
+                    if isinstance(t, torch.Tensor) and t.numel() > 0
+                    else t
+                    for t in container
+                ],
+            )
+        elif isinstance(container, dict):
+            setattr(
+                repeated,
+                attr,
+                {
+                    k: (
+                        t.repeat_interleave(batch_size, dim=0).contiguous()
+                        if isinstance(t, torch.Tensor) and t.numel() > 0
+                        else t
+                    )
+                    for k, t in container.items()
+                },
+            )
+    return repeated
+
+
+@torch.inference_mode()
+def _prefill_with_cache(adapter: ParentAdapter, batch: Any) -> tuple[torch.Tensor, Any]:
+    target_device = next(adapter.model.parameters()).device
+    if adapter.spec.slug == "nemotron3_omni":
+        input_ids = batch.model_inputs["input_ids"].to(target_device)
+        attention_mask = batch.model_inputs["attention_mask"].to(target_device)
+        pixel_values = adapter._condition_pixels(
+            batch.model_inputs["pixel_values"].to(device=target_device, dtype=adapter.dtype)
+        )
+        inputs_embeds = adapter.model.language_model.get_input_embeddings()(input_ids)
+        bsz, seq_len, dim = inputs_embeds.shape
+        vit_embeds = adapter.model.extract_feature(pixel_values).to(
+            device=target_device, dtype=inputs_embeds.dtype
+        )
+        flat = inputs_embeds.reshape(bsz * seq_len, dim).clone()
+        flat[input_ids.reshape(-1) == adapter.model.img_context_token_id] = vit_embeds.reshape(-1, dim)
+        inputs_embeds = flat.reshape(bsz, seq_len, dim)
+        out = adapter.model.language_model(
+            inputs_embeds=inputs_embeds,
+            attention_mask=attention_mask,
+            use_cache=True,
+            return_dict=True,
+        )
+    else:
+        inputs = {
+            k: (
+                v.to(device=target_device, dtype=adapter.dtype)
+                if k == "pixel_values"
+                else v.to(device=target_device)
+            )
+            for k, v in batch.model_inputs.items()
+        }
+        out = adapter.model(**inputs, use_cache=True, return_dict=True)
+
+    cache_obj = getattr(out, "cache", None)
+    if cache_obj is None:
+        cache_obj = getattr(out, "past_key_values", None)
+    log_p_0 = F.log_softmax(out.logits[0, -1, :].float(), dim=-1).cpu()
+    return log_p_0, cache_obj
+
+
+@torch.inference_mode()
+def _score_all_classes_cached(
+    adapter: ParentAdapter,
+    image: Image.Image,
+    image_id: str,
+    stem: str,
+    class_tokens: list[list[int]],
+) -> tuple[int, int, torch.Tensor]:
+    batch = adapter.prepare_inputs([image], [image_id], text_suffix=stem)
+    base_len = batch.model_inputs["input_ids"].shape[1]
+    target_device = next(adapter.model.parameters()).device
+
+    log_p_0, cache_obj = _prefill_with_cache(adapter, batch)
+    first_tok_ids = torch.tensor([toks[0] for toks in class_tokens], dtype=torch.long)
+    first_scores = log_p_0[first_tok_ids]
+    first_pred = int(first_scores.argmax().item())
+
+    scores = first_scores.clone()
+    multi_ids = [cid for cid, toks in enumerate(class_tokens) if len(toks) > 1]
+    if multi_ids and cache_obj is not None:
+        max_len = max(len(class_tokens[cid]) for cid in multi_ids)
+        k_count = len(multi_ids)
+        batched_cache = _repeat_cache(cache_obj, k_count)
+        if adapter.spec.slug == "nemotron3_omni":
+            batched_cache.has_previous_state = True
+        cur_len = base_len
+        for step in range(max_len - 1):
+            step_toks = [
+                class_tokens[cid][step] if step < len(class_tokens[cid]) - 1 else 0
+                for cid in multi_ids
+            ]
+            tok_in = torch.tensor(step_toks, dtype=torch.long, device=target_device).unsqueeze(1)
+            attn = torch.ones((k_count, cur_len + 1), dtype=torch.long, device=target_device)
+            pos = torch.full((k_count, 1), cur_len, dtype=torch.long, device=target_device)
+            if adapter.spec.slug == "nemotron3_omni":
+                cpos = torch.tensor([cur_len], dtype=torch.long, device=target_device)
+                step_out = adapter.model.language_model(
+                    input_ids=tok_in,
+                    attention_mask=attn,
+                    position_ids=pos,
+                    cache_position=cpos,
+                    past_key_values=batched_cache,
+                    use_cache=True,
+                    return_dict=True,
+                )
+            else:
+                step_out = adapter.model(
+                    input_ids=tok_in,
+                    attention_mask=attn,
+                    position_ids=pos,
+                    cache=batched_cache,
+                    use_cache=True,
+                    return_dict=True,
+                )
+            step_lp = F.log_softmax(step_out.logits[:, -1, :].float(), dim=-1).cpu()
+            for row_idx, cid in enumerate(multi_ids):
+                if step < len(class_tokens[cid]) - 1:
+                    scores[cid] += step_lp[row_idx, class_tokens[cid][step + 1]]
+            cur_len += 1
+        del batched_cache
+    del cache_obj
+
+    summed_pred = int(scores.argmax().item())
+    return first_pred, summed_pred, scores
+
+
 def _score_multi_token_class(
     adapter: ParentAdapter,
     image: Image.Image,
@@ -39,7 +189,6 @@ def _score_multi_token_class(
     if len(class_tokens) == 1:
         return float(log_p_0[class_tokens[0]].item())
 
-    # Prefill [prefix, img, stem, tok_0..tok_{m-2}] and sum exact log-probs for tok_0..tok_{m-1}
     base_batch = adapter.prepare_inputs([image], [image_id], text_suffix=stem)
     base_ids = base_batch.model_inputs["input_ids"]
     base_len = base_ids.shape[1]
@@ -72,10 +221,7 @@ def _score_condition_logits(
 ) -> dict:
     first_preds = []
     summed_preds = []
-    extra_forwards = 0
     started = time.perf_counter()
-
-    first_tok_ids = torch.tensor([toks[0] for toks in class_tokens], dtype=torch.long)
 
     for idx, img_id in enumerate(test_ids):
         candidates = list(image_dir.glob(f"{img_id}.*"))
@@ -84,37 +230,15 @@ def _score_condition_logits(
         with Image.open(candidates[0]) as raw:
             img = raw.convert("RGB")
 
-        batch = adapter.prepare_inputs([img], [img_id], text_suffix=stem)
-        out = adapter.forward_prefill(batch, output_hidden_states=False)
-        log_p_0 = F.log_softmax(out.logits[0, -1, :].float(), dim=-1).cpu()
-        upper_bounds = log_p_0[first_tok_ids]
-        first_pred = int(upper_bounds.argmax().item())
+        first_pred, summed_pred, _ = _score_all_classes_cached(adapter, img, img_id, stem, class_tokens)
         first_preds.append(first_pred)
-
-        # Exact branch-and-bound over all 100 classes using upper bound UB(c) = log P(tok_0(c))
-        order = torch.argsort(upper_bounds, descending=True).tolist()
-        best_score = float("-inf")
-        best_class = first_pred
-        for cls_id in order:
-            ub = float(upper_bounds[cls_id].item())
-            if ub <= best_score:
-                break
-            toks = class_tokens[cls_id]
-            if len(toks) == 1:
-                score = ub
-            else:
-                score = _score_multi_token_class(adapter, img, img_id, stem, toks, log_p_0)
-                extra_forwards += 1
-            if score > best_score:
-                best_score = score
-                best_class = cls_id
-        summed_preds.append(best_class)
+        summed_preds.append(summed_pred)
 
         if (idx + 1) % 50 == 0 or idx + 1 == len(test_ids):
             elapsed = time.perf_counter() - started
             print(
                 f"E3 {image_dir.name} {idx + 1}/{len(test_ids)}  "
-                f"avg_extra_fwd={extra_forwards / (idx + 1):.2f}  {elapsed:.1f}s",
+                f"{(idx + 1) / elapsed:.2f} img/s  {elapsed:.1f}s",
                 flush=True,
             )
 
@@ -125,7 +249,7 @@ def _score_condition_logits(
         "summed_logprob_correct": summed_correct,
         "first_token_accuracy": first_correct.mean().item(),
         "summed_logprob_accuracy": summed_correct.mean().item(),
-        "avg_extra_forwards_per_image": round(extra_forwards / len(test_ids), 3),
+        "scoring_mode": "kv_cached_batched",
         "seconds": round(time.perf_counter() - started, 2),
     }
 
@@ -208,7 +332,6 @@ def main(argv: list[str] | None = None) -> None:
     label_map = labels_payload["labels"]
     class_names = labels_payload["class_names"]
 
-    # Determine the exact 2,000-image perturbation cohort order from occ50 cache
     slices = cache.slices(args.occ50_cache)
     proj_slice = [s for s in slices if s[0] == "projected"][0]
     llm_final_slice = max((s for s in slices if s[0] == "llm"), key=lambda s: s[1])
@@ -264,7 +387,7 @@ def main(argv: list[str] | None = None) -> None:
             "gap_first_minus_probe_projected_ci95": [round(float(gap_first_proj["lower"]), 6), round(float(gap_first_proj["upper"]), 6)],
             "gap_summed_minus_probe_projected": round(float(gap_sum_proj["point_estimate"]), 6),
             "gap_summed_minus_probe_projected_ci95": [round(float(gap_sum_proj["lower"]), 6), round(float(gap_sum_proj["upper"]), 6)],
-            "avg_extra_forwards_per_image": scored["avg_extra_forwards_per_image"],
+            "scoring_mode": scored["scoring_mode"],
             "seconds": scored["seconds"],
         }
         print(
