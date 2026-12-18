@@ -11,8 +11,10 @@ from vtb.adapters.nemotron_omni import (
     PATCH_SIZE,
     SOURCE_REPO,
     SOURCE_REVISION,
+    VISION_SHARD,
     Preprocess,
 )
+from vtb.shards import load_prefixed
 
 from vdp.adapters.base import register_adapter
 from vdp.adapters.qwen3_8 import _locate_spans
@@ -61,6 +63,11 @@ class Nemotron3OmniAdapter:
         if max_layer is not None and not 1 <= max_layer <= self.spec.num_layers:
             raise ValueError(f"max_layer must be in [1, {self.spec.num_layers}], got {max_layer}")
 
+        import transformers.integrations as tf_integrations
+
+        if not hasattr(tf_integrations, "use_kernel_func_from_hub"):
+            tf_integrations.use_kernel_func_from_hub = tf_integrations.use_kernel_forward_from_hub
+
         self.tokenizer = AutoTokenizer.from_pretrained(
             self.spec.model_id,
             revision=self.spec.revision,
@@ -80,9 +87,34 @@ class Nemotron3OmniAdapter:
 
         if self.device != "auto":
             self.model.to(self.device)
-        conditioner = self.model.vision_model.radio_model.input_conditioner
-        if hasattr(conditioner, "dtype"):
-            conditioner.dtype = self.dtype
+        import sys
+
+        nemotron_h_mod = sys.modules[self.model.language_model.__class__.__module__]
+        orig_create_causal_mask = nemotron_h_mod.create_causal_mask
+        if not getattr(orig_create_causal_mask, "_vdp_compat", False):
+
+            def _compat_create_causal_mask(*args: Any, **kwargs: Any) -> Any:
+                if "input_embeds" in kwargs:
+                    kwargs["inputs_embeds"] = kwargs.pop("input_embeds")
+                kwargs.pop("cache_position", None)
+                if "past_key_values" in kwargs and "cache" not in kwargs:
+                    kwargs["cache"] = kwargs.pop("past_key_values")
+                return orig_create_causal_mask(*args, **kwargs)
+
+            _compat_create_causal_mask._vdp_compat = True  # type: ignore[attr-defined]
+            nemotron_h_mod.create_causal_mask = _compat_create_causal_mask
+
+        rm = self.model.vision_model.radio_model
+        rm.summary_idxs.copy_(torch.arange(rm.summary_idxs.numel(), device=rm.summary_idxs.device))
+        cond_weights = load_prefixed(
+            self.spec.model_id,
+            [VISION_SHARD],
+            "vision_model.radio_model.input_conditioner.",
+            revision=self.spec.revision,
+        )
+        target_device = next(self.model.vision_model.parameters()).device
+        self._norm_mean = cond_weights["norm_mean"].to(device=target_device, dtype=self.dtype)
+        self._norm_std = cond_weights["norm_std"].to(device=target_device, dtype=self.dtype)
 
     def decoder_layers(self) -> Sequence[nn.Module]:
         self._require_loaded()
@@ -154,6 +186,9 @@ class Nemotron3OmniAdapter:
     ) -> PreparedBatch:
         return self._build_batch(images_per_row, row_ids, text_suffix=text_suffix)
 
+    def _condition_pixels(self, pixel_values: torch.Tensor) -> torch.Tensor:
+        return (pixel_values - self._norm_mean) / self._norm_std
+
     @torch.inference_mode()
     def forward_prefill(
         self,
@@ -165,7 +200,9 @@ class Nemotron3OmniAdapter:
         target_device = next(self.model.parameters()).device
         input_ids = batch.model_inputs["input_ids"].to(target_device)
         attention_mask = batch.model_inputs["attention_mask"].to(target_device)
-        pixel_values = batch.model_inputs["pixel_values"].to(device=target_device, dtype=self.dtype)
+        pixel_values = self._condition_pixels(
+            batch.model_inputs["pixel_values"].to(device=target_device, dtype=self.dtype)
+        )
 
         inputs_embeds = self.model.language_model.get_input_embeddings()(input_ids)
         bsz, seq_len, dim = inputs_embeds.shape
@@ -188,7 +225,9 @@ class Nemotron3OmniAdapter:
     def extract_projected(self, batch: PreparedBatch) -> torch.Tensor:
         self._require_loaded()
         target_device = next(self.model.vision_model.parameters()).device
-        pixel_values = batch.model_inputs["pixel_values"].to(device=target_device, dtype=self.dtype)
+        pixel_values = self._condition_pixels(
+            batch.model_inputs["pixel_values"].to(device=target_device, dtype=self.dtype)
+        )
         projected = self.model.extract_feature(pixel_values)
         return projected.reshape(len(batch.image_ids), self._tokens_per_image, -1).cpu()
 
