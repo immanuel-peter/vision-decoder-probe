@@ -1,0 +1,1464 @@
+{
+  "task": "depth",
+  "headline_metric": "d1",
+  "higher_is_better": true,
+  "images": 771,
+  "train_images": 541,
+  "test_images": 115,
+  "feature_provenance": {
+    "cache_run": "/data/vdp/cache/diode/gemma4_31b_448_full",
+    "metadata_file": null
+  },
+  "device": "cuda",
+  "batch_size": 8,
+  "capacity_matched": true,
+  "width": 512,
+  "head": "multiscale",
+  "epochs": 10,
+  "seeds": 3,
+  "learning_rates": [
+    0.0001,
+    0.0003,
+    0.001,
+    0.003,
+    0.01,
+    0.03
+  ],
+  "cells": [
+    {
+      "d1": 0.5698,
+      "d1_std": 0.0023,
+      "d2": 0.8248,
+      "d2_std": 0.0017,
+      "d3": 0.9166,
+      "d3_std": 0.0006,
+      "rmse": 4.4333,
+      "rmse_std": 0.0279,
+      "images": 115,
+      "coverage": 0.8711,
+      "by_scene": {
+        "indoors": {
+          "d1": 0.5992,
+          "d1_std": 0.0036,
+          "d2": 0.8702,
+          "d2_std": 0.0017,
+          "d3": 0.9569,
+          "d3_std": 0.0009,
+          "rmse": 0.8816,
+          "rmse_std": 0.011,
+          "images": 51,
+          "coverage": 0.989
+        },
+        "outdoor": {
+          "d1": 0.5463,
+          "d1_std": 0.0029,
+          "d2": 0.7888,
+          "d2_std": 0.0017,
+          "d3": 0.8844,
+          "d3_std": 0.001,
+          "rmse": 7.2636,
+          "rmse_std": 0.0542,
+          "images": 64,
+          "coverage": 0.7771
+        }
+      },
+      "learning_rate": 0.003,
+      "val_metric": "d1",
+      "val_score": 0.5738,
+      "learning_rate_search": {
+        "0.0001": 0.2849,
+        "0.0003": 0.5167,
+        "0.001": 0.5654,
+        "0.003": 0.5738,
+        "0.01": 0.5689,
+        "0.03": 0.1244
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.5674,
+          "d2": 0.8261,
+          "d3": 0.9172,
+          "rmse": 4.4113,
+          "images": 115,
+          "coverage": 0.8711,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.599,
+              "d2": 0.8715,
+              "d3": 0.9581,
+              "rmse": 0.8731,
+              "images": 51,
+              "coverage": 0.989
+            },
+            "outdoor": {
+              "d1": 0.5422,
+              "d2": 0.7899,
+              "d3": 0.8847,
+              "rmse": 7.2308,
+              "images": 64,
+              "coverage": 0.7771
+            }
+          }
+        },
+        {
+          "d1": 0.5728,
+          "d2": 0.8224,
+          "d3": 0.9158,
+          "rmse": 4.4726,
+          "images": 115,
+          "coverage": 0.8711,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.6037,
+              "d2": 0.8677,
+              "d3": 0.9569,
+              "rmse": 0.8745,
+              "images": 51,
+              "coverage": 0.989
+            },
+            "outdoor": {
+              "d1": 0.5482,
+              "d2": 0.7864,
+              "d3": 0.8831,
+              "rmse": 7.3399,
+              "images": 64,
+              "coverage": 0.7771
+            }
+          }
+        },
+        {
+          "d1": 0.5691,
+          "d2": 0.826,
+          "d3": 0.9167,
+          "rmse": 4.4159,
+          "images": 115,
+          "coverage": 0.8711,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.5949,
+              "d2": 0.8713,
+              "d3": 0.9558,
+              "rmse": 0.8971,
+              "images": 51,
+              "coverage": 0.989
+            },
+            "outdoor": {
+              "d1": 0.5485,
+              "d2": 0.79,
+              "d3": 0.8855,
+              "rmse": 7.22,
+              "images": 64,
+              "coverage": 0.7771
+            }
+          }
+        }
+      ],
+      "max_depth": 299.83,
+      "model_id": "google/gemma-4-31B-it",
+      "stage": "llm",
+      "layer_index": 8,
+      "relative_depth": 0.13333333333333333,
+      "token_width": 512,
+      "grid": 10,
+      "trainable_parameters": 1444608,
+      "seconds": 41.2
+    },
+    {
+      "d1": 0.5683,
+      "d1_std": 0.0013,
+      "d2": 0.8223,
+      "d2_std": 0.0017,
+      "d3": 0.92,
+      "d3_std": 0.0007,
+      "rmse": 4.4228,
+      "rmse_std": 0.0074,
+      "images": 115,
+      "coverage": 0.8711,
+      "by_scene": {
+        "indoors": {
+          "d1": 0.5911,
+          "d1_std": 0.0028,
+          "d2": 0.8548,
+          "d2_std": 0.0039,
+          "d3": 0.9567,
+          "d3_std": 0.0015,
+          "rmse": 0.9153,
+          "rmse_std": 0.0033,
+          "images": 51,
+          "coverage": 0.989
+        },
+        "outdoor": {
+          "d1": 0.55,
+          "d1_std": 0.0038,
+          "d2": 0.7964,
+          "d2_std": 0.0026,
+          "d3": 0.8907,
+          "d3_std": 0.0021,
+          "rmse": 7.2178,
+          "rmse_std": 0.0106,
+          "images": 64,
+          "coverage": 0.7771
+        }
+      },
+      "learning_rate": 0.003,
+      "val_metric": "d1",
+      "val_score": 0.5738,
+      "learning_rate_search": {
+        "0.0001": 0.2798,
+        "0.0003": 0.4723,
+        "0.001": 0.5694,
+        "0.003": 0.5738,
+        "0.01": 0.5549,
+        "0.03": 0.5642
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.5664,
+          "d2": 0.8202,
+          "d3": 0.9199,
+          "rmse": 4.4276,
+          "images": 115,
+          "coverage": 0.8711,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.5922,
+              "d2": 0.8495,
+              "d3": 0.9549,
+              "rmse": 0.9172,
+              "images": 51,
+              "coverage": 0.989
+            },
+            "outdoor": {
+              "d1": 0.5458,
+              "d2": 0.7969,
+              "d3": 0.8919,
+              "rmse": 7.2249,
+              "images": 64,
+              "coverage": 0.7771
+            }
+          }
+        },
+        {
+          "d1": 0.5693,
+          "d2": 0.8244,
+          "d3": 0.9209,
+          "rmse": 4.4124,
+          "images": 115,
+          "coverage": 0.8711,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.5873,
+              "d2": 0.8558,
+              "d3": 0.9565,
+              "rmse": 0.9107,
+              "images": 51,
+              "coverage": 0.989
+            },
+            "outdoor": {
+              "d1": 0.555,
+              "d2": 0.7993,
+              "d3": 0.8925,
+              "rmse": 7.2028,
+              "images": 64,
+              "coverage": 0.7771
+            }
+          }
+        },
+        {
+          "d1": 0.5691,
+          "d2": 0.8222,
+          "d3": 0.9191,
+          "rmse": 4.4284,
+          "images": 115,
+          "coverage": 0.8711,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.5939,
+              "d2": 0.859,
+              "d3": 0.9586,
+              "rmse": 0.918,
+              "images": 51,
+              "coverage": 0.989
+            },
+            "outdoor": {
+              "d1": 0.5493,
+              "d2": 0.7929,
+              "d3": 0.8877,
+              "rmse": 7.2258,
+              "images": 64,
+              "coverage": 0.7771
+            }
+          }
+        }
+      ],
+      "max_depth": 299.83,
+      "model_id": "google/gemma-4-31B-it",
+      "stage": "llm",
+      "layer_index": 15,
+      "relative_depth": 0.25,
+      "token_width": 512,
+      "grid": 10,
+      "trainable_parameters": 1444608,
+      "seconds": 39.0
+    },
+    {
+      "d1": 0.589,
+      "d1_std": 0.0004,
+      "d2": 0.8275,
+      "d2_std": 0.001,
+      "d3": 0.9178,
+      "d3_std": 0.0008,
+      "rmse": 4.3801,
+      "rmse_std": 0.012,
+      "images": 115,
+      "coverage": 0.8711,
+      "by_scene": {
+        "indoors": {
+          "d1": 0.6124,
+          "d1_std": 0.0016,
+          "d2": 0.8565,
+          "d2_std": 0.0003,
+          "d3": 0.9487,
+          "d3_std": 0.0013,
+          "rmse": 0.89,
+          "rmse_std": 0.0033,
+          "images": 51,
+          "coverage": 0.989
+        },
+        "outdoor": {
+          "d1": 0.5703,
+          "d1_std": 0.0009,
+          "d2": 0.8044,
+          "d2_std": 0.0016,
+          "d3": 0.8932,
+          "d3_std": 0.0007,
+          "rmse": 7.1613,
+          "rmse_std": 0.0199,
+          "images": 64,
+          "coverage": 0.7771
+        }
+      },
+      "learning_rate": 0.003,
+      "val_metric": "d1",
+      "val_score": 0.5905,
+      "learning_rate_search": {
+        "0.0001": 0.2956,
+        "0.0003": 0.4904,
+        "0.001": 0.581,
+        "0.003": 0.5905,
+        "0.01": 0.5862,
+        "0.03": 0.5455
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.5886,
+          "d2": 0.8288,
+          "d3": 0.9168,
+          "rmse": 4.3827,
+          "images": 115,
+          "coverage": 0.8711,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.6101,
+              "d2": 0.8568,
+              "d3": 0.9469,
+              "rmse": 0.8871,
+              "images": 51,
+              "coverage": 0.989
+            },
+            "outdoor": {
+              "d1": 0.5714,
+              "d2": 0.8065,
+              "d3": 0.8928,
+              "rmse": 7.1682,
+              "images": 64,
+              "coverage": 0.7771
+            }
+          }
+        },
+        {
+          "d1": 0.5896,
+          "d2": 0.8264,
+          "d3": 0.9181,
+          "rmse": 4.3643,
+          "images": 115,
+          "coverage": 0.8711,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.6137,
+              "d2": 0.8561,
+              "d3": 0.9499,
+              "rmse": 0.8883,
+              "images": 51,
+              "coverage": 0.989
+            },
+            "outdoor": {
+              "d1": 0.5705,
+              "d2": 0.8027,
+              "d3": 0.8927,
+              "rmse": 7.1342,
+              "images": 64,
+              "coverage": 0.7771
+            }
+          }
+        },
+        {
+          "d1": 0.5887,
+          "d2": 0.8274,
+          "d3": 0.9186,
+          "rmse": 4.3934,
+          "images": 115,
+          "coverage": 0.8711,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.6133,
+              "d2": 0.8566,
+              "d3": 0.9492,
+              "rmse": 0.8946,
+              "images": 51,
+              "coverage": 0.989
+            },
+            "outdoor": {
+              "d1": 0.5691,
+              "d2": 0.804,
+              "d3": 0.8942,
+              "rmse": 7.1815,
+              "images": 64,
+              "coverage": 0.7771
+            }
+          }
+        }
+      ],
+      "max_depth": 299.83,
+      "model_id": "google/gemma-4-31B-it",
+      "stage": "llm",
+      "layer_index": 22,
+      "relative_depth": 0.36666666666666664,
+      "token_width": 512,
+      "grid": 10,
+      "trainable_parameters": 1444608,
+      "seconds": 39.0
+    },
+    {
+      "d1": 0.5397,
+      "d1_std": 0.0036,
+      "d2": 0.7932,
+      "d2_std": 0.0006,
+      "d3": 0.8991,
+      "d3_std": 0.0008,
+      "rmse": 4.7031,
+      "rmse_std": 0.0404,
+      "images": 115,
+      "coverage": 0.8711,
+      "by_scene": {
+        "indoors": {
+          "d1": 0.5717,
+          "d1_std": 0.0052,
+          "d2": 0.8218,
+          "d2_std": 0.0068,
+          "d3": 0.9281,
+          "d3_std": 0.0028,
+          "rmse": 1.0425,
+          "rmse_std": 0.0092,
+          "images": 51,
+          "coverage": 0.989
+        },
+        "outdoor": {
+          "d1": 0.5142,
+          "d1_std": 0.0078,
+          "d2": 0.7703,
+          "d2_std": 0.0053,
+          "d3": 0.876,
+          "d3_std": 0.0009,
+          "rmse": 7.62,
+          "rmse_std": 0.0655,
+          "images": 64,
+          "coverage": 0.7771
+        }
+      },
+      "learning_rate": 0.01,
+      "val_metric": "d1",
+      "val_score": 0.5321,
+      "learning_rate_search": {
+        "0.0001": 0.2502,
+        "0.0003": 0.4661,
+        "0.001": 0.5235,
+        "0.003": 0.5286,
+        "0.01": 0.5321,
+        "0.03": 0.4109
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.5448,
+          "d2": 0.7925,
+          "d3": 0.8981,
+          "rmse": 4.6735,
+          "images": 115,
+          "coverage": 0.8711,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.5727,
+              "d2": 0.8143,
+              "d3": 0.9251,
+              "rmse": 1.0335,
+              "images": 51,
+              "coverage": 0.989
+            },
+            "outdoor": {
+              "d1": 0.5226,
+              "d2": 0.7752,
+              "d3": 0.8766,
+              "rmse": 7.5742,
+              "images": 64,
+              "coverage": 0.7771
+            }
+          }
+        },
+        {
+          "d1": 0.5366,
+          "d2": 0.793,
+          "d3": 0.9001,
+          "rmse": 4.7602,
+          "images": 115,
+          "coverage": 0.8711,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.5776,
+              "d2": 0.8307,
+              "d3": 0.9318,
+              "rmse": 1.0552,
+              "images": 51,
+              "coverage": 0.989
+            },
+            "outdoor": {
+              "d1": 0.5039,
+              "d2": 0.763,
+              "d3": 0.8748,
+              "rmse": 7.7126,
+              "images": 64,
+              "coverage": 0.7771
+            }
+          }
+        },
+        {
+          "d1": 0.5378,
+          "d2": 0.794,
+          "d3": 0.8991,
+          "rmse": 4.6755,
+          "images": 115,
+          "coverage": 0.8711,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.5649,
+              "d2": 0.8205,
+              "d3": 0.9273,
+              "rmse": 1.0389,
+              "images": 51,
+              "coverage": 0.989
+            },
+            "outdoor": {
+              "d1": 0.5162,
+              "d2": 0.7728,
+              "d3": 0.8767,
+              "rmse": 7.5733,
+              "images": 64,
+              "coverage": 0.7771
+            }
+          }
+        }
+      ],
+      "max_depth": 299.83,
+      "model_id": "google/gemma-4-31B-it",
+      "stage": "llm",
+      "layer_index": 30,
+      "relative_depth": 0.5,
+      "token_width": 512,
+      "grid": 10,
+      "trainable_parameters": 1444608,
+      "seconds": 39.0
+    },
+    {
+      "d1": 0.5114,
+      "d1_std": 0.0037,
+      "d2": 0.7778,
+      "d2_std": 0.0035,
+      "d3": 0.8909,
+      "d3_std": 0.0018,
+      "rmse": 4.8152,
+      "rmse_std": 0.0167,
+      "images": 115,
+      "coverage": 0.8711,
+      "by_scene": {
+        "indoors": {
+          "d1": 0.5409,
+          "d1_std": 0.0072,
+          "d2": 0.8108,
+          "d2_std": 0.0058,
+          "d3": 0.9245,
+          "d3_std": 0.0023,
+          "rmse": 1.1004,
+          "rmse_std": 0.0058,
+          "images": 51,
+          "coverage": 0.989
+        },
+        "outdoor": {
+          "d1": 0.4879,
+          "d1_std": 0.0063,
+          "d2": 0.7515,
+          "d2_std": 0.0033,
+          "d3": 0.8641,
+          "d3_std": 0.0017,
+          "rmse": 7.7755,
+          "rmse_std": 0.0256,
+          "images": 64,
+          "coverage": 0.7771
+        }
+      },
+      "learning_rate": 0.01,
+      "val_metric": "d1",
+      "val_score": 0.4988,
+      "learning_rate_search": {
+        "0.0001": 0.2283,
+        "0.0003": 0.4021,
+        "0.001": 0.4678,
+        "0.003": 0.4928,
+        "0.01": 0.4988,
+        "0.03": 0.4029
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.5118,
+          "d2": 0.7737,
+          "d3": 0.8889,
+          "rmse": 4.8356,
+          "images": 115,
+          "coverage": 0.8711,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.5324,
+              "d2": 0.8026,
+              "d3": 0.9213,
+              "rmse": 1.1083,
+              "images": 51,
+              "coverage": 0.989
+            },
+            "outdoor": {
+              "d1": 0.4955,
+              "d2": 0.7506,
+              "d3": 0.8631,
+              "rmse": 7.8058,
+              "images": 64,
+              "coverage": 0.7771
+            }
+          }
+        },
+        {
+          "d1": 0.5067,
+          "d2": 0.7775,
+          "d3": 0.8905,
+          "rmse": 4.8154,
+          "images": 115,
+          "coverage": 0.8711,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.5402,
+              "d2": 0.8146,
+              "d3": 0.9254,
+              "rmse": 1.0984,
+              "images": 51,
+              "coverage": 0.989
+            },
+            "outdoor": {
+              "d1": 0.48,
+              "d2": 0.748,
+              "d3": 0.8627,
+              "rmse": 7.7775,
+              "images": 64,
+              "coverage": 0.7771
+            }
+          }
+        },
+        {
+          "d1": 0.5157,
+          "d2": 0.7822,
+          "d3": 0.8933,
+          "rmse": 4.7946,
+          "images": 115,
+          "coverage": 0.8711,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.55,
+              "d2": 0.8151,
+              "d3": 0.9268,
+              "rmse": 1.0946,
+              "images": 51,
+              "coverage": 0.989
+            },
+            "outdoor": {
+              "d1": 0.4883,
+              "d2": 0.7559,
+              "d3": 0.8665,
+              "rmse": 7.7431,
+              "images": 64,
+              "coverage": 0.7771
+            }
+          }
+        }
+      ],
+      "max_depth": 299.83,
+      "model_id": "google/gemma-4-31B-it",
+      "stage": "llm",
+      "layer_index": 38,
+      "relative_depth": 0.6333333333333333,
+      "token_width": 512,
+      "grid": 10,
+      "trainable_parameters": 1444608,
+      "seconds": 39.2
+    },
+    {
+      "d1": 0.4733,
+      "d1_std": 0.0029,
+      "d2": 0.7473,
+      "d2_std": 0.0021,
+      "d3": 0.8734,
+      "d3_std": 0.0012,
+      "rmse": 5.0527,
+      "rmse_std": 0.0036,
+      "images": 115,
+      "coverage": 0.8711,
+      "by_scene": {
+        "indoors": {
+          "d1": 0.492,
+          "d1_std": 0.0025,
+          "d2": 0.7691,
+          "d2_std": 0.003,
+          "d3": 0.8967,
+          "d3_std": 0.0018,
+          "rmse": 1.2568,
+          "rmse_std": 0.0152,
+          "images": 51,
+          "coverage": 0.989
+        },
+        "outdoor": {
+          "d1": 0.4585,
+          "d1_std": 0.0042,
+          "d2": 0.7299,
+          "d2_std": 0.0019,
+          "d3": 0.8548,
+          "d3_std": 0.0007,
+          "rmse": 8.0775,
+          "rmse_std": 0.014,
+          "images": 64,
+          "coverage": 0.7771
+        }
+      },
+      "learning_rate": 0.003,
+      "val_metric": "d1",
+      "val_score": 0.4479,
+      "learning_rate_search": {
+        "0.0001": 0.2233,
+        "0.0003": 0.3598,
+        "0.001": 0.43,
+        "0.003": 0.4479,
+        "0.01": 0.4361,
+        "0.03": 0.1244
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.4774,
+          "d2": 0.75,
+          "d3": 0.8748,
+          "rmse": 5.0576,
+          "images": 115,
+          "coverage": 0.8711,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.4944,
+              "d2": 0.7719,
+              "d3": 0.8987,
+              "rmse": 1.2624,
+              "images": 51,
+              "coverage": 0.989
+            },
+            "outdoor": {
+              "d1": 0.4638,
+              "d2": 0.7325,
+              "d3": 0.8558,
+              "rmse": 8.0819,
+              "images": 64,
+              "coverage": 0.7771
+            }
+          }
+        },
+        {
+          "d1": 0.4709,
+          "d2": 0.7469,
+          "d3": 0.8734,
+          "rmse": 5.0516,
+          "images": 115,
+          "coverage": 0.8711,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.493,
+              "d2": 0.7705,
+              "d3": 0.897,
+              "rmse": 1.2361,
+              "images": 51,
+              "coverage": 0.989
+            },
+            "outdoor": {
+              "d1": 0.4534,
+              "d2": 0.7282,
+              "d3": 0.8546,
+              "rmse": 8.092,
+              "images": 64,
+              "coverage": 0.7771
+            }
+          }
+        },
+        {
+          "d1": 0.4717,
+          "d2": 0.7449,
+          "d3": 0.8719,
+          "rmse": 5.0489,
+          "images": 115,
+          "coverage": 0.8711,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.4885,
+              "d2": 0.7649,
+              "d3": 0.8943,
+              "rmse": 1.272,
+              "images": 51,
+              "coverage": 0.989
+            },
+            "outdoor": {
+              "d1": 0.4583,
+              "d2": 0.7289,
+              "d3": 0.854,
+              "rmse": 8.0585,
+              "images": 64,
+              "coverage": 0.7771
+            }
+          }
+        }
+      ],
+      "max_depth": 299.83,
+      "model_id": "google/gemma-4-31B-it",
+      "stage": "llm",
+      "layer_index": 45,
+      "relative_depth": 0.75,
+      "token_width": 512,
+      "grid": 10,
+      "trainable_parameters": 1444608,
+      "seconds": 38.7
+    },
+    {
+      "d1": 0.3884,
+      "d1_std": 0.001,
+      "d2": 0.67,
+      "d2_std": 0.0008,
+      "d3": 0.8199,
+      "d3_std": 0.0006,
+      "rmse": 5.5578,
+      "rmse_std": 0.0343,
+      "images": 115,
+      "coverage": 0.8711,
+      "by_scene": {
+        "indoors": {
+          "d1": 0.4059,
+          "d1_std": 0.0005,
+          "d2": 0.6913,
+          "d2_std": 0.0024,
+          "d3": 0.8352,
+          "d3_std": 0.0012,
+          "rmse": 1.5425,
+          "rmse_std": 0.0078,
+          "images": 51,
+          "coverage": 0.989
+        },
+        "outdoor": {
+          "d1": 0.3745,
+          "d1_std": 0.0015,
+          "d2": 0.6532,
+          "d2_std": 0.0017,
+          "d3": 0.8078,
+          "d3_std": 0.0018,
+          "rmse": 8.7574,
+          "rmse_std": 0.0673,
+          "images": 64,
+          "coverage": 0.7771
+        }
+      },
+      "learning_rate": 0.003,
+      "val_metric": "d1",
+      "val_score": 0.3607,
+      "learning_rate_search": {
+        "0.0001": 0.1937,
+        "0.0003": 0.2747,
+        "0.001": 0.3456,
+        "0.003": 0.3607,
+        "0.01": 0.3392,
+        "0.03": 0.1244
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.3898,
+          "d2": 0.6709,
+          "d3": 0.8204,
+          "rmse": 5.5135,
+          "images": 115,
+          "coverage": 0.8711,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.4063,
+              "d2": 0.6907,
+              "d3": 0.8335,
+              "rmse": 1.5497,
+              "images": 51,
+              "coverage": 0.989
+            },
+            "outdoor": {
+              "d1": 0.3766,
+              "d2": 0.6552,
+              "d3": 0.81,
+              "rmse": 8.6722,
+              "images": 64,
+              "coverage": 0.7771
+            }
+          }
+        },
+        {
+          "d1": 0.3877,
+          "d2": 0.6703,
+          "d3": 0.8191,
+          "rmse": 5.5972,
+          "images": 115,
+          "coverage": 0.8711,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.4061,
+              "d2": 0.6944,
+              "d3": 0.8359,
+              "rmse": 1.5317,
+              "images": 51,
+              "coverage": 0.989
+            },
+            "outdoor": {
+              "d1": 0.3731,
+              "d2": 0.6511,
+              "d3": 0.8057,
+              "rmse": 8.8368,
+              "images": 64,
+              "coverage": 0.7771
+            }
+          }
+        },
+        {
+          "d1": 0.3877,
+          "d2": 0.6689,
+          "d3": 0.8202,
+          "rmse": 5.5626,
+          "images": 115,
+          "coverage": 0.8711,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.4052,
+              "d2": 0.6887,
+              "d3": 0.8361,
+              "rmse": 1.546,
+              "images": 51,
+              "coverage": 0.989
+            },
+            "outdoor": {
+              "d1": 0.3739,
+              "d2": 0.6532,
+              "d3": 0.8076,
+              "rmse": 8.7633,
+              "images": 64,
+              "coverage": 0.7771
+            }
+          }
+        }
+      ],
+      "max_depth": 299.83,
+      "model_id": "google/gemma-4-31B-it",
+      "stage": "llm",
+      "layer_index": 52,
+      "relative_depth": 0.8666666666666667,
+      "token_width": 512,
+      "grid": 10,
+      "trainable_parameters": 1444608,
+      "seconds": 39.2
+    },
+    {
+      "d1": 0.3653,
+      "d1_std": 0.0065,
+      "d2": 0.6366,
+      "d2_std": 0.0072,
+      "d3": 0.7923,
+      "d3_std": 0.0059,
+      "rmse": 5.8504,
+      "rmse_std": 0.0361,
+      "images": 115,
+      "coverage": 0.8711,
+      "by_scene": {
+        "indoors": {
+          "d1": 0.3821,
+          "d1_std": 0.0119,
+          "d2": 0.6579,
+          "d2_std": 0.0107,
+          "d3": 0.8,
+          "d3_std": 0.0068,
+          "rmse": 1.7712,
+          "rmse_std": 0.0212,
+          "images": 51,
+          "coverage": 0.989
+        },
+        "outdoor": {
+          "d1": 0.3519,
+          "d1_std": 0.0022,
+          "d2": 0.6195,
+          "d2_std": 0.0046,
+          "d3": 0.7862,
+          "d3_std": 0.0052,
+          "rmse": 9.1009,
+          "rmse_std": 0.0599,
+          "images": 64,
+          "coverage": 0.7771
+        }
+      },
+      "learning_rate": 0.003,
+      "val_metric": "d1",
+      "val_score": 0.3534,
+      "learning_rate_search": {
+        "0.0001": 0.1801,
+        "0.0003": 0.2102,
+        "0.001": 0.306,
+        "0.003": 0.3534,
+        "0.01": 0.3393,
+        "0.03": 0.3119
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.3692,
+          "d2": 0.6383,
+          "d3": 0.7928,
+          "rmse": 5.8526,
+          "images": 115,
+          "coverage": 0.8711,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.3896,
+              "d2": 0.6622,
+              "d3": 0.8013,
+              "rmse": 1.799,
+              "images": 51,
+              "coverage": 0.989
+            },
+            "outdoor": {
+              "d1": 0.3529,
+              "d2": 0.6191,
+              "d3": 0.7861,
+              "rmse": 9.0828,
+              "images": 64,
+              "coverage": 0.7771
+            }
+          }
+        },
+        {
+          "d1": 0.3705,
+          "d2": 0.6444,
+          "d3": 0.7992,
+          "rmse": 5.8051,
+          "images": 115,
+          "coverage": 0.8711,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.3913,
+              "d2": 0.6684,
+              "d3": 0.8076,
+              "rmse": 1.7476,
+              "images": 51,
+              "coverage": 0.989
+            },
+            "outdoor": {
+              "d1": 0.3539,
+              "d2": 0.6253,
+              "d3": 0.7926,
+              "rmse": 9.0384,
+              "images": 64,
+              "coverage": 0.7771
+            }
+          }
+        },
+        {
+          "d1": 0.3562,
+          "d2": 0.627,
+          "d3": 0.7848,
+          "rmse": 5.8934,
+          "images": 115,
+          "coverage": 0.8711,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.3653,
+              "d2": 0.6432,
+              "d3": 0.7912,
+              "rmse": 1.767,
+              "images": 51,
+              "coverage": 0.989
+            },
+            "outdoor": {
+              "d1": 0.3489,
+              "d2": 0.614,
+              "d3": 0.7798,
+              "rmse": 9.1816,
+              "images": 64,
+              "coverage": 0.7771
+            }
+          }
+        }
+      ],
+      "max_depth": 299.83,
+      "model_id": "google/gemma-4-31B-it",
+      "stage": "llm",
+      "layer_index": 60,
+      "relative_depth": 1.0,
+      "token_width": 512,
+      "grid": 10,
+      "trainable_parameters": 1444608,
+      "seconds": 39.3
+    },
+    {
+      "d1": 0.5759,
+      "d1_std": 0.0052,
+      "d2": 0.8215,
+      "d2_std": 0.0033,
+      "d3": 0.9179,
+      "d3_std": 0.0019,
+      "rmse": 4.3603,
+      "rmse_std": 0.0174,
+      "images": 115,
+      "coverage": 0.8711,
+      "by_scene": {
+        "indoors": {
+          "d1": 0.603,
+          "d1_std": 0.0115,
+          "d2": 0.8506,
+          "d2_std": 0.0073,
+          "d3": 0.9525,
+          "d3_std": 0.0048,
+          "rmse": 0.9305,
+          "rmse_std": 0.0163,
+          "images": 51,
+          "coverage": 0.989
+        },
+        "outdoor": {
+          "d1": 0.5543,
+          "d1_std": 0.003,
+          "d2": 0.7982,
+          "d2_std": 0.0008,
+          "d3": 0.8902,
+          "d3_std": 0.001,
+          "rmse": 7.0933,
+          "rmse_std": 0.0185,
+          "images": 64,
+          "coverage": 0.7771
+        }
+      },
+      "learning_rate": 0.003,
+      "val_metric": "d1",
+      "val_score": 0.5732,
+      "learning_rate_search": {
+        "0.0001": 0.3039,
+        "0.0003": 0.5073,
+        "0.001": 0.5672,
+        "0.003": 0.5732,
+        "0.01": 0.4534,
+        "0.03": 0.4501
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.5727,
+          "d2": 0.8188,
+          "d3": 0.9163,
+          "rmse": 4.3669,
+          "images": 115,
+          "coverage": 0.8711,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.5916,
+              "d2": 0.8459,
+              "d3": 0.9501,
+              "rmse": 0.9397,
+              "images": 51,
+              "coverage": 0.989
+            },
+            "outdoor": {
+              "d1": 0.5576,
+              "d2": 0.7972,
+              "d3": 0.8893,
+              "rmse": 7.0979,
+              "images": 64,
+              "coverage": 0.7771
+            }
+          }
+        },
+        {
+          "d1": 0.5833,
+          "d2": 0.8261,
+          "d3": 0.9206,
+          "rmse": 4.3364,
+          "images": 115,
+          "coverage": 0.8711,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.6188,
+              "d2": 0.861,
+              "d3": 0.9593,
+              "rmse": 0.9076,
+              "images": 51,
+              "coverage": 0.989
+            },
+            "outdoor": {
+              "d1": 0.555,
+              "d2": 0.7982,
+              "d3": 0.8897,
+              "rmse": 7.0687,
+              "images": 64,
+              "coverage": 0.7771
+            }
+          }
+        },
+        {
+          "d1": 0.5717,
+          "d2": 0.8195,
+          "d3": 0.9168,
+          "rmse": 4.3775,
+          "images": 115,
+          "coverage": 0.8711,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.5985,
+              "d2": 0.845,
+              "d3": 0.9482,
+              "rmse": 0.9443,
+              "images": 51,
+              "coverage": 0.989
+            },
+            "outdoor": {
+              "d1": 0.5504,
+              "d2": 0.7992,
+              "d3": 0.8917,
+              "rmse": 7.1134,
+              "images": 64,
+              "coverage": 0.7771
+            }
+          }
+        }
+      ],
+      "max_depth": 299.83,
+      "model_id": "google/gemma-4-31B-it",
+      "stage": "projected",
+      "layer_index": 60,
+      "relative_depth": 1.0,
+      "token_width": 512,
+      "grid": 10,
+      "trainable_parameters": 1444608,
+      "seconds": 38.7
+    }
+  ],
+  "deltas_vs_projected": {
+    "llm@L8": {
+      "layer_index": 8,
+      "relative_depth": 0.13333333333333333,
+      "metric": "d1",
+      "higher_is_better": true,
+      "delta_llm_minus_projected": -0.006124969106167555,
+      "bootstrap_95ci": {
+        "point_estimate": -0.006124969106167555,
+        "confidence": 0.95,
+        "lower": -0.030555713921785355,
+        "upper": 0.01827564835548401,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    },
+    "llm@L15": {
+      "layer_index": 15,
+      "relative_depth": 0.25,
+      "metric": "d1",
+      "higher_is_better": true,
+      "delta_llm_minus_projected": -0.007648012600839138,
+      "bootstrap_95ci": {
+        "point_estimate": -0.007648012600839138,
+        "confidence": 0.95,
+        "lower": -0.024377817288041115,
+        "upper": 0.009058832190930843,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    },
+    "llm@L22": {
+      "layer_index": 22,
+      "relative_depth": 0.36666666666666664,
+      "metric": "d1",
+      "higher_is_better": true,
+      "delta_llm_minus_projected": 0.013079778291285038,
+      "bootstrap_95ci": {
+        "point_estimate": 0.013079778291285038,
+        "confidence": 0.95,
+        "lower": -0.001547478954307735,
+        "upper": 0.027388863265514374,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    },
+    "llm@L30": {
+      "layer_index": 30,
+      "relative_depth": 0.5,
+      "metric": "d1",
+      "higher_is_better": true,
+      "delta_llm_minus_projected": -0.03614740073680878,
+      "bootstrap_95ci": {
+        "point_estimate": -0.03614740073680878,
+        "confidence": 0.95,
+        "lower": -0.05533934757113457,
+        "upper": -0.017618298530578613,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    },
+    "llm@L38": {
+      "layer_index": 38,
+      "relative_depth": 0.6333333333333333,
+      "metric": "d1",
+      "higher_is_better": true,
+      "delta_llm_minus_projected": -0.06447433680295944,
+      "bootstrap_95ci": {
+        "point_estimate": -0.06447433680295944,
+        "confidence": 0.95,
+        "lower": -0.08484280854463577,
+        "upper": -0.04524170234799385,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    },
+    "llm@L45": {
+      "layer_index": 45,
+      "relative_depth": 0.75,
+      "metric": "d1",
+      "higher_is_better": true,
+      "delta_llm_minus_projected": -0.10255108028650284,
+      "bootstrap_95ci": {
+        "point_estimate": -0.10255108028650284,
+        "confidence": 0.95,
+        "lower": -0.12462551891803741,
+        "upper": -0.08063973486423492,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    },
+    "llm@L52": {
+      "layer_index": 52,
+      "relative_depth": 0.8666666666666667,
+      "metric": "d1",
+      "higher_is_better": true,
+      "delta_llm_minus_projected": -0.18749018013477325,
+      "bootstrap_95ci": {
+        "point_estimate": -0.18749018013477325,
+        "confidence": 0.95,
+        "lower": -0.21835026144981384,
+        "upper": -0.15662014484405518,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    },
+    "llm@L60": {
+      "layer_index": 60,
+      "relative_depth": 1.0,
+      "metric": "d1",
+      "higher_is_better": true,
+      "delta_llm_minus_projected": -0.21060113608837128,
+      "bootstrap_95ci": {
+        "point_estimate": -0.21060113608837128,
+        "confidence": 0.95,
+        "lower": -0.24240930378437042,
+        "upper": -0.17943747341632843,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    }
+  }
+}
