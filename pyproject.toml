@@ -1,0 +1,41 @@
+[project]
+name = "vision-decoder-probe"
+version = "0.1.0"
+description = "Follows vision-tower-bench probes into the VLM decoder residual stream during prefill"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Immanuel Peter", email = "ipeter@uchicago.edu" }]
+requires-python = ">=3.12"
+dependencies = [
+    "vision-tower-bench",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "ruff>=0.17.5",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["vdp"]
+
+[tool.ruff.lint]
+select = ["B", "E4", "E7", "E9", "F", "I", "PGH004", "PIE", "PLC0414", "PLE", "RUF100"]
+ignore = ["B905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[[tool.uv.index]]
+name = "pytorch-cu129"
+url = "https://download.pytorch.org/whl/cu129"
+explicit = true
+
+[tool.uv.sources]
+vision-tower-bench = { path = "../vision-tower-bench", editable = true }
+torch = [{ index = "pytorch-cu129", marker = "sys_platform == 'linux'" }]
+torchvision = [{ index = "pytorch-cu129", marker = "sys_platform == 'linux'" }]
