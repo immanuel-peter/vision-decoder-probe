@@ -1,0 +1,794 @@
+{
+  "method": {
+    "id": "train-channel-standardized-pca-v1",
+    "fit_split": "train",
+    "sample_std_correction": 1,
+    "scale_floor": 1e-06,
+    "svd_oversample": 16,
+    "fit_seed": 0
+  },
+  "images": 13000,
+  "feature_provenance": {
+    "cache_run": "/data/vdp/cache/imagenet100/nemotron3_omni_448_pool4",
+    "metadata_file": null
+  },
+  "protocol": {
+    "readout": "attention",
+    "capacity_matched": true,
+    "width": 512,
+    "classes": 100,
+    "epochs": 20,
+    "batch_size": 256,
+    "device": "cuda",
+    "learning_rates": [
+      1e-05,
+      3e-05,
+      0.0001,
+      0.0003,
+      0.001,
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0
+    ],
+    "learning_rate_search_seed": 0,
+    "retraining_seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "label_fraction": 1.0,
+  "standardize_channels": true,
+  "train_images": 9100,
+  "full_train_images": 9100,
+  "cells": [
+    {
+      "learning_rate": 0.0001,
+      "learning_rate_search": {
+        "1e-05": 0.741,
+        "3e-05": 0.8821,
+        "0.0001": 0.8959,
+        "0.0003": 0.8892,
+        "0.001": 0.8913,
+        "0.003": 0.8769,
+        "0.01": 0.859,
+        "0.03": 0.8359,
+        "0.1": 0.781,
+        "0.3": 0.0092,
+        "1": 0.0092
+      },
+      "val_accuracy": 0.8959,
+      "test_accuracy": 0.8944,
+      "test_std": 0.0004,
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "test_accuracy_by_seed": [
+        0.8938461538461538,
+        0.8948717948717949,
+        0.8943589743589744
+      ],
+      "learning_rate_search_unrounded": {
+        "1e-05": 0.7410256410256411,
+        "3e-05": 0.882051282051282,
+        "0.0001": 0.8958974358974359,
+        "0.0003": 0.8892307692307693,
+        "0.001": 0.8912820512820513,
+        "0.003": 0.8769230769230769,
+        "0.01": 0.8589743589743589,
+        "0.03": 0.8358974358974359,
+        "0.1": 0.781025641025641,
+        "0.3": 0.009230769230769232,
+        "1": 0.009230769230769232
+      },
+      "validation_accuracy_unrounded": 0.8958974358974359,
+      "fit_device": "cuda",
+      "fit_threads": 72,
+      "method": {
+        "id": "train-channel-standardized-pca-v1",
+        "fit_split": "train",
+        "sample_std_correction": 1,
+        "scale_floor": 1e-06,
+        "svd_oversample": 16,
+        "fit_seed": 0
+      },
+      "model_id": "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
+      "stage": "llm",
+      "layer_index": 6,
+      "relative_depth": 0.1154,
+      "token_width": 2688,
+      "trainable_parameters": 1627748,
+      "label_fraction": 1.0,
+      "standardize_channels": true,
+      "train_images": 9100,
+      "full_train_images": 9100,
+      "sample_ids_sha256": "dafe080741b398e323b400d2377c85df6587d6f4689c5b8f53c72ee1ec6463be",
+      "split_ids_sha256": {
+        "train": "f45c3ec8d4104f2fdf50dd09ace6a2c1d8c33ebc445e9a2c3ec299880b63bbce",
+        "val": "144b15ded4241f1ae10651619024ed2f4490da7c6ce52c73d604087b16fcf847",
+        "test": "acd13de463bd070d61bfdd8fe2a5c728a5d5e995bbc0dca837c22305745a6081"
+      }
+    },
+    {
+      "learning_rate": 0.001,
+      "learning_rate_search": {
+        "1e-05": 0.7692,
+        "3e-05": 0.8923,
+        "0.0001": 0.8959,
+        "0.0003": 0.8949,
+        "0.001": 0.8985,
+        "0.003": 0.8831,
+        "0.01": 0.8631,
+        "0.03": 0.8456,
+        "0.1": 0.0092,
+        "0.3": 0.0092,
+        "1": 0.0092
+      },
+      "val_accuracy": 0.8985,
+      "test_accuracy": 0.8826,
+      "test_std": 0.0051,
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "test_accuracy_by_seed": [
+        0.8897435897435897,
+        0.8784615384615385,
+        0.8794871794871795
+      ],
+      "learning_rate_search_unrounded": {
+        "1e-05": 0.7692307692307693,
+        "3e-05": 0.8923076923076924,
+        "0.0001": 0.8958974358974359,
+        "0.0003": 0.8948717948717949,
+        "0.001": 0.8984615384615384,
+        "0.003": 0.8830769230769231,
+        "0.01": 0.8630769230769231,
+        "0.03": 0.8456410256410256,
+        "0.1": 0.009230769230769232,
+        "0.3": 0.009230769230769232,
+        "1": 0.009230769230769232
+      },
+      "validation_accuracy_unrounded": 0.8984615384615384,
+      "fit_device": "cuda",
+      "fit_threads": 72,
+      "method": {
+        "id": "train-channel-standardized-pca-v1",
+        "fit_split": "train",
+        "sample_std_correction": 1,
+        "scale_floor": 1e-06,
+        "svd_oversample": 16,
+        "fit_seed": 0
+      },
+      "model_id": "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
+      "stage": "llm",
+      "layer_index": 13,
+      "relative_depth": 0.25,
+      "token_width": 2688,
+      "trainable_parameters": 1627748,
+      "label_fraction": 1.0,
+      "standardize_channels": true,
+      "train_images": 9100,
+      "full_train_images": 9100,
+      "sample_ids_sha256": "dafe080741b398e323b400d2377c85df6587d6f4689c5b8f53c72ee1ec6463be",
+      "split_ids_sha256": {
+        "train": "f45c3ec8d4104f2fdf50dd09ace6a2c1d8c33ebc445e9a2c3ec299880b63bbce",
+        "val": "144b15ded4241f1ae10651619024ed2f4490da7c6ce52c73d604087b16fcf847",
+        "test": "acd13de463bd070d61bfdd8fe2a5c728a5d5e995bbc0dca837c22305745a6081"
+      }
+    },
+    {
+      "learning_rate": 0.0001,
+      "learning_rate_search": {
+        "1e-05": 0.7677,
+        "3e-05": 0.8892,
+        "0.0001": 0.8974,
+        "0.0003": 0.8918,
+        "0.001": 0.8903,
+        "0.003": 0.8903,
+        "0.01": 0.8574,
+        "0.03": 0.839,
+        "0.1": 0.8,
+        "0.3": 0.0092,
+        "1": 0.0092
+      },
+      "val_accuracy": 0.8974,
+      "test_accuracy": 0.8923,
+      "test_std": 0.0033,
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "test_accuracy_by_seed": [
+        0.8882051282051282,
+        0.8923076923076924,
+        0.8964102564102564
+      ],
+      "learning_rate_search_unrounded": {
+        "1e-05": 0.7676923076923077,
+        "3e-05": 0.8892307692307693,
+        "0.0001": 0.8974358974358975,
+        "0.0003": 0.8917948717948718,
+        "0.001": 0.8902564102564102,
+        "0.003": 0.8902564102564102,
+        "0.01": 0.8574358974358974,
+        "0.03": 0.838974358974359,
+        "0.1": 0.8,
+        "0.3": 0.009230769230769232,
+        "1": 0.009230769230769232
+      },
+      "validation_accuracy_unrounded": 0.8974358974358975,
+      "fit_device": "cuda",
+      "fit_threads": 72,
+      "method": {
+        "id": "train-channel-standardized-pca-v1",
+        "fit_split": "train",
+        "sample_std_correction": 1,
+        "scale_floor": 1e-06,
+        "svd_oversample": 16,
+        "fit_seed": 0
+      },
+      "model_id": "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
+      "stage": "llm",
+      "layer_index": 20,
+      "relative_depth": 0.3846,
+      "token_width": 2688,
+      "trainable_parameters": 1627748,
+      "label_fraction": 1.0,
+      "standardize_channels": true,
+      "train_images": 9100,
+      "full_train_images": 9100,
+      "sample_ids_sha256": "dafe080741b398e323b400d2377c85df6587d6f4689c5b8f53c72ee1ec6463be",
+      "split_ids_sha256": {
+        "train": "f45c3ec8d4104f2fdf50dd09ace6a2c1d8c33ebc445e9a2c3ec299880b63bbce",
+        "val": "144b15ded4241f1ae10651619024ed2f4490da7c6ce52c73d604087b16fcf847",
+        "test": "acd13de463bd070d61bfdd8fe2a5c728a5d5e995bbc0dca837c22305745a6081"
+      }
+    },
+    {
+      "learning_rate": 0.0001,
+      "learning_rate_search": {
+        "1e-05": 0.7631,
+        "3e-05": 0.8867,
+        "0.0001": 0.8944,
+        "0.0003": 0.8867,
+        "0.001": 0.8918,
+        "0.003": 0.88,
+        "0.01": 0.859,
+        "0.03": 0.8318,
+        "0.1": 0.0092,
+        "0.3": 0.0092,
+        "1": 0.0092
+      },
+      "val_accuracy": 0.8944,
+      "test_accuracy": 0.8947,
+      "test_std": 0.0015,
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "test_accuracy_by_seed": [
+        0.8928205128205128,
+        0.8948717948717949,
+        0.8964102564102564
+      ],
+      "learning_rate_search_unrounded": {
+        "1e-05": 0.7630769230769231,
+        "3e-05": 0.8866666666666667,
+        "0.0001": 0.8943589743589744,
+        "0.0003": 0.8866666666666667,
+        "0.001": 0.8917948717948718,
+        "0.003": 0.88,
+        "0.01": 0.8589743589743589,
+        "0.03": 0.8317948717948718,
+        "0.1": 0.009230769230769232,
+        "0.3": 0.009230769230769232,
+        "1": 0.009230769230769232
+      },
+      "validation_accuracy_unrounded": 0.8943589743589744,
+      "fit_device": "cuda",
+      "fit_threads": 72,
+      "method": {
+        "id": "train-channel-standardized-pca-v1",
+        "fit_split": "train",
+        "sample_std_correction": 1,
+        "scale_floor": 1e-06,
+        "svd_oversample": 16,
+        "fit_seed": 0
+      },
+      "model_id": "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
+      "stage": "llm",
+      "layer_index": 26,
+      "relative_depth": 0.5,
+      "token_width": 2688,
+      "trainable_parameters": 1627748,
+      "label_fraction": 1.0,
+      "standardize_channels": true,
+      "train_images": 9100,
+      "full_train_images": 9100,
+      "sample_ids_sha256": "dafe080741b398e323b400d2377c85df6587d6f4689c5b8f53c72ee1ec6463be",
+      "split_ids_sha256": {
+        "train": "f45c3ec8d4104f2fdf50dd09ace6a2c1d8c33ebc445e9a2c3ec299880b63bbce",
+        "val": "144b15ded4241f1ae10651619024ed2f4490da7c6ce52c73d604087b16fcf847",
+        "test": "acd13de463bd070d61bfdd8fe2a5c728a5d5e995bbc0dca837c22305745a6081"
+      }
+    },
+    {
+      "learning_rate": 0.0001,
+      "learning_rate_search": {
+        "1e-05": 0.7754,
+        "3e-05": 0.8785,
+        "0.0001": 0.8949,
+        "0.0003": 0.8938,
+        "0.001": 0.8913,
+        "0.003": 0.8882,
+        "0.01": 0.8554,
+        "0.03": 0.8359,
+        "0.1": 0.0092,
+        "0.3": 0.0092,
+        "1": 0.0092
+      },
+      "val_accuracy": 0.8949,
+      "test_accuracy": 0.8918,
+      "test_std": 0.0015,
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "test_accuracy_by_seed": [
+        0.8897435897435897,
+        0.8933333333333333,
+        0.8923076923076924
+      ],
+      "learning_rate_search_unrounded": {
+        "1e-05": 0.7753846153846153,
+        "3e-05": 0.8784615384615385,
+        "0.0001": 0.8948717948717949,
+        "0.0003": 0.8938461538461538,
+        "0.001": 0.8912820512820513,
+        "0.003": 0.8882051282051282,
+        "0.01": 0.8553846153846154,
+        "0.03": 0.8358974358974359,
+        "0.1": 0.009230769230769232,
+        "0.3": 0.009230769230769232,
+        "1": 0.009230769230769232
+      },
+      "validation_accuracy_unrounded": 0.8948717948717949,
+      "fit_device": "cuda",
+      "fit_threads": 72,
+      "method": {
+        "id": "train-channel-standardized-pca-v1",
+        "fit_split": "train",
+        "sample_std_correction": 1,
+        "scale_floor": 1e-06,
+        "svd_oversample": 16,
+        "fit_seed": 0
+      },
+      "model_id": "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
+      "stage": "llm",
+      "layer_index": 32,
+      "relative_depth": 0.6154,
+      "token_width": 2688,
+      "trainable_parameters": 1627748,
+      "label_fraction": 1.0,
+      "standardize_channels": true,
+      "train_images": 9100,
+      "full_train_images": 9100,
+      "sample_ids_sha256": "dafe080741b398e323b400d2377c85df6587d6f4689c5b8f53c72ee1ec6463be",
+      "split_ids_sha256": {
+        "train": "f45c3ec8d4104f2fdf50dd09ace6a2c1d8c33ebc445e9a2c3ec299880b63bbce",
+        "val": "144b15ded4241f1ae10651619024ed2f4490da7c6ce52c73d604087b16fcf847",
+        "test": "acd13de463bd070d61bfdd8fe2a5c728a5d5e995bbc0dca837c22305745a6081"
+      }
+    },
+    {
+      "learning_rate": 0.0001,
+      "learning_rate_search": {
+        "1e-05": 0.8087,
+        "3e-05": 0.8882,
+        "0.0001": 0.8995,
+        "0.0003": 0.8913,
+        "0.001": 0.8841,
+        "0.003": 0.8831,
+        "0.01": 0.859,
+        "0.03": 0.8415,
+        "0.1": 0.0092,
+        "0.3": 0.0092,
+        "1": 0.0092
+      },
+      "val_accuracy": 0.8995,
+      "test_accuracy": 0.8952,
+      "test_std": 0.0009,
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "test_accuracy_by_seed": [
+        0.8964102564102564,
+        0.8943589743589744,
+        0.8948717948717949
+      ],
+      "learning_rate_search_unrounded": {
+        "1e-05": 0.8087179487179487,
+        "3e-05": 0.8882051282051282,
+        "0.0001": 0.8994871794871795,
+        "0.0003": 0.8912820512820513,
+        "0.001": 0.884102564102564,
+        "0.003": 0.8830769230769231,
+        "0.01": 0.8589743589743589,
+        "0.03": 0.8415384615384616,
+        "0.1": 0.009230769230769232,
+        "0.3": 0.009230769230769232,
+        "1": 0.009230769230769232
+      },
+      "validation_accuracy_unrounded": 0.8994871794871795,
+      "fit_device": "cuda",
+      "fit_threads": 72,
+      "method": {
+        "id": "train-channel-standardized-pca-v1",
+        "fit_split": "train",
+        "sample_std_correction": 1,
+        "scale_floor": 1e-06,
+        "svd_oversample": 16,
+        "fit_seed": 0
+      },
+      "model_id": "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
+      "stage": "llm",
+      "layer_index": 39,
+      "relative_depth": 0.75,
+      "token_width": 2688,
+      "trainable_parameters": 1627748,
+      "label_fraction": 1.0,
+      "standardize_channels": true,
+      "train_images": 9100,
+      "full_train_images": 9100,
+      "sample_ids_sha256": "dafe080741b398e323b400d2377c85df6587d6f4689c5b8f53c72ee1ec6463be",
+      "split_ids_sha256": {
+        "train": "f45c3ec8d4104f2fdf50dd09ace6a2c1d8c33ebc445e9a2c3ec299880b63bbce",
+        "val": "144b15ded4241f1ae10651619024ed2f4490da7c6ce52c73d604087b16fcf847",
+        "test": "acd13de463bd070d61bfdd8fe2a5c728a5d5e995bbc0dca837c22305745a6081"
+      }
+    },
+    {
+      "learning_rate": 0.0001,
+      "learning_rate_search": {
+        "1e-05": 0.8256,
+        "3e-05": 0.8908,
+        "0.0001": 0.8974,
+        "0.0003": 0.8862,
+        "0.001": 0.8862,
+        "0.003": 0.8877,
+        "0.01": 0.8687,
+        "0.03": 0.8492,
+        "0.1": 0.8318,
+        "0.3": 0.0092,
+        "1": 0.0092
+      },
+      "val_accuracy": 0.8974,
+      "test_accuracy": 0.8973,
+      "test_std": 0.0023,
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "test_accuracy_by_seed": [
+        0.8943589743589744,
+        0.8974358974358975,
+        0.9
+      ],
+      "learning_rate_search_unrounded": {
+        "1e-05": 0.8256410256410256,
+        "3e-05": 0.8907692307692308,
+        "0.0001": 0.8974358974358975,
+        "0.0003": 0.8861538461538462,
+        "0.001": 0.8861538461538462,
+        "0.003": 0.8876923076923077,
+        "0.01": 0.8687179487179487,
+        "0.03": 0.8492307692307692,
+        "0.1": 0.8317948717948718,
+        "0.3": 0.009230769230769232,
+        "1": 0.009230769230769232
+      },
+      "validation_accuracy_unrounded": 0.8974358974358975,
+      "fit_device": "cuda",
+      "fit_threads": 72,
+      "method": {
+        "id": "train-channel-standardized-pca-v1",
+        "fit_split": "train",
+        "sample_std_correction": 1,
+        "scale_floor": 1e-06,
+        "svd_oversample": 16,
+        "fit_seed": 0
+      },
+      "model_id": "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
+      "stage": "llm",
+      "layer_index": 46,
+      "relative_depth": 0.8846,
+      "token_width": 2688,
+      "trainable_parameters": 1627748,
+      "label_fraction": 1.0,
+      "standardize_channels": true,
+      "train_images": 9100,
+      "full_train_images": 9100,
+      "sample_ids_sha256": "dafe080741b398e323b400d2377c85df6587d6f4689c5b8f53c72ee1ec6463be",
+      "split_ids_sha256": {
+        "train": "f45c3ec8d4104f2fdf50dd09ace6a2c1d8c33ebc445e9a2c3ec299880b63bbce",
+        "val": "144b15ded4241f1ae10651619024ed2f4490da7c6ce52c73d604087b16fcf847",
+        "test": "acd13de463bd070d61bfdd8fe2a5c728a5d5e995bbc0dca837c22305745a6081"
+      }
+    },
+    {
+      "learning_rate": 0.0001,
+      "learning_rate_search": {
+        "1e-05": 0.821,
+        "3e-05": 0.8882,
+        "0.0001": 0.899,
+        "0.0003": 0.8862,
+        "0.001": 0.8882,
+        "0.003": 0.8836,
+        "0.01": 0.8554,
+        "0.03": 0.8436,
+        "0.1": 0.0092,
+        "0.3": 0.7364,
+        "1": 0.0092
+      },
+      "val_accuracy": 0.899,
+      "test_accuracy": 0.8976,
+      "test_std": 0.0027,
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "test_accuracy_by_seed": [
+        0.8943589743589744,
+        0.8974358974358975,
+        0.901025641025641
+      ],
+      "learning_rate_search_unrounded": {
+        "1e-05": 0.821025641025641,
+        "3e-05": 0.8882051282051282,
+        "0.0001": 0.898974358974359,
+        "0.0003": 0.8861538461538462,
+        "0.001": 0.8882051282051282,
+        "0.003": 0.8835897435897436,
+        "0.01": 0.8553846153846154,
+        "0.03": 0.8435897435897436,
+        "0.1": 0.009230769230769232,
+        "0.3": 0.7364102564102564,
+        "1": 0.009230769230769232
+      },
+      "validation_accuracy_unrounded": 0.898974358974359,
+      "fit_device": "cuda",
+      "fit_threads": 72,
+      "method": {
+        "id": "train-channel-standardized-pca-v1",
+        "fit_split": "train",
+        "sample_std_correction": 1,
+        "scale_floor": 1e-06,
+        "svd_oversample": 16,
+        "fit_seed": 0
+      },
+      "model_id": "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
+      "stage": "llm",
+      "layer_index": 52,
+      "relative_depth": 1.0,
+      "token_width": 2688,
+      "trainable_parameters": 1627748,
+      "label_fraction": 1.0,
+      "standardize_channels": true,
+      "train_images": 9100,
+      "full_train_images": 9100,
+      "sample_ids_sha256": "dafe080741b398e323b400d2377c85df6587d6f4689c5b8f53c72ee1ec6463be",
+      "split_ids_sha256": {
+        "train": "f45c3ec8d4104f2fdf50dd09ace6a2c1d8c33ebc445e9a2c3ec299880b63bbce",
+        "val": "144b15ded4241f1ae10651619024ed2f4490da7c6ce52c73d604087b16fcf847",
+        "test": "acd13de463bd070d61bfdd8fe2a5c728a5d5e995bbc0dca837c22305745a6081"
+      }
+    },
+    {
+      "learning_rate": 0.0001,
+      "learning_rate_search": {
+        "1e-05": 0.7374,
+        "3e-05": 0.8826,
+        "0.0001": 0.8949,
+        "0.0003": 0.8933,
+        "0.001": 0.8908,
+        "0.003": 0.8815,
+        "0.01": 0.8513,
+        "0.03": 0.8559,
+        "0.1": 0.0092,
+        "0.3": 0.0092,
+        "1": 0.0092
+      },
+      "val_accuracy": 0.8949,
+      "test_accuracy": 0.8964,
+      "test_std": 0.0018,
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "test_accuracy_by_seed": [
+        0.8953846153846153,
+        0.8948717948717949,
+        0.898974358974359
+      ],
+      "learning_rate_search_unrounded": {
+        "1e-05": 0.7374358974358974,
+        "3e-05": 0.8825641025641026,
+        "0.0001": 0.8948717948717949,
+        "0.0003": 0.8933333333333333,
+        "0.001": 0.8907692307692308,
+        "0.003": 0.8815384615384615,
+        "0.01": 0.8512820512820513,
+        "0.03": 0.8558974358974359,
+        "0.1": 0.009230769230769232,
+        "0.3": 0.009230769230769232,
+        "1": 0.009230769230769232
+      },
+      "validation_accuracy_unrounded": 0.8948717948717949,
+      "fit_device": "cuda",
+      "fit_threads": 72,
+      "method": {
+        "id": "train-channel-standardized-pca-v1",
+        "fit_split": "train",
+        "sample_std_correction": 1,
+        "scale_floor": 1e-06,
+        "svd_oversample": 16,
+        "fit_seed": 0
+      },
+      "model_id": "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
+      "stage": "projected",
+      "layer_index": 52,
+      "relative_depth": 1.0,
+      "token_width": 2688,
+      "trainable_parameters": 1627748,
+      "label_fraction": 1.0,
+      "standardize_channels": true,
+      "train_images": 9100,
+      "full_train_images": 9100,
+      "sample_ids_sha256": "dafe080741b398e323b400d2377c85df6587d6f4689c5b8f53c72ee1ec6463be",
+      "split_ids_sha256": {
+        "train": "f45c3ec8d4104f2fdf50dd09ace6a2c1d8c33ebc445e9a2c3ec299880b63bbce",
+        "val": "144b15ded4241f1ae10651619024ed2f4490da7c6ce52c73d604087b16fcf847",
+        "test": "acd13de463bd070d61bfdd8fe2a5c728a5d5e995bbc0dca837c22305745a6081"
+      }
+    }
+  ],
+  "deltas_vs_projected": {
+    "llm@L6": {
+      "layer_index": 6,
+      "relative_depth": 0.1154,
+      "delta_llm_minus_projected": -0.002051281975582242,
+      "bootstrap_95ci": {
+        "point_estimate": -0.002051281975582242,
+        "confidence": 0.95,
+        "lower": -0.006324785761535168,
+        "upper": 0.0022222220432013273,
+        "resamples": 10000,
+        "bootstrap_seed": 0
+      }
+    },
+    "llm@L13": {
+      "layer_index": 13,
+      "relative_depth": 0.25,
+      "delta_llm_minus_projected": -0.013846151530742645,
+      "bootstrap_95ci": {
+        "point_estimate": -0.013846151530742645,
+        "confidence": 0.95,
+        "lower": -0.021196581423282623,
+        "upper": -0.006666666362434626,
+        "resamples": 10000,
+        "bootstrap_seed": 0
+      }
+    },
+    "llm@L20": {
+      "layer_index": 20,
+      "relative_depth": 0.3846,
+      "delta_llm_minus_projected": -0.004102563951164484,
+      "bootstrap_95ci": {
+        "point_estimate": -0.004102563951164484,
+        "confidence": 0.95,
+        "lower": -0.010085469111800194,
+        "upper": 0.001709402073174715,
+        "resamples": 10000,
+        "bootstrap_seed": 0
+      }
+    },
+    "llm@L26": {
+      "layer_index": 26,
+      "relative_depth": 0.5,
+      "delta_llm_minus_projected": -0.0017094012582674623,
+      "bootstrap_95ci": {
+        "point_estimate": -0.0017094012582674623,
+        "confidence": 0.95,
+        "lower": -0.007863247767090797,
+        "upper": 0.004448785446584225,
+        "resamples": 10000,
+        "bootstrap_seed": 0
+      }
+    },
+    "llm@L32": {
+      "layer_index": 32,
+      "relative_depth": 0.6154,
+      "delta_llm_minus_projected": -0.004615384619683027,
+      "bootstrap_95ci": {
+        "point_estimate": -0.004615384619683027,
+        "confidence": 0.95,
+        "lower": -0.011282050050795078,
+        "upper": 0.0020512824412435293,
+        "resamples": 10000,
+        "bootstrap_seed": 0
+      }
+    },
+    "llm@L39": {
+      "layer_index": 39,
+      "relative_depth": 0.75,
+      "delta_llm_minus_projected": -0.00119658128824085,
+      "bootstrap_95ci": {
+        "point_estimate": -0.00119658128824085,
+        "confidence": 0.95,
+        "lower": -0.009059828706085682,
+        "upper": 0.006666666828095913,
+        "resamples": 10000,
+        "bootstrap_seed": 0
+      }
+    },
+    "llm@L46": {
+      "layer_index": 46,
+      "relative_depth": 0.8846,
+      "delta_llm_minus_projected": 0.0008547010365873575,
+      "bootstrap_95ci": {
+        "point_estimate": 0.0008547010365873575,
+        "confidence": 0.95,
+        "lower": -0.007179487030953169,
+        "upper": 0.00888888817280531,
+        "resamples": 10000,
+        "bootstrap_seed": 0
+      }
+    },
+    "llm@L52": {
+      "layer_index": 52,
+      "relative_depth": 1.0,
+      "delta_llm_minus_projected": 0.0011965816374868155,
+      "bootstrap_95ci": {
+        "point_estimate": 0.0011965816374868155,
+        "confidence": 0.95,
+        "lower": -0.006324786692857742,
+        "upper": 0.008717948570847511,
+        "resamples": 10000,
+        "bootstrap_seed": 0
+      }
+    }
+  }
+}
