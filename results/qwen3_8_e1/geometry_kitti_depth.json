@@ -1,0 +1,1140 @@
+{
+  "task": "depth",
+  "headline_metric": "d1",
+  "higher_is_better": true,
+  "images": 1000,
+  "train_images": 700,
+  "test_images": 150,
+  "feature_provenance": {
+    "cache_run": "/data/vdp/cache/kitti/qwen3_8_448_full",
+    "metadata_file": null
+  },
+  "device": "cuda",
+  "batch_size": 8,
+  "capacity_matched": true,
+  "width": 512,
+  "head": "multiscale",
+  "epochs": 10,
+  "seeds": 3,
+  "learning_rates": [
+    0.0001,
+    0.0003,
+    0.001,
+    0.003,
+    0.01,
+    0.03
+  ],
+  "cells": [
+    {
+      "d1": 0.9461,
+      "d1_std": 0.0001,
+      "d2": 0.9904,
+      "d2_std": 0.0002,
+      "d3": 0.9968,
+      "d3_std": 0.0001,
+      "rmse": 3.3203,
+      "rmse_std": 0.007,
+      "images": 150,
+      "coverage": 0.2239,
+      "by_scene": {
+        "driving": {
+          "d1": 0.9461,
+          "d1_std": 0.0001,
+          "d2": 0.9904,
+          "d2_std": 0.0002,
+          "d3": 0.9968,
+          "d3_std": 0.0001,
+          "rmse": 3.3203,
+          "rmse_std": 0.007,
+          "images": 150,
+          "coverage": 0.2239
+        }
+      },
+      "learning_rate": 0.003,
+      "val_metric": "d1",
+      "val_score": 0.9556,
+      "learning_rate_search": {
+        "0.0001": 0.9081,
+        "0.0003": 0.9335,
+        "0.001": 0.9498,
+        "0.003": 0.9556,
+        "0.01": 0.9543,
+        "0.03": 0.9504
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.9462,
+          "d2": 0.9902,
+          "d3": 0.9967,
+          "rmse": 3.3104,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9462,
+              "d2": 0.9902,
+              "d3": 0.9967,
+              "rmse": 3.3104,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.9462,
+          "d2": 0.9904,
+          "d3": 0.9969,
+          "rmse": 3.3246,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9462,
+              "d2": 0.9904,
+              "d3": 0.9969,
+              "rmse": 3.3246,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.9459,
+          "d2": 0.9906,
+          "d3": 0.9967,
+          "rmse": 3.3258,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9459,
+              "d2": 0.9906,
+              "d3": 0.9967,
+              "rmse": 3.3258,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        }
+      ],
+      "max_depth": 85.766,
+      "model_id": "Qwen/Qwen3.8-27B",
+      "stage": "llm",
+      "layer_index": 8,
+      "relative_depth": 0.125,
+      "token_width": 512,
+      "grid": 14,
+      "trainable_parameters": 1444608,
+      "seconds": 66.6
+    },
+    {
+      "d1": 0.9505,
+      "d1_std": 0.0013,
+      "d2": 0.9909,
+      "d2_std": 0.0002,
+      "d3": 0.9969,
+      "d3_std": 0.0001,
+      "rmse": 3.2618,
+      "rmse_std": 0.0261,
+      "images": 150,
+      "coverage": 0.2239,
+      "by_scene": {
+        "driving": {
+          "d1": 0.9505,
+          "d1_std": 0.0013,
+          "d2": 0.9909,
+          "d2_std": 0.0002,
+          "d3": 0.9969,
+          "d3_std": 0.0001,
+          "rmse": 3.2618,
+          "rmse_std": 0.0261,
+          "images": 150,
+          "coverage": 0.2239
+        }
+      },
+      "learning_rate": 0.01,
+      "val_metric": "d1",
+      "val_score": 0.9612,
+      "learning_rate_search": {
+        "0.0001": 0.9208,
+        "0.0003": 0.9409,
+        "0.001": 0.9549,
+        "0.003": 0.9585,
+        "0.01": 0.9612,
+        "0.03": 0.9557
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.9522,
+          "d2": 0.9911,
+          "d3": 0.9968,
+          "rmse": 3.2249,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9522,
+              "d2": 0.9911,
+              "d3": 0.9968,
+              "rmse": 3.2249,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.9502,
+          "d2": 0.991,
+          "d3": 0.997,
+          "rmse": 3.282,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9502,
+              "d2": 0.991,
+              "d3": 0.997,
+              "rmse": 3.282,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.9491,
+          "d2": 0.9907,
+          "d3": 0.9969,
+          "rmse": 3.2785,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9491,
+              "d2": 0.9907,
+              "d3": 0.9969,
+              "rmse": 3.2785,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        }
+      ],
+      "max_depth": 85.766,
+      "model_id": "Qwen/Qwen3.8-27B",
+      "stage": "llm",
+      "layer_index": 16,
+      "relative_depth": 0.25,
+      "token_width": 512,
+      "grid": 14,
+      "trainable_parameters": 1444608,
+      "seconds": 65.0
+    },
+    {
+      "d1": 0.9523,
+      "d1_std": 0.0004,
+      "d2": 0.9915,
+      "d2_std": 0.0001,
+      "d3": 0.9973,
+      "d3_std": 0.0,
+      "rmse": 3.1803,
+      "rmse_std": 0.0076,
+      "images": 150,
+      "coverage": 0.2239,
+      "by_scene": {
+        "driving": {
+          "d1": 0.9523,
+          "d1_std": 0.0004,
+          "d2": 0.9915,
+          "d2_std": 0.0001,
+          "d3": 0.9973,
+          "d3_std": 0.0,
+          "rmse": 3.1803,
+          "rmse_std": 0.0076,
+          "images": 150,
+          "coverage": 0.2239
+        }
+      },
+      "learning_rate": 0.003,
+      "val_metric": "d1",
+      "val_score": 0.9604,
+      "learning_rate_search": {
+        "0.0001": 0.9249,
+        "0.0003": 0.943,
+        "0.001": 0.9531,
+        "0.003": 0.9604,
+        "0.01": 0.9588,
+        "0.03": 0.9534
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.9524,
+          "d2": 0.9916,
+          "d3": 0.9973,
+          "rmse": 3.1702,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9524,
+              "d2": 0.9916,
+              "d3": 0.9973,
+              "rmse": 3.1702,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.9527,
+          "d2": 0.9915,
+          "d3": 0.9974,
+          "rmse": 3.1884,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9527,
+              "d2": 0.9915,
+              "d3": 0.9974,
+              "rmse": 3.1884,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.9518,
+          "d2": 0.9914,
+          "d3": 0.9973,
+          "rmse": 3.1822,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9518,
+              "d2": 0.9914,
+              "d3": 0.9973,
+              "rmse": 3.1822,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        }
+      ],
+      "max_depth": 85.766,
+      "model_id": "Qwen/Qwen3.8-27B",
+      "stage": "llm",
+      "layer_index": 24,
+      "relative_depth": 0.375,
+      "token_width": 512,
+      "grid": 14,
+      "trainable_parameters": 1444608,
+      "seconds": 65.0
+    },
+    {
+      "d1": 0.9549,
+      "d1_std": 0.0009,
+      "d2": 0.9919,
+      "d2_std": 0.0001,
+      "d3": 0.9975,
+      "d3_std": 0.0001,
+      "rmse": 3.1501,
+      "rmse_std": 0.0078,
+      "images": 150,
+      "coverage": 0.2239,
+      "by_scene": {
+        "driving": {
+          "d1": 0.9549,
+          "d1_std": 0.0009,
+          "d2": 0.9919,
+          "d2_std": 0.0001,
+          "d3": 0.9975,
+          "d3_std": 0.0001,
+          "rmse": 3.1501,
+          "rmse_std": 0.0078,
+          "images": 150,
+          "coverage": 0.2239
+        }
+      },
+      "learning_rate": 0.01,
+      "val_metric": "d1",
+      "val_score": 0.9628,
+      "learning_rate_search": {
+        "0.0001": 0.9354,
+        "0.0003": 0.9491,
+        "0.001": 0.959,
+        "0.003": 0.9622,
+        "0.01": 0.9628,
+        "0.03": 0.9596
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.956,
+          "d2": 0.9919,
+          "d3": 0.9974,
+          "rmse": 3.1414,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.956,
+              "d2": 0.9919,
+              "d3": 0.9974,
+              "rmse": 3.1414,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.955,
+          "d2": 0.992,
+          "d3": 0.9976,
+          "rmse": 3.1485,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.955,
+              "d2": 0.992,
+              "d3": 0.9976,
+              "rmse": 3.1485,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.9537,
+          "d2": 0.9917,
+          "d3": 0.9974,
+          "rmse": 3.1603,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9537,
+              "d2": 0.9917,
+              "d3": 0.9974,
+              "rmse": 3.1603,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        }
+      ],
+      "max_depth": 85.766,
+      "model_id": "Qwen/Qwen3.8-27B",
+      "stage": "llm",
+      "layer_index": 32,
+      "relative_depth": 0.5,
+      "token_width": 512,
+      "grid": 14,
+      "trainable_parameters": 1444608,
+      "seconds": 65.1
+    },
+    {
+      "d1": 0.9515,
+      "d1_std": 0.0002,
+      "d2": 0.9908,
+      "d2_std": 0.0,
+      "d3": 0.9972,
+      "d3_std": 0.0,
+      "rmse": 3.1868,
+      "rmse_std": 0.0024,
+      "images": 150,
+      "coverage": 0.2239,
+      "by_scene": {
+        "driving": {
+          "d1": 0.9515,
+          "d1_std": 0.0002,
+          "d2": 0.9908,
+          "d2_std": 0.0,
+          "d3": 0.9972,
+          "d3_std": 0.0,
+          "rmse": 3.1868,
+          "rmse_std": 0.0024,
+          "images": 150,
+          "coverage": 0.2239
+        }
+      },
+      "learning_rate": 0.003,
+      "val_metric": "d1",
+      "val_score": 0.9561,
+      "learning_rate_search": {
+        "0.0001": 0.9265,
+        "0.0003": 0.9422,
+        "0.001": 0.9524,
+        "0.003": 0.9561,
+        "0.01": 0.954,
+        "0.03": 0.9519
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.9518,
+          "d2": 0.9908,
+          "d3": 0.9971,
+          "rmse": 3.1838,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9518,
+              "d2": 0.9908,
+              "d3": 0.9971,
+              "rmse": 3.1838,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.9513,
+          "d2": 0.9908,
+          "d3": 0.9972,
+          "rmse": 3.1896,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9513,
+              "d2": 0.9908,
+              "d3": 0.9972,
+              "rmse": 3.1896,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.9515,
+          "d2": 0.9908,
+          "d3": 0.9972,
+          "rmse": 3.187,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9515,
+              "d2": 0.9908,
+              "d3": 0.9972,
+              "rmse": 3.187,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        }
+      ],
+      "max_depth": 85.766,
+      "model_id": "Qwen/Qwen3.8-27B",
+      "stage": "llm",
+      "layer_index": 40,
+      "relative_depth": 0.625,
+      "token_width": 512,
+      "grid": 14,
+      "trainable_parameters": 1444608,
+      "seconds": 64.8
+    },
+    {
+      "d1": 0.9412,
+      "d1_std": 0.0005,
+      "d2": 0.9879,
+      "d2_std": 0.0003,
+      "d3": 0.9963,
+      "d3_std": 0.0,
+      "rmse": 3.4504,
+      "rmse_std": 0.006,
+      "images": 150,
+      "coverage": 0.2239,
+      "by_scene": {
+        "driving": {
+          "d1": 0.9412,
+          "d1_std": 0.0005,
+          "d2": 0.9879,
+          "d2_std": 0.0003,
+          "d3": 0.9963,
+          "d3_std": 0.0,
+          "rmse": 3.4504,
+          "rmse_std": 0.006,
+          "images": 150,
+          "coverage": 0.2239
+        }
+      },
+      "learning_rate": 0.003,
+      "val_metric": "d1",
+      "val_score": 0.9462,
+      "learning_rate_search": {
+        "0.0001": 0.9119,
+        "0.0003": 0.9297,
+        "0.001": 0.9416,
+        "0.003": 0.9462,
+        "0.01": 0.9426,
+        "0.03": 0.9323
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.9405,
+          "d2": 0.9877,
+          "d3": 0.9963,
+          "rmse": 3.4571,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9405,
+              "d2": 0.9877,
+              "d3": 0.9963,
+              "rmse": 3.4571,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.9415,
+          "d2": 0.9883,
+          "d3": 0.9964,
+          "rmse": 3.4425,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9415,
+              "d2": 0.9883,
+              "d3": 0.9964,
+              "rmse": 3.4425,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.9415,
+          "d2": 0.9878,
+          "d3": 0.9963,
+          "rmse": 3.4516,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9415,
+              "d2": 0.9878,
+              "d3": 0.9963,
+              "rmse": 3.4516,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        }
+      ],
+      "max_depth": 85.766,
+      "model_id": "Qwen/Qwen3.8-27B",
+      "stage": "llm",
+      "layer_index": 48,
+      "relative_depth": 0.75,
+      "token_width": 512,
+      "grid": 14,
+      "trainable_parameters": 1444608,
+      "seconds": 64.8
+    },
+    {
+      "d1": 0.9205,
+      "d1_std": 0.0007,
+      "d2": 0.9832,
+      "d2_std": 0.0001,
+      "d3": 0.9952,
+      "d3_std": 0.0001,
+      "rmse": 3.8179,
+      "rmse_std": 0.0168,
+      "images": 150,
+      "coverage": 0.2239,
+      "by_scene": {
+        "driving": {
+          "d1": 0.9205,
+          "d1_std": 0.0007,
+          "d2": 0.9832,
+          "d2_std": 0.0001,
+          "d3": 0.9952,
+          "d3_std": 0.0001,
+          "rmse": 3.8179,
+          "rmse_std": 0.0168,
+          "images": 150,
+          "coverage": 0.2239
+        }
+      },
+      "learning_rate": 0.003,
+      "val_metric": "d1",
+      "val_score": 0.9241,
+      "learning_rate_search": {
+        "0.0001": 0.8761,
+        "0.0003": 0.9014,
+        "0.001": 0.9205,
+        "0.003": 0.9241,
+        "0.01": 0.9134,
+        "0.03": 0.9132
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.9209,
+          "d2": 0.9831,
+          "d3": 0.9951,
+          "rmse": 3.8136,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9209,
+              "d2": 0.9831,
+              "d3": 0.9951,
+              "rmse": 3.8136,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.9195,
+          "d2": 0.9833,
+          "d3": 0.9953,
+          "rmse": 3.8402,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9195,
+              "d2": 0.9833,
+              "d3": 0.9953,
+              "rmse": 3.8402,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.921,
+          "d2": 0.9832,
+          "d3": 0.9952,
+          "rmse": 3.7998,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.921,
+              "d2": 0.9832,
+              "d3": 0.9952,
+              "rmse": 3.7998,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        }
+      ],
+      "max_depth": 85.766,
+      "model_id": "Qwen/Qwen3.8-27B",
+      "stage": "llm",
+      "layer_index": 56,
+      "relative_depth": 0.875,
+      "token_width": 512,
+      "grid": 14,
+      "trainable_parameters": 1444608,
+      "seconds": 64.9
+    },
+    {
+      "d1": 0.8937,
+      "d1_std": 0.0011,
+      "d2": 0.9776,
+      "d2_std": 0.0006,
+      "d3": 0.9933,
+      "d3_std": 0.0002,
+      "rmse": 4.2158,
+      "rmse_std": 0.0054,
+      "images": 150,
+      "coverage": 0.2239,
+      "by_scene": {
+        "driving": {
+          "d1": 0.8937,
+          "d1_std": 0.0011,
+          "d2": 0.9776,
+          "d2_std": 0.0006,
+          "d3": 0.9933,
+          "d3_std": 0.0002,
+          "rmse": 4.2158,
+          "rmse_std": 0.0054,
+          "images": 150,
+          "coverage": 0.2239
+        }
+      },
+      "learning_rate": 0.003,
+      "val_metric": "d1",
+      "val_score": 0.8979,
+      "learning_rate_search": {
+        "0.0001": 0.8439,
+        "0.0003": 0.8753,
+        "0.001": 0.8916,
+        "0.003": 0.8979,
+        "0.01": 0.8825,
+        "0.03": 0.8026
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.8941,
+          "d2": 0.978,
+          "d3": 0.9935,
+          "rmse": 4.2084,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.8941,
+              "d2": 0.978,
+              "d3": 0.9935,
+              "rmse": 4.2084,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.8948,
+          "d2": 0.9781,
+          "d3": 0.9935,
+          "rmse": 4.218,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.8948,
+              "d2": 0.9781,
+              "d3": 0.9935,
+              "rmse": 4.218,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.8921,
+          "d2": 0.9767,
+          "d3": 0.993,
+          "rmse": 4.2211,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.8921,
+              "d2": 0.9767,
+              "d3": 0.993,
+              "rmse": 4.2211,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        }
+      ],
+      "max_depth": 85.766,
+      "model_id": "Qwen/Qwen3.8-27B",
+      "stage": "llm",
+      "layer_index": 64,
+      "relative_depth": 1.0,
+      "token_width": 512,
+      "grid": 14,
+      "trainable_parameters": 1444608,
+      "seconds": 64.9
+    },
+    {
+      "d1": 0.9485,
+      "d1_std": 0.0018,
+      "d2": 0.9916,
+      "d2_std": 0.0001,
+      "d3": 0.9971,
+      "d3_std": 0.0001,
+      "rmse": 3.275,
+      "rmse_std": 0.0361,
+      "images": 150,
+      "coverage": 0.2239,
+      "by_scene": {
+        "driving": {
+          "d1": 0.9485,
+          "d1_std": 0.0018,
+          "d2": 0.9916,
+          "d2_std": 0.0001,
+          "d3": 0.9971,
+          "d3_std": 0.0001,
+          "rmse": 3.275,
+          "rmse_std": 0.0361,
+          "images": 150,
+          "coverage": 0.2239
+        }
+      },
+      "learning_rate": 0.01,
+      "val_metric": "d1",
+      "val_score": 0.9584,
+      "learning_rate_search": {
+        "0.0001": 0.9105,
+        "0.0003": 0.9358,
+        "0.001": 0.9498,
+        "0.003": 0.9575,
+        "0.01": 0.9584,
+        "0.03": 0.9508
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.9511,
+          "d2": 0.9917,
+          "d3": 0.997,
+          "rmse": 3.2271,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9511,
+              "d2": 0.9917,
+              "d3": 0.997,
+              "rmse": 3.2271,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.947,
+          "d2": 0.9917,
+          "d3": 0.9972,
+          "rmse": 3.3143,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.947,
+              "d2": 0.9917,
+              "d3": 0.9972,
+              "rmse": 3.3143,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.9475,
+          "d2": 0.9915,
+          "d3": 0.9971,
+          "rmse": 3.2837,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9475,
+              "d2": 0.9915,
+              "d3": 0.9971,
+              "rmse": 3.2837,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        }
+      ],
+      "max_depth": 85.766,
+      "model_id": "Qwen/Qwen3.8-27B",
+      "stage": "projected",
+      "layer_index": 64,
+      "relative_depth": 1.0,
+      "token_width": 512,
+      "grid": 14,
+      "trainable_parameters": 1444608,
+      "seconds": 64.7
+    }
+  ],
+  "deltas_vs_projected": {
+    "llm@L8": {
+      "layer_index": 8,
+      "relative_depth": 0.125,
+      "metric": "d1",
+      "higher_is_better": true,
+      "delta_llm_minus_projected": -0.002455723937600851,
+      "bootstrap_95ci": {
+        "point_estimate": -0.002455723937600851,
+        "confidence": 0.95,
+        "lower": -0.005912915803492069,
+        "upper": 0.0006988191744312644,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    },
+    "llm@L16": {
+      "layer_index": 16,
+      "relative_depth": 0.25,
+      "metric": "d1",
+      "higher_is_better": true,
+      "delta_llm_minus_projected": 0.001958743669092655,
+      "bootstrap_95ci": {
+        "point_estimate": 0.001958743669092655,
+        "confidence": 0.95,
+        "lower": -0.0017769272672012448,
+        "upper": 0.005359095986932516,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    },
+    "llm@L24": {
+      "layer_index": 24,
+      "relative_depth": 0.375,
+      "metric": "d1",
+      "higher_is_better": true,
+      "delta_llm_minus_projected": 0.0037658018991351128,
+      "bootstrap_95ci": {
+        "point_estimate": 0.0037658018991351128,
+        "confidence": 0.95,
+        "lower": 0.00011230616655666381,
+        "upper": 0.0073257312178611755,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    },
+    "llm@L32": {
+      "layer_index": 32,
+      "relative_depth": 0.5,
+      "metric": "d1",
+      "higher_is_better": true,
+      "delta_llm_minus_projected": 0.006411876995116472,
+      "bootstrap_95ci": {
+        "point_estimate": 0.006411876995116472,
+        "confidence": 0.95,
+        "lower": 0.0019605557899922132,
+        "upper": 0.010958380065858364,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    },
+    "llm@L40": {
+      "layer_index": 40,
+      "relative_depth": 0.625,
+      "metric": "d1",
+      "higher_is_better": true,
+      "delta_llm_minus_projected": 0.003010441781952977,
+      "bootstrap_95ci": {
+        "point_estimate": 0.003010441781952977,
+        "confidence": 0.95,
+        "lower": -0.001758043305017054,
+        "upper": 0.007776787970215082,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    },
+    "llm@L48": {
+      "layer_index": 48,
+      "relative_depth": 0.75,
+      "metric": "d1",
+      "higher_is_better": true,
+      "delta_llm_minus_projected": -0.0073346709832549095,
+      "bootstrap_95ci": {
+        "point_estimate": -0.0073346709832549095,
+        "confidence": 0.95,
+        "lower": -0.012600068934261799,
+        "upper": -0.0024335139896720648,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    },
+    "llm@L56": {
+      "layer_index": 56,
+      "relative_depth": 0.875,
+      "metric": "d1",
+      "higher_is_better": true,
+      "delta_llm_minus_projected": -0.028075523674488068,
+      "bootstrap_95ci": {
+        "point_estimate": -0.028075523674488068,
+        "confidence": 0.95,
+        "lower": -0.03528517484664917,
+        "upper": -0.02154335007071495,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    },
+    "llm@L64": {
+      "layer_index": 64,
+      "relative_depth": 1.0,
+      "metric": "d1",
+      "higher_is_better": true,
+      "delta_llm_minus_projected": -0.05487693101167679,
+      "bootstrap_95ci": {
+        "point_estimate": -0.05487693101167679,
+        "confidence": 0.95,
+        "lower": -0.06358928978443146,
+        "upper": -0.04692012071609497,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    }
+  }
+}

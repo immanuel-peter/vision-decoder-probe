@@ -296,6 +296,6 @@ def test_extract_cli_roundtrip_with_vtb_cache(tmp_path, monkeypatch):
     for stage, layer in vtb_cache.slices(run_dir):
         tokens, image_ids, meta = vtb_cache.load(run_dir, stage, layer)
         assert tokens.shape == (3, 4, 16)
-        assert image_ids == ["img_0.png", "img_1.png", "img_2.png"]
+        assert image_ids == ["img_0", "img_1", "img_2"]
         assert meta["stage"] == stage
         assert meta["pooled_to"] == "2"

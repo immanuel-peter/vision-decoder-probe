@@ -19,7 +19,10 @@ def collect_images(root: Path, limit: int | None = None) -> list[tuple[str, Path
     )
     if limit is not None:
         paths = paths[:limit]
-    return [(str(p.relative_to(root)), p) for p in paths]
+    stems = [p.stem for p in paths]
+    if len(set(stems)) != len(stems):
+        raise ValueError(f"duplicate image stems found under {root}")
+    return [(p.stem, p) for p in paths]
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -65,14 +68,27 @@ def main(argv: list[str] | None = None) -> None:
     start = time.perf_counter()
     for offset in range(0, len(samples), args.batch_size):
         chunk = samples[offset : offset + args.batch_size]
+        actual_count = len(chunk)
         image_ids = [img_id for img_id, _ in chunk]
-        images = [Image.open(path).convert("RGB") for _, path in chunk]
-        batch = adapter.prepare_inputs(images, image_ids)
+        images = []
+        for _, path in chunk:
+            with Image.open(path) as img:
+                images.append(img.convert("RGB"))
+
+        if actual_count < args.batch_size:
+            pad = args.batch_size - actual_count
+            padded_images = images + [images[-1]] * pad
+            padded_ids = image_ids + [f"__pad_{i}" for i in range(pad)]
+        else:
+            padded_images = images
+            padded_ids = image_ids
+
+        batch = adapter.prepare_inputs(padded_images, padded_ids)
         if not prefix_ids:
             prefix_ids = batch.prefix_token_ids
 
         if args.include_projected:
-            projected = adapter.extract_projected(batch)
+            projected = adapter.extract_projected(batch)[:actual_count]
             proj_batch = DecoderBatch(
                 tokens=projected,
                 image_ids=image_ids,
@@ -97,7 +113,7 @@ def main(argv: list[str] | None = None) -> None:
 
         for layer_idx in layer_indices:
             dec_batch = DecoderBatch(
-                tokens=captured[layer_idx - 1],
+                tokens=captured[layer_idx - 1][:actual_count],
                 image_ids=image_ids,
                 model_id=adapter.spec.model_id,
                 stage="llm",
@@ -109,11 +125,14 @@ def main(argv: list[str] | None = None) -> None:
                 dec_batch = dec_batch.pooled(args.pool)
             sink.add(dec_batch)
 
-        done = offset + len(chunk)
+        done = offset + actual_count
         elapsed = time.perf_counter() - start
-        print(f"{done}/{len(samples)}  {done / elapsed:5.2f} img/s", flush=True)
+        if done == len(samples) or (done // args.batch_size) % 25 == 0:
+            print(f"{done}/{len(samples)}  {done / elapsed:5.2f} img/s", flush=True)
 
     sink.close()
+    total_seconds = time.perf_counter() - start
+    on_disk_bytes = sum(p.stat().st_size for p in run_dir.glob("*.safetensors"))
     sink.write_manifest(
         parent_slug=args.parent,
         model_id=adapter.spec.model_id,
@@ -123,7 +142,15 @@ def main(argv: list[str] | None = None) -> None:
         num_layers=adapter.spec.num_layers,
         resolution=adapter.resolution,
         dtype=str(adapter.dtype),
-        extra={"images": len(samples), "pooled_to": args.pool},
+        extra={
+            "images": len(samples),
+            "batch_size": args.batch_size,
+            "pooled_to": args.pool,
+            "include_projected": args.include_projected,
+            "elapsed_seconds": round(total_seconds, 2),
+            "images_per_second": round(len(samples) / total_seconds, 2),
+            "on_disk_bytes": on_disk_bytes,
+        },
     )
 
 
