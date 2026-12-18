@@ -1,0 +1,193 @@
+{
+  "dataset": "navi",
+  "metric": "recall_2cm",
+  "pairs": 555,
+  "ab_seconds": 269.5,
+  "ba_seconds": 268.9,
+  "layers": [
+    {
+      "layer_index": 6,
+      "relative_depth": 0.115385,
+      "two_ctx": 0.348181,
+      "one_ctx_ab": 0.349626,
+      "one_ctx_ba": 0.347709,
+      "gain_ab": 0.001445,
+      "gain_ab_ci95": [
+        0.00024,
+        0.002658
+      ],
+      "gain_ba": -0.000472,
+      "gain_ba_ci95": [
+        -0.001668,
+        0.000685
+      ],
+      "swap_diff_ab_minus_ba": 0.001917,
+      "swap_diff_ci95": [
+        0.000656,
+        0.003198
+      ],
+      "pairs": 555
+    },
+    {
+      "layer_index": 13,
+      "relative_depth": 0.25,
+      "two_ctx": 0.356915,
+      "one_ctx_ab": 0.356201,
+      "one_ctx_ba": 0.34335,
+      "gain_ab": -0.000714,
+      "gain_ab_ci95": [
+        -0.002418,
+        0.000959
+      ],
+      "gain_ba": -0.013565,
+      "gain_ba_ci95": [
+        -0.015379,
+        -0.011761
+      ],
+      "swap_diff_ab_minus_ba": 0.012851,
+      "swap_diff_ci95": [
+        0.010676,
+        0.015041
+      ],
+      "pairs": 555
+    },
+    {
+      "layer_index": 20,
+      "relative_depth": 0.384615,
+      "two_ctx": 0.354831,
+      "one_ctx_ab": 0.34684,
+      "one_ctx_ba": 0.320946,
+      "gain_ab": -0.007991,
+      "gain_ab_ci95": [
+        -0.010927,
+        -0.005051
+      ],
+      "gain_ba": -0.033885,
+      "gain_ba_ci95": [
+        -0.037397,
+        -0.030277
+      ],
+      "swap_diff_ab_minus_ba": 0.025894,
+      "swap_diff_ci95": [
+        0.022352,
+        0.029371
+      ],
+      "pairs": 555
+    },
+    {
+      "layer_index": 26,
+      "relative_depth": 0.5,
+      "two_ctx": 0.352344,
+      "one_ctx_ab": 0.337558,
+      "one_ctx_ba": 0.312006,
+      "gain_ab": -0.014785,
+      "gain_ab_ci95": [
+        -0.018621,
+        -0.010968
+      ],
+      "gain_ba": -0.040338,
+      "gain_ba_ci95": [
+        -0.044933,
+        -0.035652
+      ],
+      "swap_diff_ab_minus_ba": 0.025553,
+      "swap_diff_ci95": [
+        0.021308,
+        0.029779
+      ],
+      "pairs": 555
+    },
+    {
+      "layer_index": 32,
+      "relative_depth": 0.615385,
+      "two_ctx": 0.333752,
+      "one_ctx_ab": 0.321721,
+      "one_ctx_ba": 0.296086,
+      "gain_ab": -0.012031,
+      "gain_ab_ci95": [
+        -0.016351,
+        -0.007722
+      ],
+      "gain_ba": -0.037665,
+      "gain_ba_ci95": [
+        -0.042879,
+        -0.032578
+      ],
+      "swap_diff_ab_minus_ba": 0.025635,
+      "swap_diff_ci95": [
+        0.020684,
+        0.030431
+      ],
+      "pairs": 555
+    },
+    {
+      "layer_index": 39,
+      "relative_depth": 0.75,
+      "two_ctx": 0.300814,
+      "one_ctx_ab": 0.282226,
+      "one_ctx_ba": 0.281827,
+      "gain_ab": -0.018588,
+      "gain_ab_ci95": [
+        -0.022817,
+        -0.014451
+      ],
+      "gain_ba": -0.018987,
+      "gain_ba_ci95": [
+        -0.023501,
+        -0.014595
+      ],
+      "swap_diff_ab_minus_ba": 0.000399,
+      "swap_diff_ci95": [
+        -0.003813,
+        0.004523
+      ],
+      "pairs": 555
+    },
+    {
+      "layer_index": 46,
+      "relative_depth": 0.884615,
+      "two_ctx": 0.292561,
+      "one_ctx_ab": 0.273564,
+      "one_ctx_ba": 0.274689,
+      "gain_ab": -0.018997,
+      "gain_ab_ci95": [
+        -0.023336,
+        -0.014661
+      ],
+      "gain_ba": -0.017872,
+      "gain_ba_ci95": [
+        -0.022203,
+        -0.013626
+      ],
+      "swap_diff_ab_minus_ba": -0.001124,
+      "swap_diff_ci95": [
+        -0.005125,
+        0.002858
+      ],
+      "pairs": 555
+    },
+    {
+      "layer_index": 52,
+      "relative_depth": 1.0,
+      "two_ctx": 0.277675,
+      "one_ctx_ab": 0.248814,
+      "one_ctx_ba": 0.259303,
+      "gain_ab": -0.028861,
+      "gain_ab_ci95": [
+        -0.033728,
+        -0.024147
+      ],
+      "gain_ba": -0.018372,
+      "gain_ba_ci95": [
+        -0.022676,
+        -0.014113
+      ],
+      "swap_diff_ab_minus_ba": -0.010489,
+      "swap_diff_ci95": [
+        -0.014986,
+        -0.005957
+      ],
+      "pairs": 555
+    }
+  ]
+}

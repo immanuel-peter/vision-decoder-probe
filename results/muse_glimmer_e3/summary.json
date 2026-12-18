@@ -1,0 +1,97 @@
+{
+  "experiment": "E3",
+  "parent": "muse_glimmer",
+  "model_id": "meta-models/Muse-Glimmer-30B",
+  "revision": "a4e59da52a7bc87ae7251dd5545c0dd437c44b68",
+  "stem": "This is a photo of a",
+  "lfinal_layer": 52,
+  "conditions": {
+    "occ_0": {
+      "test_images": 300,
+      "first_token_accuracy": 0.546667,
+      "summed_logprob_accuracy": 0.833333,
+      "probe_projected_accuracy": 0.896667,
+      "probe_lfinal_accuracy": 0.927778,
+      "gap_first_minus_probe_lfinal": -0.381111,
+      "gap_first_minus_probe_lfinal_ci95": [
+        -0.438889,
+        -0.322222
+      ],
+      "gap_summed_minus_probe_lfinal": -0.094444,
+      "gap_summed_minus_probe_lfinal_ci95": [
+        -0.135556,
+        -0.054444
+      ],
+      "gap_first_minus_probe_projected": -0.35,
+      "gap_first_minus_probe_projected_ci95": [
+        -0.411111,
+        -0.287778
+      ],
+      "gap_summed_minus_probe_projected": -0.063333,
+      "gap_summed_minus_probe_projected_ci95": [
+        -0.107778,
+        -0.017778
+      ],
+      "scoring_mode": "kv_cached_batched",
+      "seconds": 184.32
+    },
+    "occ_25": {
+      "test_images": 300,
+      "first_token_accuracy": 0.49,
+      "summed_logprob_accuracy": 0.713333,
+      "probe_projected_accuracy": 0.766667,
+      "probe_lfinal_accuracy": 0.835555,
+      "gap_first_minus_probe_lfinal": -0.345556,
+      "gap_first_minus_probe_lfinal_ci95": [
+        -0.401111,
+        -0.288889
+      ],
+      "gap_summed_minus_probe_lfinal": -0.122222,
+      "gap_summed_minus_probe_lfinal_ci95": [
+        -0.171111,
+        -0.075556
+      ],
+      "gap_first_minus_probe_projected": -0.276667,
+      "gap_first_minus_probe_projected_ci95": [
+        -0.334444,
+        -0.218889
+      ],
+      "gap_summed_minus_probe_projected": -0.053333,
+      "gap_summed_minus_probe_projected_ci95": [
+        -0.104444,
+        -0.002222
+      ],
+      "scoring_mode": "kv_cached_batched",
+      "seconds": 183.18
+    },
+    "occ_50": {
+      "test_images": 300,
+      "first_token_accuracy": 0.323333,
+      "summed_logprob_accuracy": 0.506667,
+      "probe_projected_accuracy": 0.462222,
+      "probe_lfinal_accuracy": 0.567778,
+      "gap_first_minus_probe_lfinal": -0.244444,
+      "gap_first_minus_probe_lfinal_ci95": [
+        -0.298889,
+        -0.188889
+      ],
+      "gap_summed_minus_probe_lfinal": -0.061111,
+      "gap_summed_minus_probe_lfinal_ci95": [
+        -0.113333,
+        -0.007778
+      ],
+      "gap_first_minus_probe_projected": -0.138889,
+      "gap_first_minus_probe_projected_ci95": [
+        -0.19,
+        -0.086667
+      ],
+      "gap_summed_minus_probe_projected": 0.044444,
+      "gap_summed_minus_probe_projected_ci95": [
+        -0.011111,
+        0.101111
+      ],
+      "scoring_mode": "kv_cached_batched",
+      "seconds": 182.97
+    }
+  }
+}
