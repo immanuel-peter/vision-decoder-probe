@@ -147,12 +147,14 @@ class Qwen38Adapter:
         )
         input_ids = torch.tensor([seq] * len(images), dtype=torch.long)
         attention_mask = torch.ones_like(input_ids)
+        mm_token_type_ids = (input_ids == IMAGE_TOKEN_ID).to(torch.long)
         spans = _locate_spans(input_ids, IMAGE_TOKEN_ID)
 
         return PreparedBatch(
             model_inputs={
                 "input_ids": input_ids,
                 "attention_mask": attention_mask,
+                "mm_token_type_ids": mm_token_type_ids,
                 "pixel_values": pixel_values,
                 "image_grid_thw": image_grid_thw,
             },

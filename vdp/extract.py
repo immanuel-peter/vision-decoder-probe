@@ -41,8 +41,8 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def main() -> None:
-    args = build_parser().parse_args()
+def main(argv: list[str] | None = None) -> None:
+    args = build_parser().parse_args(argv)
     adapter_cls = get_adapter(args.parent)
     device = args.device or default_device()
     adapter = adapter_cls(resolution=args.resolution, device=device)

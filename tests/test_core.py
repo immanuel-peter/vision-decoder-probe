@@ -6,8 +6,14 @@ from PIL import Image
 from torch import nn
 from vtb import cache as vtb_cache
 
+from vdp import extract as vdp_extract
 from vdp.adapters import get_adapter, list_adapters
-from vdp.adapters.qwen3_8 import IMAGE_TOKEN_ID, _locate_spans
+from vdp.adapters.qwen3_8 import (
+    IMAGE_TOKEN_ID,
+    VISION_END_TOKEN_ID,
+    VISION_START_TOKEN_ID,
+    _locate_spans,
+)
 from vdp.hooks import ResidualTap, run_with_early_stop
 from vdp.parity import run_parity_suite
 from vdp.sink import DecoderBatch, VtbFeatureSink
@@ -44,7 +50,10 @@ class _FakeCausalVlm(nn.Module):
             x = layer(x)
             if states is not None:
                 states.append(x)
-        logits = self.head(self.norm(x))
+        x = self.norm(x)
+        if states is not None:
+            states[-1] = x
+        logits = self.head(x)
         return SimpleNamespace(logits=logits, hidden_states=tuple(states) if states is not None else None)
 
 
@@ -216,3 +225,77 @@ def test_depth_schedule_rejects_invalid_stage():
         sched.resolve_stage("tower@0.5")
     with pytest.raises(ValueError):
         sched.resolve_stage("llm@0.0")
+
+
+def test_qwen38_prepare_inputs_sets_mm_token_type_ids():
+    adapter = get_adapter("qwen3_8")(device="cpu")
+    adapter.model = object()
+    adapter.tokenizer = SimpleNamespace(encode=lambda text, add_special_tokens=False: [101, 102])
+    adapter._prefix_token_ids = [248045, 846, 198]
+
+    img = Image.new("RGB", (448, 448))
+    batch = adapter.prepare_inputs([img, img], ["a.png", "b.png"], text_suffix="Describe.")
+
+    input_ids = batch.model_inputs["input_ids"]
+    mm_token_type_ids = batch.model_inputs["mm_token_type_ids"]
+    assert mm_token_type_ids.shape == input_ids.shape
+    assert torch.equal(mm_token_type_ids == 1, input_ids == IMAGE_TOKEN_ID)
+    assert torch.equal(mm_token_type_ids == 0, input_ids != IMAGE_TOKEN_ID)
+    assert int(mm_token_type_ids.sum().item()) == 2 * 196
+    assert int(input_ids[0, 3].item()) == VISION_START_TOKEN_ID
+    assert int(input_ids[0, 200].item()) == VISION_END_TOKEN_ID
+    assert int(mm_token_type_ids[0, 3].item()) == 0
+    assert int(mm_token_type_ids[0, 200].item()) == 0
+
+
+def test_extract_cli_roundtrip_with_vtb_cache(tmp_path, monkeypatch):
+    img_dir = tmp_path / "images"
+    out_dir = tmp_path / "cache"
+    img_dir.mkdir()
+    for i in range(3):
+        Image.new("RGB", (32, 32), color=(i * 40, 10, 20)).save(img_dir / f"img_{i}.png")
+
+    class _FakeCliAdapter(_FakeAdapter):
+        def __init__(self, resolution=None, device=None):
+            super().__init__()
+            if resolution is not None:
+                self.resolution = resolution
+
+    monkeypatch.setattr(vdp_extract, "list_adapters", lambda: ["fake"])
+    monkeypatch.setattr(vdp_extract, "get_adapter", lambda slug: _FakeCliAdapter)
+
+    vdp_extract.main(
+        [
+            "--parent",
+            "fake",
+            "--images",
+            str(img_dir),
+            "--out",
+            str(out_dir),
+            "--depths",
+            "4",
+            "--pool",
+            "2",
+            "--batch-size",
+            "2",
+            "--include-projected",
+            "--device",
+            "cpu",
+        ]
+    )
+
+    run_dir = out_dir / "fake_32_pool2"
+    assert (run_dir / "manifest.json").is_file()
+    assert vtb_cache.slices(run_dir) == [
+        ("llm", 2),
+        ("llm", 4),
+        ("llm", 6),
+        ("llm", 8),
+        ("projected", 8),
+    ]
+    for stage, layer in vtb_cache.slices(run_dir):
+        tokens, image_ids, meta = vtb_cache.load(run_dir, stage, layer)
+        assert tokens.shape == (3, 4, 16)
+        assert image_ids == ["img_0.png", "img_1.png", "img_2.png"]
+        assert meta["stage"] == stage
+        assert meta["pooled_to"] == "2"

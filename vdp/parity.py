@@ -18,6 +18,14 @@ class ParityReport:
     checked_layers: list[int]
 
 
+def _apply_final_norm(adapter: ParentAdapter, hidden: torch.Tensor) -> torch.Tensor:
+    norm = adapter.final_norm()
+    param = next(norm.parameters(), None)
+    device = param.device if param is not None else hidden.device
+    with torch.inference_mode():
+        return norm(hidden.to(device)).cpu()
+
+
 def check_hidden_state_parity(
     adapter: ParentAdapter,
     images: list[Image.Image],
@@ -42,11 +50,13 @@ def check_hidden_state_parity(
     ) as captured:
         run_with_early_stop(adapter.forward_prefill, batch)
 
+    num_layers = len(adapter.decoder_layers())
     max_diff = 0.0
     for layer_idx in layer_indices:
-        # hidden_states[0] is embeddings; hidden_states[layer_idx] is after block layer_idx - 1
         expected = batch.extract_image_tokens(hidden_states[layer_idx], image_index=0).cpu()
         actual = captured[layer_idx - 1]
+        if layer_idx == num_layers:
+            actual = _apply_final_norm(adapter, actual)
         diff = float((actual.float() - expected.float()).abs().max().item())
         max_diff = max(max_diff, diff)
         if diff > atol:
