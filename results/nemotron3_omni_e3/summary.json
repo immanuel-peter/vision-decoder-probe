@@ -1,0 +1,97 @@
+{
+  "experiment": "E3",
+  "parent": "nemotron3_omni",
+  "model_id": "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
+  "revision": "e5e9932441de940c9a62185c870ea5bcd4cd24e2",
+  "stem": "This is a photo of a",
+  "lfinal_layer": 52,
+  "conditions": {
+    "occ_0": {
+      "test_images": 300,
+      "first_token_accuracy": 0.473333,
+      "summed_logprob_accuracy": 0.693333,
+      "probe_projected_accuracy": 0.871111,
+      "probe_lfinal_accuracy": 0.887778,
+      "gap_first_minus_probe_lfinal": -0.414444,
+      "gap_first_minus_probe_lfinal_ci95": [
+        -0.472222,
+        -0.354444
+      ],
+      "gap_summed_minus_probe_lfinal": -0.194444,
+      "gap_summed_minus_probe_lfinal_ci95": [
+        -0.247778,
+        -0.142222
+      ],
+      "gap_first_minus_probe_projected": -0.397778,
+      "gap_first_minus_probe_projected_ci95": [
+        -0.455556,
+        -0.336667
+      ],
+      "gap_summed_minus_probe_projected": -0.177778,
+      "gap_summed_minus_probe_projected_ci95": [
+        -0.23,
+        -0.125556
+      ],
+      "scoring_mode": "kv_cached_batched",
+      "seconds": 900.16
+    },
+    "occ_25": {
+      "test_images": 300,
+      "first_token_accuracy": 0.356667,
+      "summed_logprob_accuracy": 0.54,
+      "probe_projected_accuracy": 0.664444,
+      "probe_lfinal_accuracy": 0.694444,
+      "gap_first_minus_probe_lfinal": -0.337778,
+      "gap_first_minus_probe_lfinal_ci95": [
+        -0.397778,
+        -0.27775
+      ],
+      "gap_summed_minus_probe_lfinal": -0.154444,
+      "gap_summed_minus_probe_lfinal_ci95": [
+        -0.212222,
+        -0.096667
+      ],
+      "gap_first_minus_probe_projected": -0.307778,
+      "gap_first_minus_probe_projected_ci95": [
+        -0.37,
+        -0.246667
+      ],
+      "gap_summed_minus_probe_projected": -0.124444,
+      "gap_summed_minus_probe_projected_ci95": [
+        -0.181111,
+        -0.066667
+      ],
+      "scoring_mode": "kv_cached_batched",
+      "seconds": 907.05
+    },
+    "occ_50": {
+      "test_images": 300,
+      "first_token_accuracy": 0.176667,
+      "summed_logprob_accuracy": 0.246667,
+      "probe_projected_accuracy": 0.304444,
+      "probe_lfinal_accuracy": 0.311111,
+      "gap_first_minus_probe_lfinal": -0.134444,
+      "gap_first_minus_probe_lfinal_ci95": [
+        -0.184444,
+        -0.083333
+      ],
+      "gap_summed_minus_probe_lfinal": -0.064444,
+      "gap_summed_minus_probe_lfinal_ci95": [
+        -0.113333,
+        -0.015556
+      ],
+      "gap_first_minus_probe_projected": -0.127778,
+      "gap_first_minus_probe_projected_ci95": [
+        -0.176667,
+        -0.077778
+      ],
+      "gap_summed_minus_probe_projected": -0.057778,
+      "gap_summed_minus_probe_projected_ci95": [
+        -0.106667,
+        -0.006667
+      ],
+      "scoring_mode": "kv_cached_batched",
+      "seconds": 908.5
+    }
+  }
+}
