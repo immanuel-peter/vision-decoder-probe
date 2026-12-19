@@ -1,0 +1,354 @@
+{
+  "experiment": "E4",
+  "parent": "muse_glimmer",
+  "model_id": "meta-models/Muse-Glimmer-30B",
+  "revision": "a4e59da52a7bc87ae7251dd5545c0dd437c44b68",
+  "resolution": 448,
+  "grid_hw": [
+    16,
+    16
+  ],
+  "num_visual_tokens": 256,
+  "stem": "This is a photo of a",
+  "test_images": 300,
+  "batch_size": 16,
+  "random_seeds": 3,
+  "keep_rates": [
+    1.0,
+    0.75,
+    0.5,
+    0.25,
+    0.1
+  ],
+  "keep_1_0_parity_max_logit_diff": 0.0,
+  "elapsed_seconds": 82.75,
+  "tower_redundancy": {
+    "num_images": 300,
+    "num_visual_tokens": 256,
+    "mean_pairwise_cosine": 0.591176,
+    "std_pairwise_cosine": 0.03752,
+    "effective_rank": 128.8792,
+    "normalized_effective_rank": 0.503434,
+    "pca95_dim_fraction": 0.234701
+  },
+  "curves": {
+    "random": [
+      {
+        "keep_rate": 1.0,
+        "kept_tokens": 256,
+        "kl_mean": 0.0,
+        "kl_ci95": [
+          0.0,
+          0.0
+        ],
+        "top1_agreement": 1.0,
+        "top1_agreement_ci95": [
+          1.0,
+          1.0
+        ],
+        "first_token_100class_acc": 0.55,
+        "first_token_100class_delta": 0.0,
+        "first_token_100class_delta_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "keep_rate": 0.75,
+        "kept_tokens": 192,
+        "seeds": 3,
+        "kl_mean": 0.038322,
+        "kl_ci95": [
+          0.028008,
+          0.054988
+        ],
+        "top1_agreement": 0.935556,
+        "top1_agreement_ci95": [
+          0.912222,
+          0.955556
+        ],
+        "first_token_100class_acc": 0.544445,
+        "first_token_100class_delta": -0.005556,
+        "first_token_100class_delta_ci95": [
+          -0.017778,
+          0.006667
+        ]
+      },
+      {
+        "keep_rate": 0.5,
+        "kept_tokens": 128,
+        "seeds": 3,
+        "kl_mean": 0.089721,
+        "kl_ci95": [
+          0.071817,
+          0.112088
+        ],
+        "top1_agreement": 0.88,
+        "top1_agreement_ci95": [
+          0.848889,
+          0.908889
+        ],
+        "first_token_100class_acc": 0.541111,
+        "first_token_100class_delta": -0.008889,
+        "first_token_100class_delta_ci95": [
+          -0.028889,
+          0.012222
+        ]
+      },
+      {
+        "keep_rate": 0.25,
+        "kept_tokens": 64,
+        "seeds": 3,
+        "kl_mean": 0.26039,
+        "kl_ci95": [
+          0.221807,
+          0.304143
+        ],
+        "top1_agreement": 0.805556,
+        "top1_agreement_ci95": [
+          0.767778,
+          0.842222
+        ],
+        "first_token_100class_acc": 0.521111,
+        "first_token_100class_delta": -0.028889,
+        "first_token_100class_delta_ci95": [
+          -0.053333,
+          -0.004444
+        ]
+      },
+      {
+        "keep_rate": 0.1,
+        "kept_tokens": 26,
+        "seeds": 3,
+        "kl_mean": 0.700825,
+        "kl_ci95": [
+          0.616351,
+          0.796577
+        ],
+        "top1_agreement": 0.704444,
+        "top1_agreement_ci95": [
+          0.66,
+          0.747778
+        ],
+        "first_token_100class_acc": 0.475556,
+        "first_token_100class_delta": -0.074444,
+        "first_token_100class_delta_ci95": [
+          -0.107778,
+          -0.042222
+        ]
+      }
+    ],
+    "uniform": [
+      {
+        "keep_rate": 1.0,
+        "kept_tokens": 256,
+        "kl_mean": 0.0,
+        "kl_ci95": [
+          0.0,
+          0.0
+        ],
+        "top1_agreement": 1.0,
+        "top1_agreement_ci95": [
+          1.0,
+          1.0
+        ],
+        "first_token_100class_acc": 0.55,
+        "first_token_100class_delta": 0.0,
+        "first_token_100class_delta_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "keep_rate": 0.75,
+        "kept_tokens": 192,
+        "seeds": 1,
+        "kl_mean": 0.045107,
+        "kl_ci95": [
+          0.029764,
+          0.071278
+        ],
+        "top1_agreement": 0.926667,
+        "top1_agreement_ci95": [
+          0.896667,
+          0.953333
+        ],
+        "first_token_100class_acc": 0.55,
+        "first_token_100class_delta": 0.0,
+        "first_token_100class_delta_ci95": [
+          -0.02,
+          0.016667
+        ]
+      },
+      {
+        "keep_rate": 0.5,
+        "kept_tokens": 128,
+        "seeds": 1,
+        "kl_mean": 0.121019,
+        "kl_ci95": [
+          0.074815,
+          0.201626
+        ],
+        "top1_agreement": 0.886667,
+        "top1_agreement_ci95": [
+          0.85,
+          0.92
+        ],
+        "first_token_100class_acc": 0.543333,
+        "first_token_100class_delta": -0.006667,
+        "first_token_100class_delta_ci95": [
+          -0.03,
+          0.016667
+        ]
+      },
+      {
+        "keep_rate": 0.25,
+        "kept_tokens": 64,
+        "seeds": 1,
+        "kl_mean": 0.250673,
+        "kl_ci95": [
+          0.214281,
+          0.291323
+        ],
+        "top1_agreement": 0.813333,
+        "top1_agreement_ci95": [
+          0.77,
+          0.856667
+        ],
+        "first_token_100class_acc": 0.533333,
+        "first_token_100class_delta": -0.016667,
+        "first_token_100class_delta_ci95": [
+          -0.05,
+          0.013333
+        ]
+      },
+      {
+        "keep_rate": 0.1,
+        "kept_tokens": 26,
+        "seeds": 1,
+        "kl_mean": 0.74545,
+        "kl_ci95": [
+          0.638689,
+          0.869345
+        ],
+        "top1_agreement": 0.683333,
+        "top1_agreement_ci95": [
+          0.63,
+          0.736667
+        ],
+        "first_token_100class_acc": 0.46,
+        "first_token_100class_delta": -0.09,
+        "first_token_100class_delta_ci95": [
+          -0.133333,
+          -0.05
+        ]
+      }
+    ],
+    "edges_first": [
+      {
+        "keep_rate": 1.0,
+        "kept_tokens": 256,
+        "kl_mean": 0.0,
+        "kl_ci95": [
+          0.0,
+          0.0
+        ],
+        "top1_agreement": 1.0,
+        "top1_agreement_ci95": [
+          1.0,
+          1.0
+        ],
+        "first_token_100class_acc": 0.55,
+        "first_token_100class_delta": 0.0,
+        "first_token_100class_delta_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "keep_rate": 0.75,
+        "kept_tokens": 192,
+        "seeds": 1,
+        "kl_mean": 0.048773,
+        "kl_ci95": [
+          0.027909,
+          0.086875
+        ],
+        "top1_agreement": 0.963333,
+        "top1_agreement_ci95": [
+          0.94,
+          0.983333
+        ],
+        "first_token_100class_acc": 0.54,
+        "first_token_100class_delta": -0.01,
+        "first_token_100class_delta_ci95": [
+          -0.033333,
+          0.01
+        ]
+      },
+      {
+        "keep_rate": 0.5,
+        "kept_tokens": 128,
+        "seeds": 1,
+        "kl_mean": 0.098474,
+        "kl_ci95": [
+          0.071276,
+          0.136144
+        ],
+        "top1_agreement": 0.933333,
+        "top1_agreement_ci95": [
+          0.903333,
+          0.96
+        ],
+        "first_token_100class_acc": 0.526667,
+        "first_token_100class_delta": -0.023333,
+        "first_token_100class_delta_ci95": [
+          -0.05,
+          0.0
+        ]
+      },
+      {
+        "keep_rate": 0.25,
+        "kept_tokens": 64,
+        "seeds": 1,
+        "kl_mean": 0.340546,
+        "kl_ci95": [
+          0.257862,
+          0.450681
+        ],
+        "top1_agreement": 0.83,
+        "top1_agreement_ci95": [
+          0.786667,
+          0.87
+        ],
+        "first_token_100class_acc": 0.523333,
+        "first_token_100class_delta": -0.026667,
+        "first_token_100class_delta_ci95": [
+          -0.06,
+          0.006667
+        ]
+      },
+      {
+        "keep_rate": 0.1,
+        "kept_tokens": 26,
+        "seeds": 1,
+        "kl_mean": 0.90901,
+        "kl_ci95": [
+          0.766392,
+          1.063563
+        ],
+        "top1_agreement": 0.7,
+        "top1_agreement_ci95": [
+          0.65,
+          0.75
+        ],
+        "first_token_100class_acc": 0.436667,
+        "first_token_100class_delta": -0.113333,
+        "first_token_100class_delta_ci95": [
+          -0.156667,
+          -0.07
+        ]
+      }
+    ]
+  }
+}
