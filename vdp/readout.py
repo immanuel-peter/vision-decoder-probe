@@ -2,6 +2,7 @@ import argparse
 import collections
 import copy
 import json
+import sys
 import time
 from pathlib import Path
 from typing import Any
@@ -89,6 +90,32 @@ def _prefill_with_cache(adapter: ParentAdapter, batch: Any) -> tuple[torch.Tenso
             use_cache=True,
             return_dict=True,
         )
+    elif adapter.spec.slug in ("nemotron35_bolt", "nemotron35_super"):
+        input_ids = batch.model_inputs["input_ids"].to(target_device)
+        attention_mask = batch.model_inputs["attention_mask"].to(target_device)
+        image_flags = batch.model_inputs["image_flags"].to(target_device)
+        pixel_values = adapter._condition_pixels(
+            batch.model_inputs["pixel_values"].to(device=target_device, dtype=torch.float32)
+        )
+        extra_kwargs: dict[str, Any] = {}
+        lm_mod = sys.modules[adapter.model.language_model.model.__class__.__module__]
+        hybrid_cache_cls = getattr(lm_mod, "NemotronHHybridDynamicCache", None)
+        if hybrid_cache_cls is not None:
+            extra_kwargs["past_key_values"] = hybrid_cache_cls(
+                adapter.model.language_model.config,
+                batch_size=input_ids.shape[0],
+                dtype=adapter.dtype,
+                device=target_device,
+            )
+        out = adapter.model(
+            input_ids=input_ids,
+            attention_mask=attention_mask,
+            pixel_values=pixel_values,
+            image_flags=image_flags,
+            use_cache=True,
+            return_dict=True,
+            **extra_kwargs,
+        )
     else:
         inputs = {
             k: (
@@ -130,7 +157,8 @@ def _score_all_classes_cached(
         max_len = max(len(class_tokens[cid]) for cid in multi_ids)
         k_count = len(multi_ids)
         batched_cache = _repeat_cache(cache_obj, k_count)
-        if adapter.spec.slug == "nemotron3_omni":
+        is_legacy_hybrid_cache = hasattr(batched_cache, "has_previous_state")
+        if is_legacy_hybrid_cache:
             batched_cache.has_previous_state = True
         cur_len = base_len
         rope_deltas = getattr(getattr(adapter.model, "model", None), "rope_deltas", None)
@@ -144,7 +172,7 @@ def _score_all_classes_cached(
             pos = torch.full((k_count, 1), cur_len, dtype=torch.long, device=target_device)
             if rope_deltas is not None:
                 pos = pos + rope_deltas.to(device=target_device, dtype=pos.dtype)
-            if adapter.spec.slug == "nemotron3_omni":
+            if is_legacy_hybrid_cache:
                 cpos = torch.tensor([cur_len], dtype=torch.long, device=target_device)
                 step_out = adapter.model.language_model(
                     input_ids=tok_in,
@@ -152,6 +180,15 @@ def _score_all_classes_cached(
                     position_ids=pos,
                     cache_position=cpos,
                     past_key_values=batched_cache,
+                    use_cache=True,
+                    return_dict=True,
+                )
+            elif adapter.spec.slug == "nemotron35_super":
+                step_out = adapter.model.language_model(
+                    input_ids=tok_in,
+                    attention_mask=attn,
+                    position_ids=pos,
+                    cache=batched_cache,
                     use_cache=True,
                     return_dict=True,
                 )

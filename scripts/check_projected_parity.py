@@ -4,6 +4,7 @@ import torch
 from PIL import Image
 from vtb.adapters.gemma4 import Gemma4Adapter
 from vtb.adapters.muse_glimmer import MuseGlimmerAdapter
+from vtb.adapters.nemotron35 import Nemotron35BoltAdapter
 from vtb.adapters.nemotron_omni import NemotronOmniAdapter
 from vtb.adapters.pe import Inkling2MiniAdapter
 from vtb.adapters.qwen3_5 import Qwen4_35B_A3BAdapter, QwenAdapter
@@ -17,6 +18,7 @@ VTB_MAP = {
     "muse_glimmer": MuseGlimmerAdapter,
     "gemma4_31b": Gemma4Adapter,
     "nemotron3_omni": NemotronOmniAdapter,
+    "nemotron35_bolt": Nemotron35BoltAdapter,
 }
 
 
