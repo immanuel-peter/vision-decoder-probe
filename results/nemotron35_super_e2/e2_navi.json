@@ -1,0 +1,193 @@
+{
+  "dataset": "navi",
+  "metric": "recall_2cm",
+  "pairs": 555,
+  "ab_seconds": 213.83,
+  "ba_seconds": 202.91,
+  "layers": [
+    {
+      "layer_index": 11,
+      "relative_depth": 0.125,
+      "two_ctx": 0.444352,
+      "one_ctx_ab": 0.444113,
+      "one_ctx_ba": 0.443934,
+      "gain_ab": -0.00024,
+      "gain_ab_ci95": [
+        -0.000493,
+        1.7e-05
+      ],
+      "gain_ba": -0.000418,
+      "gain_ba_ci95": [
+        -0.000715,
+        -0.000127
+      ],
+      "swap_diff_ab_minus_ba": 0.000178,
+      "swap_diff_ci95": [
+        -0.000218,
+        0.000583
+      ],
+      "pairs": 555
+    },
+    {
+      "layer_index": 22,
+      "relative_depth": 0.25,
+      "two_ctx": 0.443731,
+      "one_ctx_ab": 0.443115,
+      "one_ctx_ba": 0.441841,
+      "gain_ab": -0.000616,
+      "gain_ab_ci95": [
+        -0.00137,
+        0.000135
+      ],
+      "gain_ba": -0.001889,
+      "gain_ba_ci95": [
+        -0.002767,
+        -0.001
+      ],
+      "swap_diff_ab_minus_ba": 0.001274,
+      "swap_diff_ci95": [
+        0.000268,
+        0.002265
+      ],
+      "pairs": 555
+    },
+    {
+      "layer_index": 33,
+      "relative_depth": 0.375,
+      "two_ctx": 0.434501,
+      "one_ctx_ab": 0.42707,
+      "one_ctx_ba": 0.43062,
+      "gain_ab": -0.007431,
+      "gain_ab_ci95": [
+        -0.009489,
+        -0.005315
+      ],
+      "gain_ba": -0.003881,
+      "gain_ba_ci95": [
+        -0.005951,
+        -0.001807
+      ],
+      "swap_diff_ab_minus_ba": -0.00355,
+      "swap_diff_ci95": [
+        -0.005697,
+        -0.001412
+      ],
+      "pairs": 555
+    },
+    {
+      "layer_index": 44,
+      "relative_depth": 0.5,
+      "two_ctx": 0.418078,
+      "one_ctx_ab": 0.37969,
+      "one_ctx_ba": 0.405625,
+      "gain_ab": -0.038388,
+      "gain_ab_ci95": [
+        -0.042824,
+        -0.033924
+      ],
+      "gain_ba": -0.012453,
+      "gain_ba_ci95": [
+        -0.015893,
+        -0.008916
+      ],
+      "swap_diff_ab_minus_ba": -0.025935,
+      "swap_diff_ci95": [
+        -0.030512,
+        -0.021256
+      ],
+      "pairs": 555
+    },
+    {
+      "layer_index": 55,
+      "relative_depth": 0.625,
+      "two_ctx": 0.403283,
+      "one_ctx_ab": 0.380543,
+      "one_ctx_ba": 0.377354,
+      "gain_ab": -0.02274,
+      "gain_ab_ci95": [
+        -0.026776,
+        -0.018752
+      ],
+      "gain_ba": -0.025929,
+      "gain_ba_ci95": [
+        -0.030162,
+        -0.021867
+      ],
+      "swap_diff_ab_minus_ba": 0.003188,
+      "swap_diff_ci95": [
+        -0.001603,
+        0.007934
+      ],
+      "pairs": 555
+    },
+    {
+      "layer_index": 66,
+      "relative_depth": 0.75,
+      "two_ctx": 0.394558,
+      "one_ctx_ab": 0.369948,
+      "one_ctx_ba": 0.366242,
+      "gain_ab": -0.024609,
+      "gain_ab_ci95": [
+        -0.028783,
+        -0.02051
+      ],
+      "gain_ba": -0.028315,
+      "gain_ba_ci95": [
+        -0.032918,
+        -0.02374
+      ],
+      "swap_diff_ab_minus_ba": 0.003706,
+      "swap_diff_ci95": [
+        -0.001142,
+        0.008489
+      ],
+      "pairs": 555
+    },
+    {
+      "layer_index": 77,
+      "relative_depth": 0.875,
+      "two_ctx": 0.378262,
+      "one_ctx_ab": 0.351687,
+      "one_ctx_ba": 0.353835,
+      "gain_ab": -0.026576,
+      "gain_ab_ci95": [
+        -0.030878,
+        -0.02226
+      ],
+      "gain_ba": -0.024428,
+      "gain_ba_ci95": [
+        -0.028691,
+        -0.020278
+      ],
+      "swap_diff_ab_minus_ba": -0.002148,
+      "swap_diff_ci95": [
+        -0.006539,
+        0.002278
+      ],
+      "pairs": 555
+    },
+    {
+      "layer_index": 88,
+      "relative_depth": 1.0,
+      "two_ctx": 0.338148,
+      "one_ctx_ab": 0.344576,
+      "one_ctx_ba": 0.33988,
+      "gain_ab": 0.006428,
+      "gain_ab_ci95": [
+        0.00197,
+        0.010747
+      ],
+      "gain_ba": 0.001732,
+      "gain_ba_ci95": [
+        -0.002924,
+        0.006371
+      ],
+      "swap_diff_ab_minus_ba": 0.004696,
+      "swap_diff_ci95": [
+        -0.000165,
+        0.009567
+      ],
+      "pairs": 555
+    }
+  ]
+}

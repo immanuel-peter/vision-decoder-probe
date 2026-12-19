@@ -1,0 +1,1599 @@
+{
+  "task": "normal",
+  "headline_metric": "mean_deg",
+  "higher_is_better": false,
+  "images": 771,
+  "train_images": 541,
+  "test_images": 115,
+  "feature_provenance": {
+    "cache_run": "/data/vdp/cache/diode/nemotron35_super_448_full",
+    "metadata_file": null
+  },
+  "device": "cuda",
+  "batch_size": 8,
+  "capacity_matched": true,
+  "width": 512,
+  "head": "multiscale",
+  "epochs": 10,
+  "seeds": 3,
+  "learning_rates": [
+    0.0001,
+    0.0003,
+    0.001,
+    0.003,
+    0.01,
+    0.03
+  ],
+  "cells": [
+    {
+      "d1": 0.2816,
+      "d1_std": 0.0121,
+      "d2": 0.5146,
+      "d2_std": 0.0138,
+      "d3": 0.6273,
+      "d3_std": 0.0108,
+      "rmse": 35.6354,
+      "rmse_std": 0.2698,
+      "mean_deg": 28.1555,
+      "mean_deg_std": 0.4288,
+      "images": 115,
+      "coverage": 0.7751,
+      "by_scene": {
+        "indoors": {
+          "d1": 0.2458,
+          "d1_std": 0.0183,
+          "d2": 0.525,
+          "d2_std": 0.0199,
+          "d3": 0.6518,
+          "d3_std": 0.0146,
+          "rmse": 34.2164,
+          "rmse_std": 0.3535,
+          "mean_deg": 27.526,
+          "mean_deg_std": 0.5855,
+          "images": 51,
+          "coverage": 0.9803
+        },
+        "outdoor": {
+          "d1": 0.3102,
+          "d1_std": 0.0072,
+          "d2": 0.5063,
+          "d2_std": 0.0092,
+          "d3": 0.6077,
+          "d3_std": 0.0078,
+          "rmse": 36.7662,
+          "rmse_std": 0.2041,
+          "mean_deg": 28.6571,
+          "mean_deg_std": 0.3061,
+          "images": 64,
+          "coverage": 0.6116
+        }
+      },
+      "learning_rate": 0.001,
+      "val_metric": "mean_deg",
+      "val_score": 29.0424,
+      "learning_rate_search": {
+        "0.0001": 31.2948,
+        "0.0003": 29.3769,
+        "0.001": 29.0424,
+        "0.003": 32.9258,
+        "0.01": 45.4052,
+        "0.03": 35.5552
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.2928,
+          "d2": 0.5271,
+          "d3": 0.6368,
+          "rmse": 35.4109,
+          "mean_deg": 27.7717,
+          "images": 115,
+          "coverage": 0.7751,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.2614,
+              "d2": 0.5405,
+              "d3": 0.6636,
+              "rmse": 33.9465,
+              "mean_deg": 27.0427,
+              "images": 51,
+              "coverage": 0.9803
+            },
+            "outdoor": {
+              "d1": 0.3178,
+              "d2": 0.5165,
+              "d3": 0.6154,
+              "rmse": 36.5779,
+              "mean_deg": 28.3527,
+              "images": 64,
+              "coverage": 0.6116
+            }
+          }
+        },
+        {
+          "d1": 0.2873,
+          "d2": 0.5212,
+          "d3": 0.6329,
+          "rmse": 35.4806,
+          "mean_deg": 27.9408,
+          "images": 115,
+          "coverage": 0.7751,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.256,
+              "d2": 0.5376,
+              "d3": 0.6606,
+              "rmse": 33.9868,
+              "mean_deg": 27.1853,
+              "images": 51,
+              "coverage": 0.9803
+            },
+            "outdoor": {
+              "d1": 0.3122,
+              "d2": 0.5081,
+              "d3": 0.6108,
+              "rmse": 36.6709,
+              "mean_deg": 28.5429,
+              "images": 64,
+              "coverage": 0.6116
+            }
+          }
+        },
+        {
+          "d1": 0.2648,
+          "d2": 0.4954,
+          "d3": 0.6122,
+          "rmse": 36.0148,
+          "mean_deg": 28.7539,
+          "images": 115,
+          "coverage": 0.7751,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.2201,
+              "d2": 0.4969,
+              "d3": 0.6313,
+              "rmse": 34.7158,
+              "mean_deg": 28.3499,
+              "images": 51,
+              "coverage": 0.9803
+            },
+            "outdoor": {
+              "d1": 0.3005,
+              "d2": 0.4942,
+              "d3": 0.597,
+              "rmse": 37.0499,
+              "mean_deg": 29.0758,
+              "images": 64,
+              "coverage": 0.6116
+            }
+          }
+        }
+      ],
+      "max_depth": 299.83,
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "stage": "llm",
+      "layer_index": 11,
+      "relative_depth": 0.125,
+      "token_width": 512,
+      "grid": 14,
+      "trainable_parameters": 1314819,
+      "seconds": 84.2
+    },
+    {
+      "d1": 0.2802,
+      "d1_std": 0.0101,
+      "d2": 0.5125,
+      "d2_std": 0.0133,
+      "d3": 0.6241,
+      "d3_std": 0.0106,
+      "rmse": 35.8041,
+      "rmse_std": 0.2749,
+      "mean_deg": 28.308,
+      "mean_deg_std": 0.4149,
+      "images": 115,
+      "coverage": 0.7751,
+      "by_scene": {
+        "indoors": {
+          "d1": 0.2392,
+          "d1_std": 0.0126,
+          "d2": 0.5203,
+          "d2_std": 0.0177,
+          "d3": 0.6459,
+          "d3_std": 0.0138,
+          "rmse": 34.4773,
+          "rmse_std": 0.3533,
+          "mean_deg": 27.8061,
+          "mean_deg_std": 0.5289,
+          "images": 51,
+          "coverage": 0.9803
+        },
+        "outdoor": {
+          "d1": 0.3128,
+          "d1_std": 0.0081,
+          "d2": 0.5063,
+          "d2_std": 0.0097,
+          "d3": 0.6067,
+          "d3_std": 0.0082,
+          "rmse": 36.8615,
+          "rmse_std": 0.2149,
+          "mean_deg": 28.708,
+          "mean_deg_std": 0.3257,
+          "images": 64,
+          "coverage": 0.6116
+        }
+      },
+      "learning_rate": 0.001,
+      "val_metric": "mean_deg",
+      "val_score": 29.3273,
+      "learning_rate_search": {
+        "0.0001": 31.3585,
+        "0.0003": 29.7122,
+        "0.001": 29.3273,
+        "0.003": 32.8878,
+        "0.01": 34.4336,
+        "0.03": 45.4064
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.2915,
+          "d2": 0.5263,
+          "d3": 0.6343,
+          "rmse": 35.5588,
+          "mean_deg": 27.8963,
+          "images": 115,
+          "coverage": 0.7751,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.2528,
+              "d2": 0.5388,
+              "d3": 0.6605,
+              "rmse": 34.1289,
+              "mean_deg": 27.2514,
+              "images": 51,
+              "coverage": 0.9803
+            },
+            "outdoor": {
+              "d1": 0.3223,
+              "d2": 0.5163,
+              "d3": 0.6135,
+              "rmse": 36.6982,
+              "mean_deg": 28.4102,
+              "images": 64,
+              "coverage": 0.6116
+            }
+          }
+        },
+        {
+          "d1": 0.282,
+          "d2": 0.5167,
+          "d3": 0.6285,
+          "rmse": 35.6657,
+          "mean_deg": 28.1518,
+          "images": 115,
+          "coverage": 0.7751,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.2424,
+              "d2": 0.5257,
+              "d3": 0.6499,
+              "rmse": 34.3413,
+              "mean_deg": 27.6489,
+              "images": 51,
+              "coverage": 0.9803
+            },
+            "outdoor": {
+              "d1": 0.3136,
+              "d2": 0.5096,
+              "d3": 0.6115,
+              "rmse": 36.7211,
+              "mean_deg": 28.5527,
+              "images": 64,
+              "coverage": 0.6116
+            }
+          }
+        },
+        {
+          "d1": 0.267,
+          "d2": 0.4946,
+          "d3": 0.6095,
+          "rmse": 36.1879,
+          "mean_deg": 28.8759,
+          "images": 115,
+          "coverage": 0.7751,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.2224,
+              "d2": 0.4964,
+              "d3": 0.6274,
+              "rmse": 34.9617,
+              "mean_deg": 28.518,
+              "images": 51,
+              "coverage": 0.9803
+            },
+            "outdoor": {
+              "d1": 0.3026,
+              "d2": 0.4931,
+              "d3": 0.5952,
+              "rmse": 37.1651,
+              "mean_deg": 29.1612,
+              "images": 64,
+              "coverage": 0.6116
+            }
+          }
+        }
+      ],
+      "max_depth": 299.83,
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "stage": "llm",
+      "layer_index": 22,
+      "relative_depth": 0.25,
+      "token_width": 512,
+      "grid": 14,
+      "trainable_parameters": 1314819,
+      "seconds": 69.1
+    },
+    {
+      "d1": 0.2696,
+      "d1_std": 0.0095,
+      "d2": 0.4952,
+      "d2_std": 0.0117,
+      "d3": 0.6091,
+      "d3_std": 0.0093,
+      "rmse": 36.2926,
+      "rmse_std": 0.2587,
+      "mean_deg": 28.8863,
+      "mean_deg_std": 0.3958,
+      "images": 115,
+      "coverage": 0.7751,
+      "by_scene": {
+        "indoors": {
+          "d1": 0.2216,
+          "d1_std": 0.0102,
+          "d2": 0.4875,
+          "d2_std": 0.0153,
+          "d3": 0.6196,
+          "d3_std": 0.0124,
+          "rmse": 35.3454,
+          "rmse_std": 0.3125,
+          "mean_deg": 28.8808,
+          "mean_deg_std": 0.4614,
+          "images": 51,
+          "coverage": 0.9803
+        },
+        "outdoor": {
+          "d1": 0.3079,
+          "d1_std": 0.009,
+          "d2": 0.5013,
+          "d2_std": 0.0089,
+          "d3": 0.6008,
+          "d3_std": 0.0068,
+          "rmse": 37.0474,
+          "rmse_std": 0.2274,
+          "mean_deg": 28.8908,
+          "mean_deg_std": 0.3496,
+          "images": 64,
+          "coverage": 0.6116
+        }
+      },
+      "learning_rate": 0.0003,
+      "val_metric": "mean_deg",
+      "val_score": 30.0137,
+      "learning_rate_search": {
+        "0.0001": 31.5773,
+        "0.0003": 30.0137,
+        "0.001": 30.0451,
+        "0.003": 33.5398,
+        "0.01": 45.4057,
+        "0.03": 45.4064
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.2751,
+          "d2": 0.5039,
+          "d3": 0.6153,
+          "rmse": 36.0888,
+          "mean_deg": 28.6025,
+          "images": 115,
+          "coverage": 0.7751,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.2278,
+              "d2": 0.4983,
+              "d3": 0.6289,
+              "rmse": 35.0281,
+              "mean_deg": 28.482,
+              "images": 51,
+              "coverage": 0.9803
+            },
+            "outdoor": {
+              "d1": 0.3128,
+              "d2": 0.5084,
+              "d3": 0.6045,
+              "rmse": 36.9341,
+              "mean_deg": 28.6986,
+              "images": 64,
+              "coverage": 0.6116
+            }
+          }
+        },
+        {
+          "d1": 0.2775,
+          "d2": 0.503,
+          "d3": 0.616,
+          "rmse": 36.1313,
+          "mean_deg": 28.6104,
+          "images": 115,
+          "coverage": 0.7751,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.2297,
+              "d2": 0.4983,
+              "d3": 0.6278,
+              "rmse": 35.2377,
+              "mean_deg": 28.6328,
+              "images": 51,
+              "coverage": 0.9803
+            },
+            "outdoor": {
+              "d1": 0.3156,
+              "d2": 0.5068,
+              "d3": 0.6067,
+              "rmse": 36.8434,
+              "mean_deg": 28.5924,
+              "images": 64,
+              "coverage": 0.6116
+            }
+          }
+        },
+        {
+          "d1": 0.2562,
+          "d2": 0.4786,
+          "d3": 0.596,
+          "rmse": 36.6576,
+          "mean_deg": 29.4461,
+          "images": 115,
+          "coverage": 0.7751,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.2072,
+              "d2": 0.4659,
+              "d3": 0.6021,
+              "rmse": 35.7704,
+              "mean_deg": 29.5275,
+              "images": 51,
+              "coverage": 0.9803
+            },
+            "outdoor": {
+              "d1": 0.2953,
+              "d2": 0.4887,
+              "d3": 0.5912,
+              "rmse": 37.3647,
+              "mean_deg": 29.3813,
+              "images": 64,
+              "coverage": 0.6116
+            }
+          }
+        }
+      ],
+      "max_depth": 299.83,
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "stage": "llm",
+      "layer_index": 33,
+      "relative_depth": 0.375,
+      "token_width": 512,
+      "grid": 14,
+      "trainable_parameters": 1314819,
+      "seconds": 69.8
+    },
+    {
+      "d1": 0.2569,
+      "d1_std": 0.0077,
+      "d2": 0.4751,
+      "d2_std": 0.0086,
+      "d3": 0.5902,
+      "d3_std": 0.0078,
+      "rmse": 37.0791,
+      "rmse_std": 0.1797,
+      "mean_deg": 29.796,
+      "mean_deg_std": 0.2957,
+      "images": 115,
+      "coverage": 0.7751,
+      "by_scene": {
+        "indoors": {
+          "d1": 0.2073,
+          "d1_std": 0.0114,
+          "d2": 0.4643,
+          "d2_std": 0.0109,
+          "d3": 0.5963,
+          "d3_std": 0.0097,
+          "rmse": 36.253,
+          "rmse_std": 0.2026,
+          "mean_deg": 29.9481,
+          "mean_deg_std": 0.3483,
+          "images": 51,
+          "coverage": 0.9803
+        },
+        "outdoor": {
+          "d1": 0.2966,
+          "d1_std": 0.0058,
+          "d2": 0.4838,
+          "d2_std": 0.0071,
+          "d3": 0.5853,
+          "d3_std": 0.0063,
+          "rmse": 37.7375,
+          "rmse_std": 0.1766,
+          "mean_deg": 29.6748,
+          "mean_deg_std": 0.2537,
+          "images": 64,
+          "coverage": 0.6116
+        }
+      },
+      "learning_rate": 0.0003,
+      "val_metric": "mean_deg",
+      "val_score": 30.9771,
+      "learning_rate_search": {
+        "0.0001": 32.3362,
+        "0.0003": 30.9771,
+        "0.001": 31.964,
+        "0.003": 33.6606,
+        "0.01": 45.4058,
+        "0.03": 45.4065
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.2624,
+          "d2": 0.4798,
+          "d3": 0.5935,
+          "rmse": 37.0203,
+          "mean_deg": 29.6368,
+          "images": 115,
+          "coverage": 0.7751,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.2109,
+              "d2": 0.4674,
+              "d3": 0.6008,
+              "rmse": 36.1037,
+              "mean_deg": 29.7657,
+              "images": 51,
+              "coverage": 0.9803
+            },
+            "outdoor": {
+              "d1": 0.3035,
+              "d2": 0.4897,
+              "d3": 0.5876,
+              "rmse": 37.7508,
+              "mean_deg": 29.5341,
+              "images": 64,
+              "coverage": 0.6116
+            }
+          }
+        },
+        {
+          "d1": 0.2623,
+          "d2": 0.4825,
+          "d3": 0.5977,
+          "rmse": 36.8944,
+          "mean_deg": 29.5407,
+          "images": 115,
+          "coverage": 0.7751,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.2191,
+              "d2": 0.4759,
+              "d3": 0.6053,
+              "rmse": 36.1158,
+              "mean_deg": 29.643,
+              "images": 51,
+              "coverage": 0.9803
+            },
+            "outdoor": {
+              "d1": 0.2968,
+              "d2": 0.4879,
+              "d3": 0.5916,
+              "rmse": 37.5149,
+              "mean_deg": 29.4592,
+              "images": 64,
+              "coverage": 0.6116
+            }
+          }
+        },
+        {
+          "d1": 0.2461,
+          "d2": 0.4631,
+          "d3": 0.5794,
+          "rmse": 37.3227,
+          "mean_deg": 30.2105,
+          "images": 115,
+          "coverage": 0.7751,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.1918,
+              "d2": 0.4497,
+              "d3": 0.5828,
+              "rmse": 36.5394,
+              "mean_deg": 30.4356,
+              "images": 51,
+              "coverage": 0.9803
+            },
+            "outdoor": {
+              "d1": 0.2894,
+              "d2": 0.4738,
+              "d3": 0.5767,
+              "rmse": 37.9469,
+              "mean_deg": 30.031,
+              "images": 64,
+              "coverage": 0.6116
+            }
+          }
+        }
+      ],
+      "max_depth": 299.83,
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "stage": "llm",
+      "layer_index": 44,
+      "relative_depth": 0.5,
+      "token_width": 512,
+      "grid": 14,
+      "trainable_parameters": 1314819,
+      "seconds": 71.2
+    },
+    {
+      "d1": 0.2413,
+      "d1_std": 0.0071,
+      "d2": 0.4512,
+      "d2_std": 0.0094,
+      "d3": 0.5639,
+      "d3_std": 0.0069,
+      "rmse": 37.8589,
+      "rmse_std": 0.1422,
+      "mean_deg": 30.7965,
+      "mean_deg_std": 0.2664,
+      "images": 115,
+      "coverage": 0.7751,
+      "by_scene": {
+        "indoors": {
+          "d1": 0.1896,
+          "d1_std": 0.0091,
+          "d2": 0.4341,
+          "d2_std": 0.011,
+          "d3": 0.56,
+          "d3_std": 0.0088,
+          "rmse": 37.4224,
+          "rmse_std": 0.1454,
+          "mean_deg": 31.2978,
+          "mean_deg_std": 0.2963,
+          "images": 51,
+          "coverage": 0.9803
+        },
+        "outdoor": {
+          "d1": 0.2826,
+          "d1_std": 0.0057,
+          "d2": 0.4649,
+          "d2_std": 0.0081,
+          "d3": 0.567,
+          "d3_std": 0.0054,
+          "rmse": 38.2067,
+          "rmse_std": 0.1428,
+          "mean_deg": 30.397,
+          "mean_deg_std": 0.2428,
+          "images": 64,
+          "coverage": 0.6116
+        }
+      },
+      "learning_rate": 0.0003,
+      "val_metric": "mean_deg",
+      "val_score": 32.0492,
+      "learning_rate_search": {
+        "0.0001": 33.3628,
+        "0.0003": 32.0492,
+        "0.001": 32.6939,
+        "0.003": 33.9439,
+        "0.01": 45.405,
+        "0.03": 45.4051
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.2443,
+          "d2": 0.4551,
+          "d3": 0.567,
+          "rmse": 37.783,
+          "mean_deg": 30.6778,
+          "images": 115,
+          "coverage": 0.7751,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.191,
+              "d2": 0.4379,
+              "d3": 0.5639,
+              "rmse": 37.3133,
+              "mean_deg": 31.1565,
+              "images": 51,
+              "coverage": 0.9803
+            },
+            "outdoor": {
+              "d1": 0.2868,
+              "d2": 0.4689,
+              "d3": 0.5695,
+              "rmse": 38.1574,
+              "mean_deg": 30.2964,
+              "images": 64,
+              "coverage": 0.6116
+            }
+          }
+        },
+        {
+          "d1": 0.2481,
+          "d2": 0.4603,
+          "d3": 0.5704,
+          "rmse": 37.7355,
+          "mean_deg": 30.5461,
+          "images": 115,
+          "coverage": 0.7751,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.2,
+              "d2": 0.4452,
+              "d3": 0.5682,
+              "rmse": 37.3261,
+              "mean_deg": 31.0268,
+              "images": 51,
+              "coverage": 0.9803
+            },
+            "outdoor": {
+              "d1": 0.2864,
+              "d2": 0.4722,
+              "d3": 0.5721,
+              "rmse": 38.0618,
+              "mean_deg": 30.1631,
+              "images": 64,
+              "coverage": 0.6116
+            }
+          }
+        },
+        {
+          "d1": 0.2316,
+          "d2": 0.4383,
+          "d3": 0.5543,
+          "rmse": 38.0581,
+          "mean_deg": 31.1655,
+          "images": 115,
+          "coverage": 0.7751,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.1778,
+              "d2": 0.4191,
+              "d3": 0.5478,
+              "rmse": 37.6279,
+              "mean_deg": 31.71,
+              "images": 51,
+              "coverage": 0.9803
+            },
+            "outdoor": {
+              "d1": 0.2745,
+              "d2": 0.4535,
+              "d3": 0.5595,
+              "rmse": 38.4009,
+              "mean_deg": 30.7316,
+              "images": 64,
+              "coverage": 0.6116
+            }
+          }
+        }
+      ],
+      "max_depth": 299.83,
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "stage": "llm",
+      "layer_index": 55,
+      "relative_depth": 0.625,
+      "token_width": 512,
+      "grid": 14,
+      "trainable_parameters": 1314819,
+      "seconds": 70.3
+    },
+    {
+      "d1": 0.241,
+      "d1_std": 0.0048,
+      "d2": 0.4475,
+      "d2_std": 0.0072,
+      "d3": 0.5611,
+      "d3_std": 0.0066,
+      "rmse": 38.0719,
+      "rmse_std": 0.145,
+      "mean_deg": 30.9683,
+      "mean_deg_std": 0.2315,
+      "images": 115,
+      "coverage": 0.7751,
+      "by_scene": {
+        "indoors": {
+          "d1": 0.1856,
+          "d1_std": 0.0069,
+          "d2": 0.4298,
+          "d2_std": 0.0099,
+          "d3": 0.5594,
+          "d3_std": 0.0095,
+          "rmse": 37.5156,
+          "rmse_std": 0.166,
+          "mean_deg": 31.4083,
+          "mean_deg_std": 0.283,
+          "images": 51,
+          "coverage": 0.9803
+        },
+        "outdoor": {
+          "d1": 0.2851,
+          "d1_std": 0.0039,
+          "d2": 0.4616,
+          "d2_std": 0.0058,
+          "d3": 0.5625,
+          "d3_std": 0.0045,
+          "rmse": 38.5151,
+          "rmse_std": 0.1283,
+          "mean_deg": 30.6176,
+          "mean_deg_std": 0.1963,
+          "images": 64,
+          "coverage": 0.6116
+        }
+      },
+      "learning_rate": 0.0003,
+      "val_metric": "mean_deg",
+      "val_score": 32.4462,
+      "learning_rate_search": {
+        "0.0001": 33.7455,
+        "0.0003": 32.4462,
+        "0.001": 33.7208,
+        "0.003": 35.4031,
+        "0.01": 45.405,
+        "0.03": 45.4052
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.2421,
+          "d2": 0.4477,
+          "d3": 0.561,
+          "rmse": 38.0997,
+          "mean_deg": 30.9783,
+          "images": 115,
+          "coverage": 0.7751,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.184,
+              "d2": 0.4263,
+              "d3": 0.5572,
+              "rmse": 37.5531,
+              "mean_deg": 31.4822,
+              "images": 51,
+              "coverage": 0.9803
+            },
+            "outdoor": {
+              "d1": 0.2885,
+              "d2": 0.4648,
+              "d3": 0.5641,
+              "rmse": 38.5352,
+              "mean_deg": 30.5768,
+              "images": 64,
+              "coverage": 0.6116
+            }
+          }
+        },
+        {
+          "d1": 0.2462,
+          "d2": 0.4562,
+          "d3": 0.5692,
+          "rmse": 37.882,
+          "mean_deg": 30.6799,
+          "images": 115,
+          "coverage": 0.7751,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.1948,
+              "d2": 0.4432,
+              "d3": 0.572,
+              "rmse": 37.2961,
+              "mean_deg": 31.0308,
+              "images": 51,
+              "coverage": 0.9803
+            },
+            "outdoor": {
+              "d1": 0.2872,
+              "d2": 0.4665,
+              "d3": 0.567,
+              "rmse": 38.3489,
+              "mean_deg": 30.4002,
+              "images": 64,
+              "coverage": 0.6116
+            }
+          }
+        },
+        {
+          "d1": 0.2347,
+          "d2": 0.4386,
+          "d3": 0.5531,
+          "rmse": 38.2339,
+          "mean_deg": 31.2467,
+          "images": 115,
+          "coverage": 0.7751,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.1781,
+              "d2": 0.4198,
+              "d3": 0.549,
+              "rmse": 37.6976,
+              "mean_deg": 31.712,
+              "images": 51,
+              "coverage": 0.9803
+            },
+            "outdoor": {
+              "d1": 0.2797,
+              "d2": 0.4535,
+              "d3": 0.5564,
+              "rmse": 38.6612,
+              "mean_deg": 30.8759,
+              "images": 64,
+              "coverage": 0.6116
+            }
+          }
+        }
+      ],
+      "max_depth": 299.83,
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "stage": "llm",
+      "layer_index": 66,
+      "relative_depth": 0.75,
+      "token_width": 512,
+      "grid": 14,
+      "trainable_parameters": 1314819,
+      "seconds": 69.3
+    },
+    {
+      "d1": 0.2349,
+      "d1_std": 0.0028,
+      "d2": 0.4375,
+      "d2_std": 0.0031,
+      "d3": 0.5492,
+      "d3_std": 0.0026,
+      "rmse": 38.7152,
+      "rmse_std": 0.071,
+      "mean_deg": 31.603,
+      "mean_deg_std": 0.1087,
+      "images": 115,
+      "coverage": 0.7751,
+      "by_scene": {
+        "indoors": {
+          "d1": 0.177,
+          "d1_std": 0.0035,
+          "d2": 0.4147,
+          "d2_std": 0.0048,
+          "d3": 0.5439,
+          "d3_std": 0.0062,
+          "rmse": 38.3395,
+          "rmse_std": 0.115,
+          "mean_deg": 32.2538,
+          "mean_deg_std": 0.1694,
+          "images": 51,
+          "coverage": 0.9803
+        },
+        "outdoor": {
+          "d1": 0.2812,
+          "d1_std": 0.0029,
+          "d2": 0.4556,
+          "d2_std": 0.0031,
+          "d3": 0.5535,
+          "d3_std": 0.0014,
+          "rmse": 39.0146,
+          "rmse_std": 0.057,
+          "mean_deg": 31.0844,
+          "mean_deg_std": 0.1062,
+          "images": 64,
+          "coverage": 0.6116
+        }
+      },
+      "learning_rate": 0.0003,
+      "val_metric": "mean_deg",
+      "val_score": 33.2174,
+      "learning_rate_search": {
+        "0.0001": 34.2845,
+        "0.0003": 33.2174,
+        "0.001": 34.2041,
+        "0.003": 35.3867,
+        "0.01": 45.405,
+        "0.03": 45.4051
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.2328,
+          "d2": 0.4347,
+          "d3": 0.5456,
+          "rmse": 38.8132,
+          "mean_deg": 31.7449,
+          "images": 115,
+          "coverage": 0.7751,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.1727,
+              "d2": 0.4082,
+              "d3": 0.5352,
+              "rmse": 38.4706,
+              "mean_deg": 32.4907,
+              "images": 51,
+              "coverage": 0.9803
+            },
+            "outdoor": {
+              "d1": 0.2808,
+              "d2": 0.4558,
+              "d3": 0.5539,
+              "rmse": 39.0863,
+              "mean_deg": 31.1506,
+              "images": 64,
+              "coverage": 0.6116
+            }
+          }
+        },
+        {
+          "d1": 0.2389,
+          "d2": 0.4418,
+          "d3": 0.5516,
+          "rmse": 38.6854,
+          "mean_deg": 31.4807,
+          "images": 115,
+          "coverage": 0.7751,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.1813,
+              "d2": 0.4197,
+              "d3": 0.5474,
+              "rmse": 38.3572,
+              "mean_deg": 32.166,
+              "images": 51,
+              "coverage": 0.9803
+            },
+            "outdoor": {
+              "d1": 0.2849,
+              "d2": 0.4593,
+              "d3": 0.555,
+              "rmse": 38.9468,
+              "mean_deg": 30.9346,
+              "images": 64,
+              "coverage": 0.6116
+            }
+          }
+        },
+        {
+          "d1": 0.2331,
+          "d2": 0.4359,
+          "d3": 0.5504,
+          "rmse": 38.647,
+          "mean_deg": 31.5834,
+          "images": 115,
+          "coverage": 0.7751,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.177,
+              "d2": 0.4162,
+              "d3": 0.549,
+              "rmse": 38.1906,
+              "mean_deg": 32.1046,
+              "images": 51,
+              "coverage": 0.9803
+            },
+            "outdoor": {
+              "d1": 0.2779,
+              "d2": 0.4516,
+              "d3": 0.5516,
+              "rmse": 39.0107,
+              "mean_deg": 31.168,
+              "images": 64,
+              "coverage": 0.6116
+            }
+          }
+        }
+      ],
+      "max_depth": 299.83,
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "stage": "llm",
+      "layer_index": 77,
+      "relative_depth": 0.875,
+      "token_width": 512,
+      "grid": 14,
+      "trainable_parameters": 1314819,
+      "seconds": 69.1
+    },
+    {
+      "d1": 0.2247,
+      "d1_std": 0.0027,
+      "d2": 0.4233,
+      "d2_std": 0.0023,
+      "d3": 0.5354,
+      "d3_std": 0.0027,
+      "rmse": 39.2551,
+      "rmse_std": 0.1055,
+      "mean_deg": 32.229,
+      "mean_deg_std": 0.1256,
+      "images": 115,
+      "coverage": 0.7751,
+      "by_scene": {
+        "indoors": {
+          "d1": 0.1663,
+          "d1_std": 0.0061,
+          "d2": 0.398,
+          "d2_std": 0.0055,
+          "d3": 0.5238,
+          "d3_std": 0.0057,
+          "rmse": 39.0773,
+          "rmse_std": 0.164,
+          "mean_deg": 33.054,
+          "mean_deg_std": 0.2298,
+          "images": 51,
+          "coverage": 0.9803
+        },
+        "outdoor": {
+          "d1": 0.2714,
+          "d1_std": 0.0008,
+          "d2": 0.4435,
+          "d2_std": 0.0008,
+          "d3": 0.5446,
+          "d3_std": 0.0005,
+          "rmse": 39.3967,
+          "rmse_std": 0.0602,
+          "mean_deg": 31.5715,
+          "mean_deg_std": 0.0439,
+          "images": 64,
+          "coverage": 0.6116
+        }
+      },
+      "learning_rate": 0.0003,
+      "val_metric": "mean_deg",
+      "val_score": 33.931,
+      "learning_rate_search": {
+        "0.0001": 34.7876,
+        "0.0003": 33.931,
+        "0.001": 34.4443,
+        "0.003": 45.0043,
+        "0.01": 45.406,
+        "0.03": 45.4072
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.2211,
+          "d2": 0.4203,
+          "d3": 0.532,
+          "rmse": 39.4014,
+          "mean_deg": 32.4024,
+          "images": 115,
+          "coverage": 0.7751,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.1584,
+              "d2": 0.3913,
+              "d3": 0.5169,
+              "rmse": 39.3077,
+              "mean_deg": 33.3671,
+              "images": 51,
+              "coverage": 0.9803
+            },
+            "outdoor": {
+              "d1": 0.2711,
+              "d2": 0.4433,
+              "d3": 0.544,
+              "rmse": 39.476,
+              "mean_deg": 31.6336,
+              "images": 64,
+              "coverage": 0.6116
+            }
+          }
+        },
+        {
+          "d1": 0.2257,
+          "d2": 0.4239,
+          "d3": 0.5355,
+          "rmse": 39.2072,
+          "mean_deg": 32.1757,
+          "images": 115,
+          "coverage": 0.7751,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.167,
+              "d2": 0.398,
+              "d3": 0.5235,
+              "rmse": 38.9854,
+              "mean_deg": 32.973,
+              "images": 51,
+              "coverage": 0.9803
+            },
+            "outdoor": {
+              "d1": 0.2725,
+              "d2": 0.4445,
+              "d3": 0.5451,
+              "rmse": 39.384,
+              "mean_deg": 31.5403,
+              "images": 64,
+              "coverage": 0.6116
+            }
+          }
+        },
+        {
+          "d1": 0.2274,
+          "d2": 0.4258,
+          "d3": 0.5386,
+          "rmse": 39.1566,
+          "mean_deg": 32.1088,
+          "images": 115,
+          "coverage": 0.7751,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.1734,
+              "d2": 0.4048,
+              "d3": 0.5309,
+              "rmse": 38.9389,
+              "mean_deg": 32.822,
+              "images": 51,
+              "coverage": 0.9803
+            },
+            "outdoor": {
+              "d1": 0.2705,
+              "d2": 0.4426,
+              "d3": 0.5447,
+              "rmse": 39.3301,
+              "mean_deg": 31.5405,
+              "images": 64,
+              "coverage": 0.6116
+            }
+          }
+        }
+      ],
+      "max_depth": 299.83,
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "stage": "llm",
+      "layer_index": 88,
+      "relative_depth": 1.0,
+      "token_width": 512,
+      "grid": 14,
+      "trainable_parameters": 1314819,
+      "seconds": 71.3
+    },
+    {
+      "d1": 0.2824,
+      "d1_std": 0.0096,
+      "d2": 0.5168,
+      "d2_std": 0.0116,
+      "d3": 0.6306,
+      "d3_std": 0.0091,
+      "rmse": 35.5427,
+      "rmse_std": 0.2257,
+      "mean_deg": 28.052,
+      "mean_deg_std": 0.353,
+      "images": 115,
+      "coverage": 0.7751,
+      "by_scene": {
+        "indoors": {
+          "d1": 0.2439,
+          "d1_std": 0.0136,
+          "d2": 0.5257,
+          "d2_std": 0.015,
+          "d3": 0.6545,
+          "d3_std": 0.0117,
+          "rmse": 34.1896,
+          "rmse_std": 0.2975,
+          "mean_deg": 27.487,
+          "mean_deg_std": 0.4629,
+          "images": 51,
+          "coverage": 0.9803
+        },
+        "outdoor": {
+          "d1": 0.3131,
+          "d1_std": 0.0064,
+          "d2": 0.5099,
+          "d2_std": 0.009,
+          "d3": 0.6116,
+          "d3_std": 0.0071,
+          "rmse": 36.6209,
+          "rmse_std": 0.1685,
+          "mean_deg": 28.5022,
+          "mean_deg_std": 0.2658,
+          "images": 64,
+          "coverage": 0.6116
+        }
+      },
+      "learning_rate": 0.001,
+      "val_metric": "mean_deg",
+      "val_score": 28.9798,
+      "learning_rate_search": {
+        "0.0001": 31.3066,
+        "0.0003": 29.4271,
+        "0.001": 28.9798,
+        "0.003": 32.8806,
+        "0.01": 45.405,
+        "0.03": 45.4059
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.2899,
+          "d2": 0.5257,
+          "d3": 0.6374,
+          "rmse": 35.4102,
+          "mean_deg": 27.8129,
+          "images": 115,
+          "coverage": 0.7751,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.2537,
+              "d2": 0.5361,
+              "d3": 0.6621,
+              "rmse": 34.015,
+              "mean_deg": 27.1882,
+              "images": 51,
+              "coverage": 0.9803
+            },
+            "outdoor": {
+              "d1": 0.3187,
+              "d2": 0.5175,
+              "d3": 0.6177,
+              "rmse": 36.522,
+              "mean_deg": 28.3107,
+              "images": 64,
+              "coverage": 0.6116
+            }
+          }
+        },
+        {
+          "d1": 0.2885,
+          "d2": 0.5244,
+          "d3": 0.6368,
+          "rmse": 35.3574,
+          "mean_deg": 27.7919,
+          "images": 115,
+          "coverage": 0.7751,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.2532,
+              "d2": 0.5364,
+              "d3": 0.6634,
+              "rmse": 33.9454,
+              "mean_deg": 27.132,
+              "images": 51,
+              "coverage": 0.9803
+            },
+            "outdoor": {
+              "d1": 0.3166,
+              "d2": 0.5149,
+              "d3": 0.6156,
+              "rmse": 36.4826,
+              "mean_deg": 28.3178,
+              "images": 64,
+              "coverage": 0.6116
+            }
+          }
+        },
+        {
+          "d1": 0.2689,
+          "d2": 0.5004,
+          "d3": 0.6177,
+          "rmse": 35.8605,
+          "mean_deg": 28.5511,
+          "images": 115,
+          "coverage": 0.7751,
+          "by_scene": {
+            "indoors": {
+              "d1": 0.2247,
+              "d2": 0.5045,
+              "d3": 0.6379,
+              "rmse": 34.6085,
+              "mean_deg": 28.1408,
+              "images": 51,
+              "coverage": 0.9803
+            },
+            "outdoor": {
+              "d1": 0.3041,
+              "d2": 0.4972,
+              "d3": 0.6016,
+              "rmse": 36.8582,
+              "mean_deg": 28.8781,
+              "images": 64,
+              "coverage": 0.6116
+            }
+          }
+        }
+      ],
+      "max_depth": 299.83,
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "stage": "projected",
+      "layer_index": 88,
+      "relative_depth": 1.0,
+      "token_width": 512,
+      "grid": 14,
+      "trainable_parameters": 1314819,
+      "seconds": 70.7
+    }
+  ],
+  "deltas_vs_projected": {
+    "llm@L11": {
+      "layer_index": 11,
+      "relative_depth": 0.125,
+      "metric": "mean_deg",
+      "higher_is_better": false,
+      "delta_llm_minus_projected": 0.10349687188863754,
+      "bootstrap_95ci": {
+        "point_estimate": 0.10349687188863754,
+        "confidence": 0.95,
+        "lower": 0.017503343522548676,
+        "upper": 0.1927717626094818,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    },
+    "llm@L22": {
+      "layer_index": 22,
+      "relative_depth": 0.25,
+      "metric": "mean_deg",
+      "higher_is_better": false,
+      "delta_llm_minus_projected": 0.2560277283191681,
+      "bootstrap_95ci": {
+        "point_estimate": 0.2560277283191681,
+        "confidence": 0.95,
+        "lower": 0.08104676753282547,
+        "upper": 0.4481014907360077,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    },
+    "llm@L33": {
+      "layer_index": 33,
+      "relative_depth": 0.375,
+      "metric": "mean_deg",
+      "higher_is_better": false,
+      "delta_llm_minus_projected": 0.8343603014945984,
+      "bootstrap_95ci": {
+        "point_estimate": 0.8343603014945984,
+        "confidence": 0.95,
+        "lower": 0.5596368908882141,
+        "upper": 1.1277655363082886,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    },
+    "llm@L44": {
+      "layer_index": 44,
+      "relative_depth": 0.5,
+      "metric": "mean_deg",
+      "higher_is_better": false,
+      "delta_llm_minus_projected": 1.7440000772476196,
+      "bootstrap_95ci": {
+        "point_estimate": 1.7440000772476196,
+        "confidence": 0.95,
+        "lower": 1.3525830507278442,
+        "upper": 2.1618049144744873,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    },
+    "llm@L55": {
+      "layer_index": 55,
+      "relative_depth": 0.625,
+      "metric": "mean_deg",
+      "higher_is_better": false,
+      "delta_llm_minus_projected": 2.7445068359375,
+      "bootstrap_95ci": {
+        "point_estimate": 2.7445068359375,
+        "confidence": 0.95,
+        "lower": 2.251359701156616,
+        "upper": 3.274754762649536,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    },
+    "llm@L66": {
+      "layer_index": 66,
+      "relative_depth": 0.75,
+      "metric": "mean_deg",
+      "higher_is_better": false,
+      "delta_llm_minus_projected": 2.9163239002227783,
+      "bootstrap_95ci": {
+        "point_estimate": 2.9163239002227783,
+        "confidence": 0.95,
+        "lower": 2.406900644302368,
+        "upper": 3.464150905609131,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    },
+    "llm@L77": {
+      "layer_index": 77,
+      "relative_depth": 0.875,
+      "metric": "mean_deg",
+      "higher_is_better": false,
+      "delta_llm_minus_projected": 3.5510129928588867,
+      "bootstrap_95ci": {
+        "point_estimate": 3.5510129928588867,
+        "confidence": 0.95,
+        "lower": 2.979076385498047,
+        "upper": 4.182441234588623,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    },
+    "llm@L88": {
+      "layer_index": 88,
+      "relative_depth": 1.0,
+      "metric": "mean_deg",
+      "higher_is_better": false,
+      "delta_llm_minus_projected": 4.17697811126709,
+      "bootstrap_95ci": {
+        "point_estimate": 4.17697811126709,
+        "confidence": 0.95,
+        "lower": 3.540959119796753,
+        "upper": 4.835007190704346,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "experiment": "E3",
+  "parent": "nemotron35_super",
+  "model_id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+  "revision": "97e009758ae21747ee3752d2e43b005fb1e23a61",
+  "stem": "This is a photo of a",
+  "lfinal_layer": 88,
+  "conditions": {
+    "occ_0": {
+      "test_images": 300,
+      "first_token_accuracy": 0.486667,
+      "summed_logprob_accuracy": 0.73,
+      "probe_projected_accuracy": 0.857778,
+      "probe_lfinal_accuracy": 0.876667,
+      "gap_first_minus_probe_lfinal": -0.39,
+      "gap_first_minus_probe_lfinal_ci95": [
+        -0.45,
+        -0.33
+      ],
+      "gap_summed_minus_probe_lfinal": -0.146667,
+      "gap_summed_minus_probe_lfinal_ci95": [
+        -0.196667,
+        -0.097778
+      ],
+      "gap_first_minus_probe_projected": -0.371111,
+      "gap_first_minus_probe_projected_ci95": [
+        -0.428889,
+        -0.312222
+      ],
+      "gap_summed_minus_probe_projected": -0.127778,
+      "gap_summed_minus_probe_projected_ci95": [
+        -0.177778,
+        -0.078889
+      ],
+      "scoring_mode": "kv_cached_batched",
+      "seconds": 301.24
+    },
+    "occ_25": {
+      "test_images": 300,
+      "first_token_accuracy": 0.36,
+      "summed_logprob_accuracy": 0.59,
+      "probe_projected_accuracy": 0.604444,
+      "probe_lfinal_accuracy": 0.687778,
+      "gap_first_minus_probe_lfinal": -0.327778,
+      "gap_first_minus_probe_lfinal_ci95": [
+        -0.385556,
+        -0.268889
+      ],
+      "gap_summed_minus_probe_lfinal": -0.097778,
+      "gap_summed_minus_probe_lfinal_ci95": [
+        -0.147778,
+        -0.047778
+      ],
+      "gap_first_minus_probe_projected": -0.244444,
+      "gap_first_minus_probe_projected_ci95": [
+        -0.304444,
+        -0.185556
+      ],
+      "gap_summed_minus_probe_projected": -0.014444,
+      "gap_summed_minus_probe_projected_ci95": [
+        -0.071111,
+        0.042222
+      ],
+      "scoring_mode": "kv_cached_batched",
+      "seconds": 298.45
+    },
+    "occ_50": {
+      "test_images": 300,
+      "first_token_accuracy": 0.173333,
+      "summed_logprob_accuracy": 0.263333,
+      "probe_projected_accuracy": 0.12,
+      "probe_lfinal_accuracy": 0.296667,
+      "gap_first_minus_probe_lfinal": -0.123333,
+      "gap_first_minus_probe_lfinal_ci95": [
+        -0.172222,
+        -0.073333
+      ],
+      "gap_summed_minus_probe_lfinal": -0.033333,
+      "gap_summed_minus_probe_lfinal_ci95": [
+        -0.08,
+        0.012222
+      ],
+      "gap_first_minus_probe_projected": 0.053333,
+      "gap_first_minus_probe_projected_ci95": [
+        0.004444,
+        0.102222
+      ],
+      "gap_summed_minus_probe_projected": 0.143333,
+      "gap_summed_minus_probe_projected_ci95": [
+        0.092222,
+        0.194444
+      ],
+      "scoring_mode": "kv_cached_batched",
+      "seconds": 298.61
+    }
+  }
+}

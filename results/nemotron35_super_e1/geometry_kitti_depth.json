@@ -1,0 +1,1140 @@
+{
+  "task": "depth",
+  "headline_metric": "d1",
+  "higher_is_better": true,
+  "images": 1000,
+  "train_images": 700,
+  "test_images": 150,
+  "feature_provenance": {
+    "cache_run": "/data/vdp/cache/kitti/nemotron35_super_448_full",
+    "metadata_file": null
+  },
+  "device": "cuda",
+  "batch_size": 8,
+  "capacity_matched": true,
+  "width": 512,
+  "head": "multiscale",
+  "epochs": 10,
+  "seeds": 3,
+  "learning_rates": [
+    0.0001,
+    0.0003,
+    0.001,
+    0.003,
+    0.01,
+    0.03
+  ],
+  "cells": [
+    {
+      "d1": 0.9655,
+      "d1_std": 0.0018,
+      "d2": 0.9936,
+      "d2_std": 0.0002,
+      "d3": 0.9983,
+      "d3_std": 0.0001,
+      "rmse": 2.8576,
+      "rmse_std": 0.0226,
+      "images": 150,
+      "coverage": 0.2239,
+      "by_scene": {
+        "driving": {
+          "d1": 0.9655,
+          "d1_std": 0.0018,
+          "d2": 0.9936,
+          "d2_std": 0.0002,
+          "d3": 0.9983,
+          "d3_std": 0.0001,
+          "rmse": 2.8576,
+          "rmse_std": 0.0226,
+          "images": 150,
+          "coverage": 0.2239
+        }
+      },
+      "learning_rate": 0.003,
+      "val_metric": "d1",
+      "val_score": 0.9715,
+      "learning_rate_search": {
+        "0.0001": 0.9401,
+        "0.0003": 0.9576,
+        "0.001": 0.9671,
+        "0.003": 0.9715,
+        "0.01": 0.9698,
+        "0.03": 0.9467
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.9662,
+          "d2": 0.9936,
+          "d3": 0.9983,
+          "rmse": 2.8322,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9662,
+              "d2": 0.9936,
+              "d3": 0.9983,
+              "rmse": 2.8322,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.963,
+          "d2": 0.9933,
+          "d3": 0.9982,
+          "rmse": 2.8871,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.963,
+              "d2": 0.9933,
+              "d3": 0.9982,
+              "rmse": 2.8871,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.9672,
+          "d2": 0.9938,
+          "d3": 0.9984,
+          "rmse": 2.8535,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9672,
+              "d2": 0.9938,
+              "d3": 0.9984,
+              "rmse": 2.8535,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        }
+      ],
+      "max_depth": 85.766,
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "stage": "llm",
+      "layer_index": 11,
+      "relative_depth": 0.125,
+      "token_width": 512,
+      "grid": 14,
+      "trainable_parameters": 1444608,
+      "seconds": 56.7
+    },
+    {
+      "d1": 0.9655,
+      "d1_std": 0.002,
+      "d2": 0.9936,
+      "d2_std": 0.0002,
+      "d3": 0.9983,
+      "d3_std": 0.0,
+      "rmse": 2.8883,
+      "rmse_std": 0.0536,
+      "images": 150,
+      "coverage": 0.2239,
+      "by_scene": {
+        "driving": {
+          "d1": 0.9655,
+          "d1_std": 0.002,
+          "d2": 0.9936,
+          "d2_std": 0.0002,
+          "d3": 0.9983,
+          "d3_std": 0.0,
+          "rmse": 2.8883,
+          "rmse_std": 0.0536,
+          "images": 150,
+          "coverage": 0.2239
+        }
+      },
+      "learning_rate": 0.01,
+      "val_metric": "d1",
+      "val_score": 0.9712,
+      "learning_rate_search": {
+        "0.0001": 0.9396,
+        "0.0003": 0.9579,
+        "0.001": 0.9663,
+        "0.003": 0.9709,
+        "0.01": 0.9712,
+        "0.03": 0.9668
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.9678,
+          "d2": 0.9937,
+          "d3": 0.9982,
+          "rmse": 2.8296,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9678,
+              "d2": 0.9937,
+              "d3": 0.9982,
+              "rmse": 2.8296,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.9658,
+          "d2": 0.9937,
+          "d3": 0.9983,
+          "rmse": 2.8762,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9658,
+              "d2": 0.9937,
+              "d3": 0.9983,
+              "rmse": 2.8762,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.963,
+          "d2": 0.9933,
+          "d3": 0.9983,
+          "rmse": 2.9592,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.963,
+              "d2": 0.9933,
+              "d3": 0.9983,
+              "rmse": 2.9592,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        }
+      ],
+      "max_depth": 85.766,
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "stage": "llm",
+      "layer_index": 22,
+      "relative_depth": 0.25,
+      "token_width": 512,
+      "grid": 14,
+      "trainable_parameters": 1444608,
+      "seconds": 52.4
+    },
+    {
+      "d1": 0.9648,
+      "d1_std": 0.0008,
+      "d2": 0.9934,
+      "d2_std": 0.0001,
+      "d3": 0.998,
+      "d3_std": 0.0,
+      "rmse": 2.8552,
+      "rmse_std": 0.0127,
+      "images": 150,
+      "coverage": 0.2239,
+      "by_scene": {
+        "driving": {
+          "d1": 0.9648,
+          "d1_std": 0.0008,
+          "d2": 0.9934,
+          "d2_std": 0.0001,
+          "d3": 0.998,
+          "d3_std": 0.0,
+          "rmse": 2.8552,
+          "rmse_std": 0.0127,
+          "images": 150,
+          "coverage": 0.2239
+        }
+      },
+      "learning_rate": 0.003,
+      "val_metric": "d1",
+      "val_score": 0.9712,
+      "learning_rate_search": {
+        "0.0001": 0.9385,
+        "0.0003": 0.957,
+        "0.001": 0.9654,
+        "0.003": 0.9712,
+        "0.01": 0.9699,
+        "0.03": 0.9666
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.9642,
+          "d2": 0.9934,
+          "d3": 0.998,
+          "rmse": 2.8727,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9642,
+              "d2": 0.9934,
+              "d3": 0.998,
+              "rmse": 2.8727,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.9644,
+          "d2": 0.9933,
+          "d3": 0.9981,
+          "rmse": 2.8499,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9644,
+              "d2": 0.9933,
+              "d3": 0.9981,
+              "rmse": 2.8499,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.9659,
+          "d2": 0.9935,
+          "d3": 0.998,
+          "rmse": 2.843,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9659,
+              "d2": 0.9935,
+              "d3": 0.998,
+              "rmse": 2.843,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        }
+      ],
+      "max_depth": 85.766,
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "stage": "llm",
+      "layer_index": 33,
+      "relative_depth": 0.375,
+      "token_width": 512,
+      "grid": 14,
+      "trainable_parameters": 1444608,
+      "seconds": 52.2
+    },
+    {
+      "d1": 0.9622,
+      "d1_std": 0.0006,
+      "d2": 0.9928,
+      "d2_std": 0.0002,
+      "d3": 0.9977,
+      "d3_std": 0.0001,
+      "rmse": 2.9405,
+      "rmse_std": 0.0258,
+      "images": 150,
+      "coverage": 0.2239,
+      "by_scene": {
+        "driving": {
+          "d1": 0.9622,
+          "d1_std": 0.0006,
+          "d2": 0.9928,
+          "d2_std": 0.0002,
+          "d3": 0.9977,
+          "d3_std": 0.0001,
+          "rmse": 2.9405,
+          "rmse_std": 0.0258,
+          "images": 150,
+          "coverage": 0.2239
+        }
+      },
+      "learning_rate": 0.003,
+      "val_metric": "d1",
+      "val_score": 0.9691,
+      "learning_rate_search": {
+        "0.0001": 0.9353,
+        "0.0003": 0.9543,
+        "0.001": 0.9652,
+        "0.003": 0.9691,
+        "0.01": 0.9651,
+        "0.03": 0.9554
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.9626,
+          "d2": 0.993,
+          "d3": 0.9978,
+          "rmse": 2.9127,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9626,
+              "d2": 0.993,
+              "d3": 0.9978,
+              "rmse": 2.9127,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.9626,
+          "d2": 0.9928,
+          "d3": 0.9977,
+          "rmse": 2.9339,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9626,
+              "d2": 0.9928,
+              "d3": 0.9977,
+              "rmse": 2.9339,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.9614,
+          "d2": 0.9925,
+          "d3": 0.9975,
+          "rmse": 2.9748,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9614,
+              "d2": 0.9925,
+              "d3": 0.9975,
+              "rmse": 2.9748,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        }
+      ],
+      "max_depth": 85.766,
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "stage": "llm",
+      "layer_index": 44,
+      "relative_depth": 0.5,
+      "token_width": 512,
+      "grid": 14,
+      "trainable_parameters": 1444608,
+      "seconds": 52.2
+    },
+    {
+      "d1": 0.9572,
+      "d1_std": 0.0005,
+      "d2": 0.9912,
+      "d2_std": 0.0001,
+      "d3": 0.9971,
+      "d3_std": 0.0001,
+      "rmse": 3.0922,
+      "rmse_std": 0.0174,
+      "images": 150,
+      "coverage": 0.2239,
+      "by_scene": {
+        "driving": {
+          "d1": 0.9572,
+          "d1_std": 0.0005,
+          "d2": 0.9912,
+          "d2_std": 0.0001,
+          "d3": 0.9971,
+          "d3_std": 0.0001,
+          "rmse": 3.0922,
+          "rmse_std": 0.0174,
+          "images": 150,
+          "coverage": 0.2239
+        }
+      },
+      "learning_rate": 0.003,
+      "val_metric": "d1",
+      "val_score": 0.9653,
+      "learning_rate_search": {
+        "0.0001": 0.926,
+        "0.0003": 0.9462,
+        "0.001": 0.9616,
+        "0.003": 0.9653,
+        "0.01": 0.926,
+        "0.03": 0.9554
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.9579,
+          "d2": 0.9913,
+          "d3": 0.9972,
+          "rmse": 3.0682,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9579,
+              "d2": 0.9913,
+              "d3": 0.9972,
+              "rmse": 3.0682,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.9566,
+          "d2": 0.991,
+          "d3": 0.997,
+          "rmse": 3.0994,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9566,
+              "d2": 0.991,
+              "d3": 0.997,
+              "rmse": 3.0994,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.9572,
+          "d2": 0.9913,
+          "d3": 0.9971,
+          "rmse": 3.109,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9572,
+              "d2": 0.9913,
+              "d3": 0.9971,
+              "rmse": 3.109,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        }
+      ],
+      "max_depth": 85.766,
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "stage": "llm",
+      "layer_index": 55,
+      "relative_depth": 0.625,
+      "token_width": 512,
+      "grid": 14,
+      "trainable_parameters": 1444608,
+      "seconds": 52.3
+    },
+    {
+      "d1": 0.9536,
+      "d1_std": 0.0001,
+      "d2": 0.9907,
+      "d2_std": 0.0,
+      "d3": 0.9971,
+      "d3_std": 0.0001,
+      "rmse": 3.1465,
+      "rmse_std": 0.0211,
+      "images": 150,
+      "coverage": 0.2239,
+      "by_scene": {
+        "driving": {
+          "d1": 0.9536,
+          "d1_std": 0.0001,
+          "d2": 0.9907,
+          "d2_std": 0.0,
+          "d3": 0.9971,
+          "d3_std": 0.0001,
+          "rmse": 3.1465,
+          "rmse_std": 0.0211,
+          "images": 150,
+          "coverage": 0.2239
+        }
+      },
+      "learning_rate": 0.003,
+      "val_metric": "d1",
+      "val_score": 0.9617,
+      "learning_rate_search": {
+        "0.0001": 0.9225,
+        "0.0003": 0.9426,
+        "0.001": 0.9589,
+        "0.003": 0.9617,
+        "0.01": 0.953,
+        "0.03": 0.9532
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.9535,
+          "d2": 0.9907,
+          "d3": 0.9972,
+          "rmse": 3.1169,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9535,
+              "d2": 0.9907,
+              "d3": 0.9972,
+              "rmse": 3.1169,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.9537,
+          "d2": 0.9907,
+          "d3": 0.997,
+          "rmse": 3.1641,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9537,
+              "d2": 0.9907,
+              "d3": 0.997,
+              "rmse": 3.1641,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.9535,
+          "d2": 0.9906,
+          "d3": 0.9971,
+          "rmse": 3.1585,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9535,
+              "d2": 0.9906,
+              "d3": 0.9971,
+              "rmse": 3.1585,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        }
+      ],
+      "max_depth": 85.766,
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "stage": "llm",
+      "layer_index": 66,
+      "relative_depth": 0.75,
+      "token_width": 512,
+      "grid": 14,
+      "trainable_parameters": 1444608,
+      "seconds": 52.4
+    },
+    {
+      "d1": 0.9461,
+      "d1_std": 0.0006,
+      "d2": 0.9888,
+      "d2_std": 0.0002,
+      "d3": 0.9963,
+      "d3_std": 0.0,
+      "rmse": 3.3872,
+      "rmse_std": 0.0231,
+      "images": 150,
+      "coverage": 0.2239,
+      "by_scene": {
+        "driving": {
+          "d1": 0.9461,
+          "d1_std": 0.0006,
+          "d2": 0.9888,
+          "d2_std": 0.0002,
+          "d3": 0.9963,
+          "d3_std": 0.0,
+          "rmse": 3.3872,
+          "rmse_std": 0.0231,
+          "images": 150,
+          "coverage": 0.2239
+        }
+      },
+      "learning_rate": 0.003,
+      "val_metric": "d1",
+      "val_score": 0.9529,
+      "learning_rate_search": {
+        "0.0001": 0.9105,
+        "0.0003": 0.9319,
+        "0.001": 0.9495,
+        "0.003": 0.9529,
+        "0.01": 0.9063,
+        "0.03": 0.9409
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.9467,
+          "d2": 0.9889,
+          "d3": 0.9963,
+          "rmse": 3.355,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9467,
+              "d2": 0.9889,
+              "d3": 0.9963,
+              "rmse": 3.355,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.9453,
+          "d2": 0.9886,
+          "d3": 0.9962,
+          "rmse": 3.3986,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9453,
+              "d2": 0.9886,
+              "d3": 0.9962,
+              "rmse": 3.3986,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.9464,
+          "d2": 0.989,
+          "d3": 0.9963,
+          "rmse": 3.4079,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9464,
+              "d2": 0.989,
+              "d3": 0.9963,
+              "rmse": 3.4079,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        }
+      ],
+      "max_depth": 85.766,
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "stage": "llm",
+      "layer_index": 77,
+      "relative_depth": 0.875,
+      "token_width": 512,
+      "grid": 14,
+      "trainable_parameters": 1444608,
+      "seconds": 52.2
+    },
+    {
+      "d1": 0.9284,
+      "d1_std": 0.0014,
+      "d2": 0.9849,
+      "d2_std": 0.0003,
+      "d3": 0.9951,
+      "d3_std": 0.0001,
+      "rmse": 3.8043,
+      "rmse_std": 0.0239,
+      "images": 150,
+      "coverage": 0.2239,
+      "by_scene": {
+        "driving": {
+          "d1": 0.9284,
+          "d1_std": 0.0014,
+          "d2": 0.9849,
+          "d2_std": 0.0003,
+          "d3": 0.9951,
+          "d3_std": 0.0001,
+          "rmse": 3.8043,
+          "rmse_std": 0.0239,
+          "images": 150,
+          "coverage": 0.2239
+        }
+      },
+      "learning_rate": 0.001,
+      "val_metric": "d1",
+      "val_score": 0.9364,
+      "learning_rate_search": {
+        "0.0001": 0.8885,
+        "0.0003": 0.9191,
+        "0.001": 0.9364,
+        "0.003": 0.9348,
+        "0.01": 0.8685,
+        "0.03": 0.9292
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.929,
+          "d2": 0.9852,
+          "d3": 0.9953,
+          "rmse": 3.7723,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.929,
+              "d2": 0.9852,
+              "d3": 0.9953,
+              "rmse": 3.7723,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.9264,
+          "d2": 0.9845,
+          "d3": 0.9951,
+          "rmse": 3.8298,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9264,
+              "d2": 0.9845,
+              "d3": 0.9951,
+              "rmse": 3.8298,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.9297,
+          "d2": 0.9849,
+          "d3": 0.995,
+          "rmse": 3.8107,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9297,
+              "d2": 0.9849,
+              "d3": 0.995,
+              "rmse": 3.8107,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        }
+      ],
+      "max_depth": 85.766,
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "stage": "llm",
+      "layer_index": 88,
+      "relative_depth": 1.0,
+      "token_width": 512,
+      "grid": 14,
+      "trainable_parameters": 1444608,
+      "seconds": 52.1
+    },
+    {
+      "d1": 0.9676,
+      "d1_std": 0.0013,
+      "d2": 0.9939,
+      "d2_std": 0.0001,
+      "d3": 0.9983,
+      "d3_std": 0.0,
+      "rmse": 2.8162,
+      "rmse_std": 0.0247,
+      "images": 150,
+      "coverage": 0.2239,
+      "by_scene": {
+        "driving": {
+          "d1": 0.9676,
+          "d1_std": 0.0013,
+          "d2": 0.9939,
+          "d2_std": 0.0001,
+          "d3": 0.9983,
+          "d3_std": 0.0,
+          "rmse": 2.8162,
+          "rmse_std": 0.0247,
+          "images": 150,
+          "coverage": 0.2239
+        }
+      },
+      "learning_rate": 0.003,
+      "val_metric": "d1",
+      "val_score": 0.9719,
+      "learning_rate_search": {
+        "0.0001": 0.9373,
+        "0.0003": 0.9578,
+        "0.001": 0.9665,
+        "0.003": 0.9719,
+        "0.01": 0.9669,
+        "0.03": 0.9663
+      },
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "per_seed": [
+        {
+          "d1": 0.9682,
+          "d2": 0.994,
+          "d3": 0.9982,
+          "rmse": 2.7978,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9682,
+              "d2": 0.994,
+              "d3": 0.9982,
+              "rmse": 2.7978,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.9658,
+          "d2": 0.9938,
+          "d3": 0.9983,
+          "rmse": 2.8512,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9658,
+              "d2": 0.9938,
+              "d3": 0.9983,
+              "rmse": 2.8512,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        },
+        {
+          "d1": 0.9687,
+          "d2": 0.9939,
+          "d3": 0.9983,
+          "rmse": 2.7997,
+          "images": 150,
+          "coverage": 0.2239,
+          "by_scene": {
+            "driving": {
+              "d1": 0.9687,
+              "d2": 0.9939,
+              "d3": 0.9983,
+              "rmse": 2.7997,
+              "images": 150,
+              "coverage": 0.2239
+            }
+          }
+        }
+      ],
+      "max_depth": 85.766,
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "stage": "projected",
+      "layer_index": 88,
+      "relative_depth": 1.0,
+      "token_width": 512,
+      "grid": 14,
+      "trainable_parameters": 1444608,
+      "seconds": 52.4
+    }
+  ],
+  "deltas_vs_projected": {
+    "llm@L11": {
+      "layer_index": 11,
+      "relative_depth": 0.125,
+      "metric": "d1",
+      "higher_is_better": true,
+      "delta_llm_minus_projected": -0.002082355786114931,
+      "bootstrap_95ci": {
+        "point_estimate": -0.002082355786114931,
+        "confidence": 0.95,
+        "lower": -0.0029409488197416067,
+        "upper": -0.001302677788771689,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    },
+    "llm@L22": {
+      "layer_index": 22,
+      "relative_depth": 0.25,
+      "metric": "d1",
+      "higher_is_better": true,
+      "delta_llm_minus_projected": -0.0020170712377876043,
+      "bootstrap_95ci": {
+        "point_estimate": -0.0020170712377876043,
+        "confidence": 0.95,
+        "lower": -0.0032302532345056534,
+        "upper": -0.0008935914374887943,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    },
+    "llm@L33": {
+      "layer_index": 33,
+      "relative_depth": 0.375,
+      "metric": "d1",
+      "higher_is_better": true,
+      "delta_llm_minus_projected": -0.0027241806965321302,
+      "bootstrap_95ci": {
+        "point_estimate": -0.0027241806965321302,
+        "confidence": 0.95,
+        "lower": -0.004831349477171898,
+        "upper": -0.0009009716450236738,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    },
+    "llm@L44": {
+      "layer_index": 44,
+      "relative_depth": 0.5,
+      "metric": "d1",
+      "higher_is_better": true,
+      "delta_llm_minus_projected": -0.005350181832909584,
+      "bootstrap_95ci": {
+        "point_estimate": -0.005350181832909584,
+        "confidence": 0.95,
+        "lower": -0.007688169367611408,
+        "upper": -0.003280260134488344,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    },
+    "llm@L55": {
+      "layer_index": 55,
+      "relative_depth": 0.625,
+      "metric": "d1",
+      "higher_is_better": true,
+      "delta_llm_minus_projected": -0.010343513451516628,
+      "bootstrap_95ci": {
+        "point_estimate": -0.010343513451516628,
+        "confidence": 0.95,
+        "lower": -0.013916390016674995,
+        "upper": -0.007183368317782879,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    },
+    "llm@L66": {
+      "layer_index": 66,
+      "relative_depth": 0.75,
+      "metric": "d1",
+      "higher_is_better": true,
+      "delta_llm_minus_projected": -0.014008259400725365,
+      "bootstrap_95ci": {
+        "point_estimate": -0.014008259400725365,
+        "confidence": 0.95,
+        "lower": -0.018892712891101837,
+        "upper": -0.009832818992435932,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    },
+    "llm@L77": {
+      "layer_index": 77,
+      "relative_depth": 0.875,
+      "metric": "d1",
+      "higher_is_better": true,
+      "delta_llm_minus_projected": -0.02144608087837696,
+      "bootstrap_95ci": {
+        "point_estimate": -0.02144608087837696,
+        "confidence": 0.95,
+        "lower": -0.02668735571205616,
+        "upper": -0.016846617683768272,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    },
+    "llm@L88": {
+      "layer_index": 88,
+      "relative_depth": 1.0,
+      "metric": "d1",
+      "higher_is_better": true,
+      "delta_llm_minus_projected": -0.039202507585287094,
+      "bootstrap_95ci": {
+        "point_estimate": -0.039202507585287094,
+        "confidence": 0.95,
+        "lower": -0.04590702801942825,
+        "upper": -0.03330771625041962,
+        "resamples": 10000,
+        "bootstrap_seed": 0,
+        "difference": "first_minus_second"
+      }
+    }
+  }
+}
