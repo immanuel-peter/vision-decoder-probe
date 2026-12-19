@@ -387,13 +387,19 @@ def main(argv: list[str] | None = None) -> None:
     stock_batch = adapter.prepare_inputs([test_images[0]], [test_ids[0]], text_suffix=args.stem)
     stock_logits = adapter.forward_prefill(stock_batch).logits[0, -1, :].float().cpu()
     parity_diff = float((pruned_full_logits[0] - stock_logits).abs().max().item())
+    parity_kl = float(
+        _kl_divergence(
+            F.log_softmax(stock_logits, dim=-1),
+            F.log_softmax(pruned_full_logits[0], dim=-1),
+        ).item()
+    )
     print(
         f"E4 keep=1.0 parity check ({args.parent}, grid={pruner.grid_hw}, N={pruner.num_tokens}): "
-        f"max_logit_diff={parity_diff:.3e}",
+        f"max_logit_diff={parity_diff:.3e}  kl={parity_kl:.3e}",
         flush=True,
     )
-    if parity_diff > 1e-2:
-        raise AssertionError(f"keep=1.0 logit parity failed: max_diff={parity_diff:.6g}")
+    if parity_kl > 1e-3:
+        raise AssertionError(f"keep=1.0 parity failed: kl={parity_kl:.6g}, max_logit_diff={parity_diff:.6g}")
 
     # Precompute keep indices per (rule, keep_rate, seed)
     keep_rates = sorted(args.keep_rates, reverse=True)

@@ -1,0 +1,354 @@
+{
+  "experiment": "E4",
+  "parent": "inkling2_mini",
+  "model_id": "thinkingmachines/Inkling-2-Mini",
+  "revision": "ed40e7da625f594fc9c4990f5f66be24873c22d7",
+  "resolution": 640,
+  "grid_hw": [
+    16,
+    16
+  ],
+  "num_visual_tokens": 256,
+  "stem": "This is a photo of a",
+  "test_images": 300,
+  "batch_size": 16,
+  "random_seeds": 3,
+  "keep_rates": [
+    1.0,
+    0.75,
+    0.5,
+    0.25,
+    0.1
+  ],
+  "keep_1_0_parity_max_logit_diff": 0.090339,
+  "elapsed_seconds": 115.64,
+  "tower_redundancy": {
+    "num_images": 300,
+    "num_visual_tokens": 256,
+    "mean_pairwise_cosine": 0.373682,
+    "std_pairwise_cosine": 0.033104,
+    "effective_rank": 171.163,
+    "normalized_effective_rank": 0.668605,
+    "pca95_dim_fraction": 0.438581
+  },
+  "curves": {
+    "random": [
+      {
+        "keep_rate": 1.0,
+        "kept_tokens": 256,
+        "kl_mean": 0.0,
+        "kl_ci95": [
+          0.0,
+          0.0
+        ],
+        "top1_agreement": 1.0,
+        "top1_agreement_ci95": [
+          1.0,
+          1.0
+        ],
+        "first_token_100class_acc": 0.026667,
+        "first_token_100class_delta": 0.0,
+        "first_token_100class_delta_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "keep_rate": 0.75,
+        "kept_tokens": 192,
+        "seeds": 3,
+        "kl_mean": 0.235557,
+        "kl_ci95": [
+          0.198216,
+          0.279051
+        ],
+        "top1_agreement": 0.728889,
+        "top1_agreement_ci95": [
+          0.687778,
+          0.767778
+        ],
+        "first_token_100class_acc": 0.025556,
+        "first_token_100class_delta": -0.001111,
+        "first_token_100class_delta_ci95": [
+          -0.008889,
+          0.004444
+        ]
+      },
+      {
+        "keep_rate": 0.5,
+        "kept_tokens": 128,
+        "seeds": 3,
+        "kl_mean": 0.36273,
+        "kl_ci95": [
+          0.310577,
+          0.421606
+        ],
+        "top1_agreement": 0.665556,
+        "top1_agreement_ci95": [
+          0.624444,
+          0.704444
+        ],
+        "first_token_100class_acc": 0.027778,
+        "first_token_100class_delta": 0.001111,
+        "first_token_100class_delta_ci95": [
+          -0.008889,
+          0.01
+        ]
+      },
+      {
+        "keep_rate": 0.25,
+        "kept_tokens": 64,
+        "seeds": 3,
+        "kl_mean": 0.564753,
+        "kl_ci95": [
+          0.499248,
+          0.638604
+        ],
+        "top1_agreement": 0.568889,
+        "top1_agreement_ci95": [
+          0.525556,
+          0.611111
+        ],
+        "first_token_100class_acc": 0.021111,
+        "first_token_100class_delta": -0.005556,
+        "first_token_100class_delta_ci95": [
+          -0.015556,
+          0.002222
+        ]
+      },
+      {
+        "keep_rate": 0.1,
+        "kept_tokens": 26,
+        "seeds": 3,
+        "kl_mean": 0.623874,
+        "kl_ci95": [
+          0.551398,
+          0.700097
+        ],
+        "top1_agreement": 0.512222,
+        "top1_agreement_ci95": [
+          0.47,
+          0.553333
+        ],
+        "first_token_100class_acc": 0.022222,
+        "first_token_100class_delta": -0.004444,
+        "first_token_100class_delta_ci95": [
+          -0.015556,
+          0.004444
+        ]
+      }
+    ],
+    "uniform": [
+      {
+        "keep_rate": 1.0,
+        "kept_tokens": 256,
+        "kl_mean": 0.0,
+        "kl_ci95": [
+          0.0,
+          0.0
+        ],
+        "top1_agreement": 1.0,
+        "top1_agreement_ci95": [
+          1.0,
+          1.0
+        ],
+        "first_token_100class_acc": 0.026667,
+        "first_token_100class_delta": 0.0,
+        "first_token_100class_delta_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "keep_rate": 0.75,
+        "kept_tokens": 192,
+        "seeds": 1,
+        "kl_mean": 0.209852,
+        "kl_ci95": [
+          0.168642,
+          0.254606
+        ],
+        "top1_agreement": 0.77,
+        "top1_agreement_ci95": [
+          0.72,
+          0.816667
+        ],
+        "first_token_100class_acc": 0.026667,
+        "first_token_100class_delta": 0.0,
+        "first_token_100class_delta_ci95": [
+          -0.01,
+          0.01
+        ]
+      },
+      {
+        "keep_rate": 0.5,
+        "kept_tokens": 128,
+        "seeds": 1,
+        "kl_mean": 0.285792,
+        "kl_ci95": [
+          0.22883,
+          0.351622
+        ],
+        "top1_agreement": 0.726667,
+        "top1_agreement_ci95": [
+          0.676667,
+          0.776667
+        ],
+        "first_token_100class_acc": 0.036667,
+        "first_token_100class_delta": 0.01,
+        "first_token_100class_delta_ci95": [
+          -0.003333,
+          0.026667
+        ]
+      },
+      {
+        "keep_rate": 0.25,
+        "kept_tokens": 64,
+        "seeds": 1,
+        "kl_mean": 0.509358,
+        "kl_ci95": [
+          0.428132,
+          0.596366
+        ],
+        "top1_agreement": 0.596667,
+        "top1_agreement_ci95": [
+          0.54,
+          0.65
+        ],
+        "first_token_100class_acc": 0.023333,
+        "first_token_100class_delta": -0.003333,
+        "first_token_100class_delta_ci95": [
+          -0.01,
+          0.0
+        ]
+      },
+      {
+        "keep_rate": 0.1,
+        "kept_tokens": 26,
+        "seeds": 1,
+        "kl_mean": 0.612221,
+        "kl_ci95": [
+          0.536912,
+          0.693431
+        ],
+        "top1_agreement": 0.593333,
+        "top1_agreement_ci95": [
+          0.54,
+          0.65
+        ],
+        "first_token_100class_acc": 0.013333,
+        "first_token_100class_delta": -0.013333,
+        "first_token_100class_delta_ci95": [
+          -0.026667,
+          -0.003333
+        ]
+      }
+    ],
+    "edges_first": [
+      {
+        "keep_rate": 1.0,
+        "kept_tokens": 256,
+        "kl_mean": 0.0,
+        "kl_ci95": [
+          0.0,
+          0.0
+        ],
+        "top1_agreement": 1.0,
+        "top1_agreement_ci95": [
+          1.0,
+          1.0
+        ],
+        "first_token_100class_acc": 0.026667,
+        "first_token_100class_delta": 0.0,
+        "first_token_100class_delta_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "keep_rate": 0.75,
+        "kept_tokens": 192,
+        "seeds": 1,
+        "kl_mean": 0.289159,
+        "kl_ci95": [
+          0.232686,
+          0.353815
+        ],
+        "top1_agreement": 0.73,
+        "top1_agreement_ci95": [
+          0.676667,
+          0.78
+        ],
+        "first_token_100class_acc": 0.033333,
+        "first_token_100class_delta": 0.006667,
+        "first_token_100class_delta_ci95": [
+          -0.006667,
+          0.02
+        ]
+      },
+      {
+        "keep_rate": 0.5,
+        "kept_tokens": 128,
+        "seeds": 1,
+        "kl_mean": 0.409541,
+        "kl_ci95": [
+          0.340087,
+          0.485322
+        ],
+        "top1_agreement": 0.653333,
+        "top1_agreement_ci95": [
+          0.596667,
+          0.706667
+        ],
+        "first_token_100class_acc": 0.04,
+        "first_token_100class_delta": 0.013333,
+        "first_token_100class_delta_ci95": [
+          0.0,
+          0.03
+        ]
+      },
+      {
+        "keep_rate": 0.25,
+        "kept_tokens": 64,
+        "seeds": 1,
+        "kl_mean": 0.532062,
+        "kl_ci95": [
+          0.460022,
+          0.60892
+        ],
+        "top1_agreement": 0.57,
+        "top1_agreement_ci95": [
+          0.513333,
+          0.626667
+        ],
+        "first_token_100class_acc": 0.026667,
+        "first_token_100class_delta": 0.0,
+        "first_token_100class_delta_ci95": [
+          -0.013333,
+          0.013333
+        ]
+      },
+      {
+        "keep_rate": 0.1,
+        "kept_tokens": 26,
+        "seeds": 1,
+        "kl_mean": 0.680629,
+        "kl_ci95": [
+          0.586842,
+          0.781894
+        ],
+        "top1_agreement": 0.51,
+        "top1_agreement_ci95": [
+          0.453333,
+          0.566667
+        ],
+        "first_token_100class_acc": 0.023333,
+        "first_token_100class_delta": -0.003333,
+        "first_token_100class_delta_ci95": [
+          -0.02,
+          0.01
+        ]
+      }
+    ]
+  }
+}
