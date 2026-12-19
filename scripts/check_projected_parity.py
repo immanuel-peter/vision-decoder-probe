@@ -6,12 +6,13 @@ from vtb.adapters.gemma4 import Gemma4Adapter
 from vtb.adapters.muse_glimmer import MuseGlimmerAdapter
 from vtb.adapters.nemotron_omni import NemotronOmniAdapter
 from vtb.adapters.pe import Inkling2MiniAdapter
-from vtb.adapters.qwen3_5 import QwenAdapter
+from vtb.adapters.qwen3_5 import Qwen4_35B_A3BAdapter, QwenAdapter
 
 from vdp.adapters import get_adapter, list_adapters
 
 VTB_MAP = {
     "qwen3_8": QwenAdapter,
+    "qwen4_35b_a3b": Qwen4_35B_A3BAdapter,
     "inkling2_mini": Inkling2MiniAdapter,
     "muse_glimmer": MuseGlimmerAdapter,
     "gemma4_31b": Gemma4Adapter,

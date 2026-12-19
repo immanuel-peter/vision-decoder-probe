@@ -1,4 +1,5 @@
 import argparse
+import collections
 import copy
 import json
 import time
@@ -30,44 +31,38 @@ def _class_token_lists(tokenizer, class_names: dict[str, str]) -> list[list[int]
     return token_lists
 
 
+def _repeat_value(val: Any, batch_size: int) -> Any:
+    if isinstance(val, torch.Tensor):
+        if val.ndim > 0 and val.numel() > 0:
+            return val.repeat_interleave(batch_size, dim=0).contiguous()
+        return val.clone()
+    if isinstance(val, list):
+        return [_repeat_value(v, batch_size) for v in val]
+    if isinstance(val, collections.defaultdict):
+        out: collections.defaultdict[Any, Any] = collections.defaultdict(val.default_factory)
+        for k, v in val.items():
+            out[k] = _repeat_value(v, batch_size)
+        return out
+    if isinstance(val, dict):
+        return {k: _repeat_value(v, batch_size) for k, v in val.items()}
+    return copy.copy(val)
+
+
 def _repeat_cache(cache_obj: Any, batch_size: int) -> Any:
     repeated = copy.copy(cache_obj)
     if hasattr(repeated, "layers") and isinstance(repeated.layers, list):
         new_layers = []
         for layer in repeated.layers:
             nl = copy.copy(layer)
-            for attr in ("keys", "values", "conv_states", "recurrent_states"):
-                t = getattr(nl, attr, None)
-                if isinstance(t, torch.Tensor) and t.numel() > 0:
-                    setattr(nl, attr, t.repeat_interleave(batch_size, dim=0).contiguous())
+            for attr, val in list(vars(nl).items()):
+                if isinstance(val, (torch.Tensor, list, dict)):
+                    setattr(nl, attr, _repeat_value(val, batch_size))
             new_layers.append(nl)
         repeated.layers = new_layers
     for attr in ("conv_states", "ssm_states", "key_cache", "value_cache"):
         container = getattr(repeated, attr, None)
-        if isinstance(container, list):
-            setattr(
-                repeated,
-                attr,
-                [
-                    t.repeat_interleave(batch_size, dim=0).contiguous()
-                    if isinstance(t, torch.Tensor) and t.numel() > 0
-                    else t
-                    for t in container
-                ],
-            )
-        elif isinstance(container, dict):
-            setattr(
-                repeated,
-                attr,
-                {
-                    k: (
-                        t.repeat_interleave(batch_size, dim=0).contiguous()
-                        if isinstance(t, torch.Tensor) and t.numel() > 0
-                        else t
-                    )
-                    for k, t in container.items()
-                },
-            )
+        if isinstance(container, (list, dict)):
+            setattr(repeated, attr, _repeat_value(container, batch_size))
     return repeated
 
 
@@ -138,6 +133,7 @@ def _score_all_classes_cached(
         if adapter.spec.slug == "nemotron3_omni":
             batched_cache.has_previous_state = True
         cur_len = base_len
+        rope_deltas = getattr(getattr(adapter.model, "model", None), "rope_deltas", None)
         for step in range(max_len - 1):
             step_toks = [
                 class_tokens[cid][step] if step < len(class_tokens[cid]) - 1 else 0
@@ -146,6 +142,8 @@ def _score_all_classes_cached(
             tok_in = torch.tensor(step_toks, dtype=torch.long, device=target_device).unsqueeze(1)
             attn = torch.ones((k_count, cur_len + 1), dtype=torch.long, device=target_device)
             pos = torch.full((k_count, 1), cur_len, dtype=torch.long, device=target_device)
+            if rope_deltas is not None:
+                pos = pos + rope_deltas.to(device=target_device, dtype=pos.dtype)
             if adapter.spec.slug == "nemotron3_omni":
                 cpos = torch.tensor([cur_len], dtype=torch.long, device=target_device)
                 step_out = adapter.model.language_model(

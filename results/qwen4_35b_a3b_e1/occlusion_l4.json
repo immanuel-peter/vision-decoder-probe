@@ -1,0 +1,972 @@
+{
+  "images": 2000,
+  "transform_manifest_sha256": "0ed4fbd3ff7446230ae222db935cdc8c1a071420dd49fe2ac9db97f56a0a7f2a",
+  "protocol": {
+    "training": "clean features only",
+    "inference": "same frozen reducer and readout for every condition",
+    "capacity_matched_width": 512,
+    "readout": "attention",
+    "classes": 100,
+    "epochs": 20,
+    "seeds": 3,
+    "learning_rates": [
+      1e-05,
+      3e-05,
+      0.0001,
+      0.0003,
+      0.001,
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0
+    ],
+    "learning_rate_search_seed": 0,
+    "retraining_seeds": [
+      0,
+      1,
+      2
+    ],
+    "device": "cuda",
+    "torch_threads": 15,
+    "batch_size": 256,
+    "standardize_channels": true,
+    "pairing": "seed-mean correctness, paired over test images",
+    "method": {
+      "id": "train-channel-standardized-pca-v1",
+      "fit_split": "train",
+      "sample_std_correction": 1,
+      "scale_floor": 1e-06,
+      "svd_oversample": 16,
+      "fit_seed": 0
+    }
+  },
+  "cells": [
+    {
+      "model_id": "Qwen/Qwen4-35B-A3B",
+      "stage": "llm",
+      "layer_index": 5,
+      "relative_depth": 0.125,
+      "capacity_matched": true,
+      "readout": "attention",
+      "classes": 100,
+      "learning_rate": 0.0003,
+      "learning_rate_search": {
+        "1e-05": 0.09,
+        "3e-05": 0.4433,
+        "0.0001": 0.8033,
+        "0.0003": 0.84,
+        "0.001": 0.84,
+        "0.003": 0.82,
+        "0.01": 0.7967,
+        "0.03": 0.68,
+        "0.1": 0.72,
+        "0.3": 0.0067,
+        "1": 0.0067
+      },
+      "validation_accuracy": 0.84,
+      "train_images": 1400,
+      "validation_images": 300,
+      "test_images": 300,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "sample_ids_sha256": "cc39e2c3bca0fb6146f210ccc1ebe8ba7a7fff60120d1ee6c190cf0c7b4d249d",
+      "conditions": [
+        {
+          "factor": "identity",
+          "level": 0,
+          "value": 0,
+          "condition": "identity",
+          "accuracy": 0.8744444251060486,
+          "accuracy_by_seed": [
+            0.8666666746139526,
+            0.8799999952316284,
+            0.8766666650772095
+          ],
+          "clean_minus_condition": {
+            "point_estimate": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "confidence": 0.95,
+            "resamples": 10000,
+            "bootstrap_seed": 0,
+            "difference": "first_minus_second"
+          }
+        },
+        {
+          "factor": "occlusion",
+          "level": 4,
+          "value": 0.5,
+          "condition": "occlusion_l4",
+          "accuracy": 0.20888888835906982,
+          "accuracy_by_seed": [
+            0.20666666328907013,
+            0.1966666728258133,
+            0.22333332896232605
+          ],
+          "clean_minus_condition": {
+            "point_estimate": 0.6655555963516235,
+            "confidence": 0.95,
+            "lower": 0.6144165992736816,
+            "upper": 0.7155555486679077,
+            "resamples": 10000,
+            "bootstrap_seed": 0,
+            "difference": "first_minus_second"
+          }
+        }
+      ],
+      "seconds": 6.5
+    },
+    {
+      "model_id": "Qwen/Qwen4-35B-A3B",
+      "stage": "llm",
+      "layer_index": 10,
+      "relative_depth": 0.25,
+      "capacity_matched": true,
+      "readout": "attention",
+      "classes": 100,
+      "learning_rate": 0.001,
+      "learning_rate_search": {
+        "1e-05": 0.1267,
+        "3e-05": 0.4967,
+        "0.0001": 0.8267,
+        "0.0003": 0.8533,
+        "0.001": 0.86,
+        "0.003": 0.8367,
+        "0.01": 0.7867,
+        "0.03": 0.7533,
+        "0.1": 0.73,
+        "0.3": 0.0067,
+        "1": 0.0067
+      },
+      "validation_accuracy": 0.86,
+      "train_images": 1400,
+      "validation_images": 300,
+      "test_images": 300,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "sample_ids_sha256": "cc39e2c3bca0fb6146f210ccc1ebe8ba7a7fff60120d1ee6c190cf0c7b4d249d",
+      "conditions": [
+        {
+          "factor": "identity",
+          "level": 0,
+          "value": 0,
+          "condition": "identity",
+          "accuracy": 0.8677777647972107,
+          "accuracy_by_seed": [
+            0.8666666746139526,
+            0.8633333444595337,
+            0.8733333349227905
+          ],
+          "clean_minus_condition": {
+            "point_estimate": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "confidence": 0.95,
+            "resamples": 10000,
+            "bootstrap_seed": 0,
+            "difference": "first_minus_second"
+          }
+        },
+        {
+          "factor": "occlusion",
+          "level": 4,
+          "value": 0.5,
+          "condition": "occlusion_l4",
+          "accuracy": 0.2522222101688385,
+          "accuracy_by_seed": [
+            0.23999999463558197,
+            0.2666666805744171,
+            0.25
+          ],
+          "clean_minus_condition": {
+            "point_estimate": 0.6155555248260498,
+            "confidence": 0.95,
+            "lower": 0.5622221827507019,
+            "upper": 0.6677777767181396,
+            "resamples": 10000,
+            "bootstrap_seed": 0,
+            "difference": "first_minus_second"
+          }
+        }
+      ],
+      "seconds": 5.6
+    },
+    {
+      "model_id": "Qwen/Qwen4-35B-A3B",
+      "stage": "llm",
+      "layer_index": 15,
+      "relative_depth": 0.375,
+      "capacity_matched": true,
+      "readout": "attention",
+      "classes": 100,
+      "learning_rate": 0.001,
+      "learning_rate_search": {
+        "1e-05": 0.0933,
+        "3e-05": 0.49,
+        "0.0001": 0.7933,
+        "0.0003": 0.84,
+        "0.001": 0.8433,
+        "0.003": 0.84,
+        "0.01": 0.7733,
+        "0.03": 0.74,
+        "0.1": 0.6467,
+        "0.3": 0.0067,
+        "1": 0.0067
+      },
+      "validation_accuracy": 0.8433333333333334,
+      "train_images": 1400,
+      "validation_images": 300,
+      "test_images": 300,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "sample_ids_sha256": "cc39e2c3bca0fb6146f210ccc1ebe8ba7a7fff60120d1ee6c190cf0c7b4d249d",
+      "conditions": [
+        {
+          "factor": "identity",
+          "level": 0,
+          "value": 0,
+          "condition": "identity",
+          "accuracy": 0.8600000143051147,
+          "accuracy_by_seed": [
+            0.8700000047683716,
+            0.8733333349227905,
+            0.8366666436195374
+          ],
+          "clean_minus_condition": {
+            "point_estimate": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "confidence": 0.95,
+            "resamples": 10000,
+            "bootstrap_seed": 0,
+            "difference": "first_minus_second"
+          }
+        },
+        {
+          "factor": "occlusion",
+          "level": 4,
+          "value": 0.5,
+          "condition": "occlusion_l4",
+          "accuracy": 0.2522222101688385,
+          "accuracy_by_seed": [
+            0.2433333396911621,
+            0.2666666805744171,
+            0.24666666984558105
+          ],
+          "clean_minus_condition": {
+            "point_estimate": 0.6077778339385986,
+            "confidence": 0.95,
+            "lower": 0.551111102104187,
+            "upper": 0.6611393094062805,
+            "resamples": 10000,
+            "bootstrap_seed": 0,
+            "difference": "first_minus_second"
+          }
+        }
+      ],
+      "seconds": 5.5
+    },
+    {
+      "model_id": "Qwen/Qwen4-35B-A3B",
+      "stage": "llm",
+      "layer_index": 20,
+      "relative_depth": 0.5,
+      "capacity_matched": true,
+      "readout": "attention",
+      "classes": 100,
+      "learning_rate": 0.0003,
+      "learning_rate_search": {
+        "1e-05": 0.1433,
+        "3e-05": 0.6267,
+        "0.0001": 0.85,
+        "0.0003": 0.87,
+        "0.001": 0.8467,
+        "0.003": 0.82,
+        "0.01": 0.8267,
+        "0.03": 0.78,
+        "0.1": 0.76,
+        "0.3": 0.0067,
+        "1": 0.0067
+      },
+      "validation_accuracy": 0.87,
+      "train_images": 1400,
+      "validation_images": 300,
+      "test_images": 300,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "sample_ids_sha256": "cc39e2c3bca0fb6146f210ccc1ebe8ba7a7fff60120d1ee6c190cf0c7b4d249d",
+      "conditions": [
+        {
+          "factor": "identity",
+          "level": 0,
+          "value": 0,
+          "condition": "identity",
+          "accuracy": 0.894444465637207,
+          "accuracy_by_seed": [
+            0.903333306312561,
+            0.8799999952316284,
+            0.8999999761581421
+          ],
+          "clean_minus_condition": {
+            "point_estimate": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "confidence": 0.95,
+            "resamples": 10000,
+            "bootstrap_seed": 0,
+            "difference": "first_minus_second"
+          }
+        },
+        {
+          "factor": "occlusion",
+          "level": 4,
+          "value": 0.5,
+          "condition": "occlusion_l4",
+          "accuracy": 0.2455555498600006,
+          "accuracy_by_seed": [
+            0.2199999988079071,
+            0.2433333396911621,
+            0.273333340883255
+          ],
+          "clean_minus_condition": {
+            "point_estimate": 0.648888885974884,
+            "confidence": 0.95,
+            "lower": 0.5966387987136841,
+            "upper": 0.6977778077125549,
+            "resamples": 10000,
+            "bootstrap_seed": 0,
+            "difference": "first_minus_second"
+          }
+        }
+      ],
+      "seconds": 5.6
+    },
+    {
+      "model_id": "Qwen/Qwen4-35B-A3B",
+      "stage": "llm",
+      "layer_index": 25,
+      "relative_depth": 0.625,
+      "capacity_matched": true,
+      "readout": "attention",
+      "classes": 100,
+      "learning_rate": 0.0003,
+      "learning_rate_search": {
+        "1e-05": 0.16,
+        "3e-05": 0.62,
+        "0.0001": 0.8333,
+        "0.0003": 0.8667,
+        "0.001": 0.86,
+        "0.003": 0.8433,
+        "0.01": 0.8167,
+        "0.03": 0.76,
+        "0.1": 0.74,
+        "0.3": 0.0067,
+        "1": 0.0067
+      },
+      "validation_accuracy": 0.8666666666666667,
+      "train_images": 1400,
+      "validation_images": 300,
+      "test_images": 300,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "sample_ids_sha256": "cc39e2c3bca0fb6146f210ccc1ebe8ba7a7fff60120d1ee6c190cf0c7b4d249d",
+      "conditions": [
+        {
+          "factor": "identity",
+          "level": 0,
+          "value": 0,
+          "condition": "identity",
+          "accuracy": 0.897777795791626,
+          "accuracy_by_seed": [
+            0.8933333158493042,
+            0.8999999761581421,
+            0.8999999761581421
+          ],
+          "clean_minus_condition": {
+            "point_estimate": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "confidence": 0.95,
+            "resamples": 10000,
+            "bootstrap_seed": 0,
+            "difference": "first_minus_second"
+          }
+        },
+        {
+          "factor": "occlusion",
+          "level": 4,
+          "value": 0.5,
+          "condition": "occlusion_l4",
+          "accuracy": 0.23222222924232483,
+          "accuracy_by_seed": [
+            0.2266666740179062,
+            0.24666666984558105,
+            0.22333332896232605
+          ],
+          "clean_minus_condition": {
+            "point_estimate": 0.6655555367469788,
+            "confidence": 0.95,
+            "lower": 0.6122221946716309,
+            "upper": 0.7155555486679077,
+            "resamples": 10000,
+            "bootstrap_seed": 0,
+            "difference": "first_minus_second"
+          }
+        }
+      ],
+      "seconds": 5.5
+    },
+    {
+      "model_id": "Qwen/Qwen4-35B-A3B",
+      "stage": "llm",
+      "layer_index": 30,
+      "relative_depth": 0.75,
+      "capacity_matched": true,
+      "readout": "attention",
+      "classes": 100,
+      "learning_rate": 0.0003,
+      "learning_rate_search": {
+        "1e-05": 0.1233,
+        "3e-05": 0.6267,
+        "0.0001": 0.84,
+        "0.0003": 0.85,
+        "0.001": 0.85,
+        "0.003": 0.8267,
+        "0.01": 0.8267,
+        "0.03": 0.7867,
+        "0.1": 0.7333,
+        "0.3": 0.4733,
+        "1": 0.0067
+      },
+      "validation_accuracy": 0.85,
+      "train_images": 1400,
+      "validation_images": 300,
+      "test_images": 300,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "sample_ids_sha256": "cc39e2c3bca0fb6146f210ccc1ebe8ba7a7fff60120d1ee6c190cf0c7b4d249d",
+      "conditions": [
+        {
+          "factor": "identity",
+          "level": 0,
+          "value": 0,
+          "condition": "identity",
+          "accuracy": 0.8877778053283691,
+          "accuracy_by_seed": [
+            0.8866666555404663,
+            0.8933333158493042,
+            0.8833333253860474
+          ],
+          "clean_minus_condition": {
+            "point_estimate": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "confidence": 0.95,
+            "resamples": 10000,
+            "bootstrap_seed": 0,
+            "difference": "first_minus_second"
+          }
+        },
+        {
+          "factor": "occlusion",
+          "level": 4,
+          "value": 0.5,
+          "condition": "occlusion_l4",
+          "accuracy": 0.22555555403232574,
+          "accuracy_by_seed": [
+            0.20000000298023224,
+            0.23000000417232513,
+            0.24666666984558105
+          ],
+          "clean_minus_condition": {
+            "point_estimate": 0.6622222661972046,
+            "confidence": 0.95,
+            "lower": 0.6088888645172119,
+            "upper": 0.7111110687255859,
+            "resamples": 10000,
+            "bootstrap_seed": 0,
+            "difference": "first_minus_second"
+          }
+        }
+      ],
+      "seconds": 5.6
+    },
+    {
+      "model_id": "Qwen/Qwen4-35B-A3B",
+      "stage": "llm",
+      "layer_index": 35,
+      "relative_depth": 0.875,
+      "capacity_matched": true,
+      "readout": "attention",
+      "classes": 100,
+      "learning_rate": 0.0003,
+      "learning_rate_search": {
+        "1e-05": 0.1667,
+        "3e-05": 0.7067,
+        "0.0001": 0.8467,
+        "0.0003": 0.8533,
+        "0.001": 0.84,
+        "0.003": 0.8433,
+        "0.01": 0.8033,
+        "0.03": 0.7767,
+        "0.1": 0.72,
+        "0.3": 0.0067,
+        "1": 0.0067
+      },
+      "validation_accuracy": 0.8533333333333334,
+      "train_images": 1400,
+      "validation_images": 300,
+      "test_images": 300,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "sample_ids_sha256": "cc39e2c3bca0fb6146f210ccc1ebe8ba7a7fff60120d1ee6c190cf0c7b4d249d",
+      "conditions": [
+        {
+          "factor": "identity",
+          "level": 0,
+          "value": 0,
+          "condition": "identity",
+          "accuracy": 0.8822222352027893,
+          "accuracy_by_seed": [
+            0.8966666460037231,
+            0.8766666650772095,
+            0.8733333349227905
+          ],
+          "clean_minus_condition": {
+            "point_estimate": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "confidence": 0.95,
+            "resamples": 10000,
+            "bootstrap_seed": 0,
+            "difference": "first_minus_second"
+          }
+        },
+        {
+          "factor": "occlusion",
+          "level": 4,
+          "value": 0.5,
+          "condition": "occlusion_l4",
+          "accuracy": 0.26777777075767517,
+          "accuracy_by_seed": [
+            0.2633333206176758,
+            0.2800000011920929,
+            0.25999999046325684
+          ],
+          "clean_minus_condition": {
+            "point_estimate": 0.6144444346427917,
+            "confidence": 0.95,
+            "lower": 0.558888852596283,
+            "upper": 0.6666666865348816,
+            "resamples": 10000,
+            "bootstrap_seed": 0,
+            "difference": "first_minus_second"
+          }
+        }
+      ],
+      "seconds": 5.5
+    },
+    {
+      "model_id": "Qwen/Qwen4-35B-A3B",
+      "stage": "llm",
+      "layer_index": 40,
+      "relative_depth": 1.0,
+      "capacity_matched": true,
+      "readout": "attention",
+      "classes": 100,
+      "learning_rate": 0.001,
+      "learning_rate_search": {
+        "1e-05": 0.1567,
+        "3e-05": 0.64,
+        "0.0001": 0.83,
+        "0.0003": 0.8467,
+        "0.001": 0.8533,
+        "0.003": 0.84,
+        "0.01": 0.8233,
+        "0.03": 0.7733,
+        "0.1": 0.68,
+        "0.3": 0.0067,
+        "1": 0.0067
+      },
+      "validation_accuracy": 0.8533333333333334,
+      "train_images": 1400,
+      "validation_images": 300,
+      "test_images": 300,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "sample_ids_sha256": "cc39e2c3bca0fb6146f210ccc1ebe8ba7a7fff60120d1ee6c190cf0c7b4d249d",
+      "conditions": [
+        {
+          "factor": "identity",
+          "level": 0,
+          "value": 0,
+          "condition": "identity",
+          "accuracy": 0.8844444155693054,
+          "accuracy_by_seed": [
+            0.8733333349227905,
+            0.8933333158493042,
+            0.8866666555404663
+          ],
+          "clean_minus_condition": {
+            "point_estimate": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "confidence": 0.95,
+            "resamples": 10000,
+            "bootstrap_seed": 0,
+            "difference": "first_minus_second"
+          }
+        },
+        {
+          "factor": "occlusion",
+          "level": 4,
+          "value": 0.5,
+          "condition": "occlusion_l4",
+          "accuracy": 0.273333340883255,
+          "accuracy_by_seed": [
+            0.28333333134651184,
+            0.2566666603088379,
+            0.2800000011920929
+          ],
+          "clean_minus_condition": {
+            "point_estimate": 0.6111111044883728,
+            "confidence": 0.95,
+            "lower": 0.554444432258606,
+            "upper": 0.6633333563804626,
+            "resamples": 10000,
+            "bootstrap_seed": 0,
+            "difference": "first_minus_second"
+          }
+        }
+      ],
+      "seconds": 5.5
+    },
+    {
+      "model_id": "Qwen/Qwen4-35B-A3B",
+      "stage": "projected",
+      "layer_index": 40,
+      "relative_depth": 1.0,
+      "capacity_matched": true,
+      "readout": "attention",
+      "classes": 100,
+      "learning_rate": 0.001,
+      "learning_rate_search": {
+        "1e-05": 0.1,
+        "3e-05": 0.4333,
+        "0.0001": 0.79,
+        "0.0003": 0.84,
+        "0.001": 0.85,
+        "0.003": 0.8433,
+        "0.01": 0.7667,
+        "0.03": 0.7433,
+        "0.1": 0.6433,
+        "0.3": 0.5467,
+        "1": 0.0067
+      },
+      "validation_accuracy": 0.85,
+      "train_images": 1400,
+      "validation_images": 300,
+      "test_images": 300,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "sample_ids_sha256": "cc39e2c3bca0fb6146f210ccc1ebe8ba7a7fff60120d1ee6c190cf0c7b4d249d",
+      "conditions": [
+        {
+          "factor": "identity",
+          "level": 0,
+          "value": 0,
+          "condition": "identity",
+          "accuracy": 0.8733333349227905,
+          "accuracy_by_seed": [
+            0.8799999952316284,
+            0.8733333349227905,
+            0.8666666746139526
+          ],
+          "clean_minus_condition": {
+            "point_estimate": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "confidence": 0.95,
+            "resamples": 10000,
+            "bootstrap_seed": 0,
+            "difference": "first_minus_second"
+          }
+        },
+        {
+          "factor": "occlusion",
+          "level": 4,
+          "value": 0.5,
+          "condition": "occlusion_l4",
+          "accuracy": 0.23111110925674438,
+          "accuracy_by_seed": [
+            0.22333332896232605,
+            0.23999999463558197,
+            0.23000000417232513
+          ],
+          "clean_minus_condition": {
+            "point_estimate": 0.6422222256660461,
+            "confidence": 0.95,
+            "lower": 0.5888888835906982,
+            "upper": 0.6922222375869751,
+            "resamples": 10000,
+            "bootstrap_seed": 0,
+            "difference": "first_minus_second"
+          }
+        }
+      ],
+      "seconds": 3.6
+    }
+  ],
+  "deltas_vs_projected": {
+    "identity": {
+      "llm@L5": {
+        "layer_index": 5,
+        "relative_depth": 0.125,
+        "delta_llm_minus_projected": 0.001111111487261951,
+        "bootstrap_95ci": {
+          "point_estimate": 0.001111111487261951,
+          "confidence": 0.95,
+          "lower": -0.015555555000901222,
+          "upper": 0.018888888880610466,
+          "resamples": 10000,
+          "bootstrap_seed": 0
+        }
+      },
+      "llm@L10": {
+        "layer_index": 10,
+        "relative_depth": 0.25,
+        "delta_llm_minus_projected": -0.0055555542930960655,
+        "bootstrap_95ci": {
+          "point_estimate": -0.0055555542930960655,
+          "confidence": 0.95,
+          "lower": -0.026666665449738503,
+          "upper": 0.014444445259869099,
+          "resamples": 10000,
+          "bootstrap_seed": 0
+        }
+      },
+      "llm@L15": {
+        "layer_index": 15,
+        "relative_depth": 0.375,
+        "delta_llm_minus_projected": -0.013333333656191826,
+        "bootstrap_95ci": {
+          "point_estimate": -0.013333333656191826,
+          "confidence": 0.95,
+          "lower": -0.03444444388151169,
+          "upper": 0.00888888817280531,
+          "resamples": 10000,
+          "bootstrap_seed": 0
+        }
+      },
+      "llm@L20": {
+        "layer_index": 20,
+        "relative_depth": 0.5,
+        "delta_llm_minus_projected": 0.021111108362674713,
+        "bootstrap_95ci": {
+          "point_estimate": 0.021111108362674713,
+          "confidence": 0.95,
+          "lower": -0.004444442689418793,
+          "upper": 0.04666666314005852,
+          "resamples": 10000,
+          "bootstrap_seed": 0
+        }
+      },
+      "llm@L25": {
+        "layer_index": 25,
+        "relative_depth": 0.625,
+        "delta_llm_minus_projected": 0.024444444105029106,
+        "bootstrap_95ci": {
+          "point_estimate": 0.024444444105029106,
+          "confidence": 0.95,
+          "lower": -0.0022222220432013273,
+          "upper": 0.05222221836447716,
+          "resamples": 10000,
+          "bootstrap_seed": 0
+        }
+      },
+      "llm@L30": {
+        "layer_index": 30,
+        "relative_depth": 0.75,
+        "delta_llm_minus_projected": 0.014444440603256226,
+        "bootstrap_95ci": {
+          "point_estimate": 0.014444440603256226,
+          "confidence": 0.95,
+          "lower": -0.012222222052514553,
+          "upper": 0.041111111640930176,
+          "resamples": 10000,
+          "bootstrap_seed": 0
+        }
+      },
+      "llm@L35": {
+        "layer_index": 35,
+        "relative_depth": 0.875,
+        "delta_llm_minus_projected": 0.008888887241482735,
+        "bootstrap_95ci": {
+          "point_estimate": 0.008888887241482735,
+          "confidence": 0.95,
+          "lower": -0.015555556863546371,
+          "upper": 0.03444444388151169,
+          "resamples": 10000,
+          "bootstrap_seed": 0
+        }
+      },
+      "llm@L40": {
+        "layer_index": 40,
+        "relative_depth": 1.0,
+        "delta_llm_minus_projected": 0.011111109517514706,
+        "bootstrap_95ci": {
+          "point_estimate": 0.011111109517514706,
+          "confidence": 0.95,
+          "lower": -0.01666666753590107,
+          "upper": 0.04111110419034958,
+          "resamples": 10000,
+          "bootstrap_seed": 0
+        }
+      }
+    },
+    "occlusion_l4": {
+      "llm@L5": {
+        "layer_index": 5,
+        "relative_depth": 0.125,
+        "delta_llm_minus_projected": -0.02222222089767456,
+        "bootstrap_95ci": {
+          "point_estimate": -0.02222222089767456,
+          "confidence": 0.95,
+          "lower": -0.04555555805563927,
+          "upper": -0.0010828976519405842,
+          "resamples": 10000,
+          "bootstrap_seed": 0
+        }
+      },
+      "llm@L10": {
+        "layer_index": 10,
+        "relative_depth": 0.25,
+        "delta_llm_minus_projected": 0.021111110225319862,
+        "bootstrap_95ci": {
+          "point_estimate": 0.021111110225319862,
+          "confidence": 0.95,
+          "lower": -0.006666665431112051,
+          "upper": 0.048888884484767914,
+          "resamples": 10000,
+          "bootstrap_seed": 0
+        }
+      },
+      "llm@L15": {
+        "layer_index": 15,
+        "relative_depth": 0.375,
+        "delta_llm_minus_projected": 0.021111110225319862,
+        "bootstrap_95ci": {
+          "point_estimate": 0.021111110225319862,
+          "confidence": 0.95,
+          "lower": -0.003333333181217313,
+          "upper": 0.04555555805563927,
+          "resamples": 10000,
+          "bootstrap_seed": 0
+        }
+      },
+      "llm@L20": {
+        "layer_index": 20,
+        "relative_depth": 0.5,
+        "delta_llm_minus_projected": 0.014444445259869099,
+        "bootstrap_95ci": {
+          "point_estimate": 0.014444445259869099,
+          "confidence": 0.95,
+          "lower": -0.0144444415345788,
+          "upper": 0.04222222417593002,
+          "resamples": 10000,
+          "bootstrap_seed": 0
+        }
+      },
+      "llm@L25": {
+        "layer_index": 25,
+        "relative_depth": 0.625,
+        "delta_llm_minus_projected": 0.00111111078877002,
+        "bootstrap_95ci": {
+          "point_estimate": 0.00111111078877002,
+          "confidence": 0.95,
+          "lower": -0.02666666731238365,
+          "upper": 0.0288888867944479,
+          "resamples": 10000,
+          "bootstrap_seed": 0
+        }
+      },
+      "llm@L30": {
+        "layer_index": 30,
+        "relative_depth": 0.75,
+        "delta_llm_minus_projected": -0.005555556155741215,
+        "bootstrap_95ci": {
+          "point_estimate": -0.005555556155741215,
+          "confidence": 0.95,
+          "lower": -0.03222222253680229,
+          "upper": 0.02222221903502941,
+          "resamples": 10000,
+          "bootstrap_seed": 0
+        }
+      },
+      "llm@L35": {
+        "layer_index": 35,
+        "relative_depth": 0.875,
+        "delta_llm_minus_projected": 0.036666665226221085,
+        "bootstrap_95ci": {
+          "point_estimate": 0.036666665226221085,
+          "confidence": 0.95,
+          "lower": 0.006666666362434626,
+          "upper": 0.06666667014360428,
+          "resamples": 10000,
+          "bootstrap_seed": 0
+        }
+      },
+      "llm@L40": {
+        "layer_index": 40,
+        "relative_depth": 1.0,
+        "delta_llm_minus_projected": 0.04222222417593002,
+        "bootstrap_95ci": {
+          "point_estimate": 0.04222222417593002,
+          "confidence": 0.95,
+          "lower": 0.012222220189869404,
+          "upper": 0.07333333045244217,
+          "resamples": 10000,
+          "bootstrap_seed": 0
+        }
+      }
+    }
+  }
+}

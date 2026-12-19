@@ -1,0 +1,794 @@
+{
+  "method": {
+    "id": "train-channel-standardized-pca-v1",
+    "fit_split": "train",
+    "sample_std_correction": 1,
+    "scale_floor": 1e-06,
+    "svd_oversample": 16,
+    "fit_seed": 0
+  },
+  "images": 13000,
+  "feature_provenance": {
+    "cache_run": "/data/vdp/cache/imagenet100/qwen4_35b_a3b_448_pool4",
+    "metadata_file": null
+  },
+  "protocol": {
+    "readout": "attention",
+    "capacity_matched": true,
+    "width": 512,
+    "classes": 100,
+    "epochs": 20,
+    "batch_size": 256,
+    "device": "cuda",
+    "learning_rates": [
+      1e-05,
+      3e-05,
+      0.0001,
+      0.0003,
+      0.001,
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0
+    ],
+    "learning_rate_search_seed": 0,
+    "retraining_seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "label_fraction": 1.0,
+  "standardize_channels": true,
+  "train_images": 9100,
+  "full_train_images": 9100,
+  "cells": [
+    {
+      "learning_rate": 0.0001,
+      "learning_rate_search": {
+        "1e-05": 0.799,
+        "3e-05": 0.8795,
+        "0.0001": 0.8949,
+        "0.0003": 0.8918,
+        "0.001": 0.8877,
+        "0.003": 0.8738,
+        "0.01": 0.8579,
+        "0.03": 0.8138,
+        "0.1": 0.0092,
+        "0.3": 0.0092,
+        "1": 0.0092
+      },
+      "val_accuracy": 0.8949,
+      "test_accuracy": 0.8829,
+      "test_std": 0.0025,
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "test_accuracy_by_seed": [
+        0.8825641025641026,
+        0.8861538461538462,
+        0.88
+      ],
+      "learning_rate_search_unrounded": {
+        "1e-05": 0.798974358974359,
+        "3e-05": 0.8794871794871795,
+        "0.0001": 0.8948717948717949,
+        "0.0003": 0.8917948717948718,
+        "0.001": 0.8876923076923077,
+        "0.003": 0.8738461538461538,
+        "0.01": 0.857948717948718,
+        "0.03": 0.8138461538461539,
+        "0.1": 0.009230769230769232,
+        "0.3": 0.009230769230769232,
+        "1": 0.009230769230769232
+      },
+      "validation_accuracy_unrounded": 0.8948717948717949,
+      "fit_device": "cuda",
+      "fit_threads": 15,
+      "method": {
+        "id": "train-channel-standardized-pca-v1",
+        "fit_split": "train",
+        "sample_std_correction": 1,
+        "scale_floor": 1e-06,
+        "svd_oversample": 16,
+        "fit_seed": 0
+      },
+      "model_id": "Qwen/Qwen4-35B-A3B",
+      "stage": "llm",
+      "layer_index": 5,
+      "relative_depth": 0.125,
+      "token_width": 8192,
+      "trainable_parameters": 1627748,
+      "label_fraction": 1.0,
+      "standardize_channels": true,
+      "train_images": 9100,
+      "full_train_images": 9100,
+      "sample_ids_sha256": "dafe080741b398e323b400d2377c85df6587d6f4689c5b8f53c72ee1ec6463be",
+      "split_ids_sha256": {
+        "train": "f45c3ec8d4104f2fdf50dd09ace6a2c1d8c33ebc445e9a2c3ec299880b63bbce",
+        "val": "144b15ded4241f1ae10651619024ed2f4490da7c6ce52c73d604087b16fcf847",
+        "test": "acd13de463bd070d61bfdd8fe2a5c728a5d5e995bbc0dca837c22305745a6081"
+      }
+    },
+    {
+      "learning_rate": 0.0003,
+      "learning_rate_search": {
+        "1e-05": 0.8082,
+        "3e-05": 0.8754,
+        "0.0001": 0.8887,
+        "0.0003": 0.8903,
+        "0.001": 0.8862,
+        "0.003": 0.8692,
+        "0.01": 0.8554,
+        "0.03": 0.8405,
+        "0.1": 0.0092,
+        "0.3": 0.0092,
+        "1": 0.0092
+      },
+      "val_accuracy": 0.8903,
+      "test_accuracy": 0.8757,
+      "test_std": 0.0013,
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "test_accuracy_by_seed": [
+        0.8769230769230769,
+        0.8764102564102564,
+        0.8738461538461538
+      ],
+      "learning_rate_search_unrounded": {
+        "1e-05": 0.8082051282051282,
+        "3e-05": 0.8753846153846154,
+        "0.0001": 0.8887179487179487,
+        "0.0003": 0.8902564102564102,
+        "0.001": 0.8861538461538462,
+        "0.003": 0.8692307692307693,
+        "0.01": 0.8553846153846154,
+        "0.03": 0.8405128205128205,
+        "0.1": 0.009230769230769232,
+        "0.3": 0.009230769230769232,
+        "1": 0.009230769230769232
+      },
+      "validation_accuracy_unrounded": 0.8902564102564102,
+      "fit_device": "cuda",
+      "fit_threads": 15,
+      "method": {
+        "id": "train-channel-standardized-pca-v1",
+        "fit_split": "train",
+        "sample_std_correction": 1,
+        "scale_floor": 1e-06,
+        "svd_oversample": 16,
+        "fit_seed": 0
+      },
+      "model_id": "Qwen/Qwen4-35B-A3B",
+      "stage": "llm",
+      "layer_index": 10,
+      "relative_depth": 0.25,
+      "token_width": 8192,
+      "trainable_parameters": 1627748,
+      "label_fraction": 1.0,
+      "standardize_channels": true,
+      "train_images": 9100,
+      "full_train_images": 9100,
+      "sample_ids_sha256": "dafe080741b398e323b400d2377c85df6587d6f4689c5b8f53c72ee1ec6463be",
+      "split_ids_sha256": {
+        "train": "f45c3ec8d4104f2fdf50dd09ace6a2c1d8c33ebc445e9a2c3ec299880b63bbce",
+        "val": "144b15ded4241f1ae10651619024ed2f4490da7c6ce52c73d604087b16fcf847",
+        "test": "acd13de463bd070d61bfdd8fe2a5c728a5d5e995bbc0dca837c22305745a6081"
+      }
+    },
+    {
+      "learning_rate": 0.0001,
+      "learning_rate_search": {
+        "1e-05": 0.8174,
+        "3e-05": 0.88,
+        "0.0001": 0.8903,
+        "0.0003": 0.8841,
+        "0.001": 0.8769,
+        "0.003": 0.8759,
+        "0.01": 0.8487,
+        "0.03": 0.8379,
+        "0.1": 0.7718,
+        "0.3": 0.0092,
+        "1": 0.0092
+      },
+      "val_accuracy": 0.8903,
+      "test_accuracy": 0.8791,
+      "test_std": 0.0016,
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "test_accuracy_by_seed": [
+        0.8805128205128205,
+        0.88,
+        0.8769230769230769
+      ],
+      "learning_rate_search_unrounded": {
+        "1e-05": 0.8174358974358974,
+        "3e-05": 0.88,
+        "0.0001": 0.8902564102564102,
+        "0.0003": 0.884102564102564,
+        "0.001": 0.8769230769230769,
+        "0.003": 0.8758974358974358,
+        "0.01": 0.8487179487179487,
+        "0.03": 0.837948717948718,
+        "0.1": 0.7717948717948718,
+        "0.3": 0.009230769230769232,
+        "1": 0.009230769230769232
+      },
+      "validation_accuracy_unrounded": 0.8902564102564102,
+      "fit_device": "cuda",
+      "fit_threads": 15,
+      "method": {
+        "id": "train-channel-standardized-pca-v1",
+        "fit_split": "train",
+        "sample_std_correction": 1,
+        "scale_floor": 1e-06,
+        "svd_oversample": 16,
+        "fit_seed": 0
+      },
+      "model_id": "Qwen/Qwen4-35B-A3B",
+      "stage": "llm",
+      "layer_index": 15,
+      "relative_depth": 0.375,
+      "token_width": 8192,
+      "trainable_parameters": 1627748,
+      "label_fraction": 1.0,
+      "standardize_channels": true,
+      "train_images": 9100,
+      "full_train_images": 9100,
+      "sample_ids_sha256": "dafe080741b398e323b400d2377c85df6587d6f4689c5b8f53c72ee1ec6463be",
+      "split_ids_sha256": {
+        "train": "f45c3ec8d4104f2fdf50dd09ace6a2c1d8c33ebc445e9a2c3ec299880b63bbce",
+        "val": "144b15ded4241f1ae10651619024ed2f4490da7c6ce52c73d604087b16fcf847",
+        "test": "acd13de463bd070d61bfdd8fe2a5c728a5d5e995bbc0dca837c22305745a6081"
+      }
+    },
+    {
+      "learning_rate": 0.0001,
+      "learning_rate_search": {
+        "1e-05": 0.821,
+        "3e-05": 0.8769,
+        "0.0001": 0.8908,
+        "0.0003": 0.8841,
+        "0.001": 0.8846,
+        "0.003": 0.8846,
+        "0.01": 0.8662,
+        "0.03": 0.8282,
+        "0.1": 0.0092,
+        "0.3": 0.0092,
+        "1": 0.0092
+      },
+      "val_accuracy": 0.8908,
+      "test_accuracy": 0.8865,
+      "test_std": 0.0023,
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "test_accuracy_by_seed": [
+        0.8835897435897436,
+        0.8892307692307693,
+        0.8866666666666667
+      ],
+      "learning_rate_search_unrounded": {
+        "1e-05": 0.821025641025641,
+        "3e-05": 0.8769230769230769,
+        "0.0001": 0.8907692307692308,
+        "0.0003": 0.884102564102564,
+        "0.001": 0.8846153846153846,
+        "0.003": 0.8846153846153846,
+        "0.01": 0.8661538461538462,
+        "0.03": 0.8282051282051283,
+        "0.1": 0.009230769230769232,
+        "0.3": 0.009230769230769232,
+        "1": 0.009230769230769232
+      },
+      "validation_accuracy_unrounded": 0.8907692307692308,
+      "fit_device": "cuda",
+      "fit_threads": 15,
+      "method": {
+        "id": "train-channel-standardized-pca-v1",
+        "fit_split": "train",
+        "sample_std_correction": 1,
+        "scale_floor": 1e-06,
+        "svd_oversample": 16,
+        "fit_seed": 0
+      },
+      "model_id": "Qwen/Qwen4-35B-A3B",
+      "stage": "llm",
+      "layer_index": 20,
+      "relative_depth": 0.5,
+      "token_width": 8192,
+      "trainable_parameters": 1627748,
+      "label_fraction": 1.0,
+      "standardize_channels": true,
+      "train_images": 9100,
+      "full_train_images": 9100,
+      "sample_ids_sha256": "dafe080741b398e323b400d2377c85df6587d6f4689c5b8f53c72ee1ec6463be",
+      "split_ids_sha256": {
+        "train": "f45c3ec8d4104f2fdf50dd09ace6a2c1d8c33ebc445e9a2c3ec299880b63bbce",
+        "val": "144b15ded4241f1ae10651619024ed2f4490da7c6ce52c73d604087b16fcf847",
+        "test": "acd13de463bd070d61bfdd8fe2a5c728a5d5e995bbc0dca837c22305745a6081"
+      }
+    },
+    {
+      "learning_rate": 0.0001,
+      "learning_rate_search": {
+        "1e-05": 0.8385,
+        "3e-05": 0.8877,
+        "0.0001": 0.8974,
+        "0.0003": 0.8949,
+        "0.001": 0.8851,
+        "0.003": 0.8728,
+        "0.01": 0.8692,
+        "0.03": 0.8421,
+        "0.1": 0.8303,
+        "0.3": 0.0092,
+        "1": 0.0092
+      },
+      "val_accuracy": 0.8974,
+      "test_accuracy": 0.8862,
+      "test_std": 0.0023,
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "test_accuracy_by_seed": [
+        0.8866666666666667,
+        0.8830769230769231,
+        0.8887179487179487
+      ],
+      "learning_rate_search_unrounded": {
+        "1e-05": 0.8384615384615385,
+        "3e-05": 0.8876923076923077,
+        "0.0001": 0.8974358974358975,
+        "0.0003": 0.8948717948717949,
+        "0.001": 0.8851282051282051,
+        "0.003": 0.8728205128205129,
+        "0.01": 0.8692307692307693,
+        "0.03": 0.8420512820512821,
+        "0.1": 0.8302564102564103,
+        "0.3": 0.009230769230769232,
+        "1": 0.009230769230769232
+      },
+      "validation_accuracy_unrounded": 0.8974358974358975,
+      "fit_device": "cuda",
+      "fit_threads": 15,
+      "method": {
+        "id": "train-channel-standardized-pca-v1",
+        "fit_split": "train",
+        "sample_std_correction": 1,
+        "scale_floor": 1e-06,
+        "svd_oversample": 16,
+        "fit_seed": 0
+      },
+      "model_id": "Qwen/Qwen4-35B-A3B",
+      "stage": "llm",
+      "layer_index": 25,
+      "relative_depth": 0.625,
+      "token_width": 8192,
+      "trainable_parameters": 1627748,
+      "label_fraction": 1.0,
+      "standardize_channels": true,
+      "train_images": 9100,
+      "full_train_images": 9100,
+      "sample_ids_sha256": "dafe080741b398e323b400d2377c85df6587d6f4689c5b8f53c72ee1ec6463be",
+      "split_ids_sha256": {
+        "train": "f45c3ec8d4104f2fdf50dd09ace6a2c1d8c33ebc445e9a2c3ec299880b63bbce",
+        "val": "144b15ded4241f1ae10651619024ed2f4490da7c6ce52c73d604087b16fcf847",
+        "test": "acd13de463bd070d61bfdd8fe2a5c728a5d5e995bbc0dca837c22305745a6081"
+      }
+    },
+    {
+      "learning_rate": 0.0001,
+      "learning_rate_search": {
+        "1e-05": 0.8272,
+        "3e-05": 0.8738,
+        "0.0001": 0.8908,
+        "0.0003": 0.8831,
+        "0.001": 0.8851,
+        "0.003": 0.8687,
+        "0.01": 0.859,
+        "0.03": 0.8467,
+        "0.1": 0.0092,
+        "0.3": 0.0092,
+        "1": 0.0092
+      },
+      "val_accuracy": 0.8908,
+      "test_accuracy": 0.8858,
+      "test_std": 0.0011,
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "test_accuracy_by_seed": [
+        0.8856410256410256,
+        0.8871794871794871,
+        0.8846153846153846
+      ],
+      "learning_rate_search_unrounded": {
+        "1e-05": 0.8271794871794872,
+        "3e-05": 0.8738461538461538,
+        "0.0001": 0.8907692307692308,
+        "0.0003": 0.8830769230769231,
+        "0.001": 0.8851282051282051,
+        "0.003": 0.8687179487179487,
+        "0.01": 0.8589743589743589,
+        "0.03": 0.8466666666666667,
+        "0.1": 0.009230769230769232,
+        "0.3": 0.009230769230769232,
+        "1": 0.009230769230769232
+      },
+      "validation_accuracy_unrounded": 0.8907692307692308,
+      "fit_device": "cuda",
+      "fit_threads": 15,
+      "method": {
+        "id": "train-channel-standardized-pca-v1",
+        "fit_split": "train",
+        "sample_std_correction": 1,
+        "scale_floor": 1e-06,
+        "svd_oversample": 16,
+        "fit_seed": 0
+      },
+      "model_id": "Qwen/Qwen4-35B-A3B",
+      "stage": "llm",
+      "layer_index": 30,
+      "relative_depth": 0.75,
+      "token_width": 8192,
+      "trainable_parameters": 1627748,
+      "label_fraction": 1.0,
+      "standardize_channels": true,
+      "train_images": 9100,
+      "full_train_images": 9100,
+      "sample_ids_sha256": "dafe080741b398e323b400d2377c85df6587d6f4689c5b8f53c72ee1ec6463be",
+      "split_ids_sha256": {
+        "train": "f45c3ec8d4104f2fdf50dd09ace6a2c1d8c33ebc445e9a2c3ec299880b63bbce",
+        "val": "144b15ded4241f1ae10651619024ed2f4490da7c6ce52c73d604087b16fcf847",
+        "test": "acd13de463bd070d61bfdd8fe2a5c728a5d5e995bbc0dca837c22305745a6081"
+      }
+    },
+    {
+      "learning_rate": 0.0001,
+      "learning_rate_search": {
+        "1e-05": 0.839,
+        "3e-05": 0.8846,
+        "0.0001": 0.8903,
+        "0.0003": 0.8841,
+        "0.001": 0.8759,
+        "0.003": 0.8672,
+        "0.01": 0.8456,
+        "0.03": 0.8508,
+        "0.1": 0.0092,
+        "0.3": 0.0092,
+        "1": 0.0092
+      },
+      "val_accuracy": 0.8903,
+      "test_accuracy": 0.8897,
+      "test_std": 0.0011,
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "test_accuracy_by_seed": [
+        0.8907692307692308,
+        0.8882051282051282,
+        0.8902564102564102
+      ],
+      "learning_rate_search_unrounded": {
+        "1e-05": 0.838974358974359,
+        "3e-05": 0.8846153846153846,
+        "0.0001": 0.8902564102564102,
+        "0.0003": 0.884102564102564,
+        "0.001": 0.8758974358974358,
+        "0.003": 0.8671794871794872,
+        "0.01": 0.8456410256410256,
+        "0.03": 0.8507692307692307,
+        "0.1": 0.009230769230769232,
+        "0.3": 0.009230769230769232,
+        "1": 0.009230769230769232
+      },
+      "validation_accuracy_unrounded": 0.8902564102564102,
+      "fit_device": "cuda",
+      "fit_threads": 15,
+      "method": {
+        "id": "train-channel-standardized-pca-v1",
+        "fit_split": "train",
+        "sample_std_correction": 1,
+        "scale_floor": 1e-06,
+        "svd_oversample": 16,
+        "fit_seed": 0
+      },
+      "model_id": "Qwen/Qwen4-35B-A3B",
+      "stage": "llm",
+      "layer_index": 35,
+      "relative_depth": 0.875,
+      "token_width": 8192,
+      "trainable_parameters": 1627748,
+      "label_fraction": 1.0,
+      "standardize_channels": true,
+      "train_images": 9100,
+      "full_train_images": 9100,
+      "sample_ids_sha256": "dafe080741b398e323b400d2377c85df6587d6f4689c5b8f53c72ee1ec6463be",
+      "split_ids_sha256": {
+        "train": "f45c3ec8d4104f2fdf50dd09ace6a2c1d8c33ebc445e9a2c3ec299880b63bbce",
+        "val": "144b15ded4241f1ae10651619024ed2f4490da7c6ce52c73d604087b16fcf847",
+        "test": "acd13de463bd070d61bfdd8fe2a5c728a5d5e995bbc0dca837c22305745a6081"
+      }
+    },
+    {
+      "learning_rate": 0.0001,
+      "learning_rate_search": {
+        "1e-05": 0.8338,
+        "3e-05": 0.879,
+        "0.0001": 0.8913,
+        "0.0003": 0.8815,
+        "0.001": 0.8841,
+        "0.003": 0.8779,
+        "0.01": 0.8431,
+        "0.03": 0.8395,
+        "0.1": 0.0092,
+        "0.3": 0.0092,
+        "1": 0.0092
+      },
+      "val_accuracy": 0.8913,
+      "test_accuracy": 0.8887,
+      "test_std": 0.0015,
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "test_accuracy_by_seed": [
+        0.8871794871794871,
+        0.8882051282051282,
+        0.8907692307692308
+      ],
+      "learning_rate_search_unrounded": {
+        "1e-05": 0.8338461538461538,
+        "3e-05": 0.8789743589743589,
+        "0.0001": 0.8912820512820513,
+        "0.0003": 0.8815384615384615,
+        "0.001": 0.884102564102564,
+        "0.003": 0.877948717948718,
+        "0.01": 0.8430769230769231,
+        "0.03": 0.8394871794871794,
+        "0.1": 0.009230769230769232,
+        "0.3": 0.009230769230769232,
+        "1": 0.009230769230769232
+      },
+      "validation_accuracy_unrounded": 0.8912820512820513,
+      "fit_device": "cuda",
+      "fit_threads": 15,
+      "method": {
+        "id": "train-channel-standardized-pca-v1",
+        "fit_split": "train",
+        "sample_std_correction": 1,
+        "scale_floor": 1e-06,
+        "svd_oversample": 16,
+        "fit_seed": 0
+      },
+      "model_id": "Qwen/Qwen4-35B-A3B",
+      "stage": "llm",
+      "layer_index": 40,
+      "relative_depth": 1.0,
+      "token_width": 8192,
+      "trainable_parameters": 1627748,
+      "label_fraction": 1.0,
+      "standardize_channels": true,
+      "train_images": 9100,
+      "full_train_images": 9100,
+      "sample_ids_sha256": "dafe080741b398e323b400d2377c85df6587d6f4689c5b8f53c72ee1ec6463be",
+      "split_ids_sha256": {
+        "train": "f45c3ec8d4104f2fdf50dd09ace6a2c1d8c33ebc445e9a2c3ec299880b63bbce",
+        "val": "144b15ded4241f1ae10651619024ed2f4490da7c6ce52c73d604087b16fcf847",
+        "test": "acd13de463bd070d61bfdd8fe2a5c728a5d5e995bbc0dca837c22305745a6081"
+      }
+    },
+    {
+      "learning_rate": 0.0001,
+      "learning_rate_search": {
+        "1e-05": 0.7985,
+        "3e-05": 0.8774,
+        "0.0001": 0.8913,
+        "0.0003": 0.8841,
+        "0.001": 0.88,
+        "0.003": 0.8779,
+        "0.01": 0.8421,
+        "0.03": 0.8328,
+        "0.1": 0.0092,
+        "0.3": 0.0092,
+        "1": 0.0092
+      },
+      "val_accuracy": 0.8913,
+      "test_accuracy": 0.886,
+      "test_std": 0.0021,
+      "seeds": 3,
+      "seed_ids": [
+        0,
+        1,
+        2
+      ],
+      "learning_rate_search_seed": 0,
+      "test_accuracy_by_seed": [
+        0.8830769230769231,
+        0.8882051282051282,
+        0.8866666666666667
+      ],
+      "learning_rate_search_unrounded": {
+        "1e-05": 0.7984615384615384,
+        "3e-05": 0.8774358974358974,
+        "0.0001": 0.8912820512820513,
+        "0.0003": 0.884102564102564,
+        "0.001": 0.88,
+        "0.003": 0.877948717948718,
+        "0.01": 0.8420512820512821,
+        "0.03": 0.8328205128205128,
+        "0.1": 0.009230769230769232,
+        "0.3": 0.009230769230769232,
+        "1": 0.009230769230769232
+      },
+      "validation_accuracy_unrounded": 0.8912820512820513,
+      "fit_device": "cuda",
+      "fit_threads": 15,
+      "method": {
+        "id": "train-channel-standardized-pca-v1",
+        "fit_split": "train",
+        "sample_std_correction": 1,
+        "scale_floor": 1e-06,
+        "svd_oversample": 16,
+        "fit_seed": 0
+      },
+      "model_id": "Qwen/Qwen4-35B-A3B",
+      "stage": "projected",
+      "layer_index": 40,
+      "relative_depth": 1.0,
+      "token_width": 2048,
+      "trainable_parameters": 1627748,
+      "label_fraction": 1.0,
+      "standardize_channels": true,
+      "train_images": 9100,
+      "full_train_images": 9100,
+      "sample_ids_sha256": "dafe080741b398e323b400d2377c85df6587d6f4689c5b8f53c72ee1ec6463be",
+      "split_ids_sha256": {
+        "train": "f45c3ec8d4104f2fdf50dd09ace6a2c1d8c33ebc445e9a2c3ec299880b63bbce",
+        "val": "144b15ded4241f1ae10651619024ed2f4490da7c6ce52c73d604087b16fcf847",
+        "test": "acd13de463bd070d61bfdd8fe2a5c728a5d5e995bbc0dca837c22305745a6081"
+      }
+    }
+  ],
+  "deltas_vs_projected": {
+    "llm@L5": {
+      "layer_index": 5,
+      "relative_depth": 0.125,
+      "delta_llm_minus_projected": -0.003076923079788685,
+      "bootstrap_95ci": {
+        "point_estimate": -0.003076923079788685,
+        "confidence": 0.95,
+        "lower": -0.008205127902328968,
+        "upper": 0.0018803419079631567,
+        "resamples": 10000,
+        "bootstrap_seed": 0
+      }
+    },
+    "llm@L10": {
+      "layer_index": 10,
+      "relative_depth": 0.25,
+      "delta_llm_minus_projected": -0.010256410576403141,
+      "bootstrap_95ci": {
+        "point_estimate": -0.010256410576403141,
+        "confidence": 0.95,
+        "lower": -0.01777777634561062,
+        "upper": -0.002735042478889227,
+        "resamples": 10000,
+        "bootstrap_seed": 0
+      }
+    },
+    "llm@L15": {
+      "layer_index": 15,
+      "relative_depth": 0.375,
+      "delta_llm_minus_projected": -0.006837606895714998,
+      "bootstrap_95ci": {
+        "point_estimate": -0.006837606895714998,
+        "confidence": 0.95,
+        "lower": -0.013675213791429996,
+        "upper": -0.00017094025679398328,
+        "resamples": 10000,
+        "bootstrap_seed": 0
+      }
+    },
+    "llm@L20": {
+      "layer_index": 20,
+      "relative_depth": 0.5,
+      "delta_llm_minus_projected": 0.0005128197954036295,
+      "bootstrap_95ci": {
+        "point_estimate": 0.0005128197954036295,
+        "confidence": 0.95,
+        "lower": -0.0068376073613762856,
+        "upper": 0.00803418830037117,
+        "resamples": 10000,
+        "bootstrap_seed": 0
+      }
+    },
+    "llm@L25": {
+      "layer_index": 25,
+      "relative_depth": 0.625,
+      "delta_llm_minus_projected": 0.00017093976202886552,
+      "bootstrap_95ci": {
+        "point_estimate": 0.00017093976202886552,
+        "confidence": 0.95,
+        "lower": -0.007863247767090797,
+        "upper": 0.008376067504286766,
+        "resamples": 10000,
+        "bootstrap_seed": 0
+      }
+    },
+    "llm@L30": {
+      "layer_index": 30,
+      "relative_depth": 0.75,
+      "delta_llm_minus_projected": -0.00017094073700718582,
+      "bootstrap_95ci": {
+        "point_estimate": -0.00017094073700718582,
+        "confidence": 0.95,
+        "lower": -0.008376067504286766,
+        "upper": 0.008034187369048595,
+        "resamples": 10000,
+        "bootstrap_seed": 0
+      }
+    },
+    "llm@L35": {
+      "layer_index": 35,
+      "relative_depth": 0.875,
+      "delta_llm_minus_projected": 0.0037606835830956697,
+      "bootstrap_95ci": {
+        "point_estimate": 0.0037606835830956697,
+        "confidence": 0.95,
+        "lower": -0.0051282052882015705,
+        "upper": 0.012820512056350708,
+        "resamples": 10000,
+        "bootstrap_seed": 0
+      }
+    },
+    "llm@L40": {
+      "layer_index": 40,
+      "relative_depth": 1.0,
+      "delta_llm_minus_projected": 0.0027350427117198706,
+      "bootstrap_95ci": {
+        "point_estimate": 0.0027350427117198706,
+        "confidence": 0.95,
+        "lower": -0.00649572629481554,
+        "upper": 0.011965811252593994,
+        "resamples": 10000,
+        "bootstrap_seed": 0
+      }
+    }
+  }
+}
