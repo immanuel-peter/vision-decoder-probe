@@ -7,7 +7,11 @@ Every parent passes `vdp.parity` (`output_hidden_states` + causal invariance) an
 ## E1 · Residual-Stream Probes
 
 - **What:** Capture image-token hidden states after 8 even relative decoder depths (`llm@0.125` … `llm@1.0`) plus `projected`, mapped to a square raster grid.
-- **Axes:** Recognition (ImageNet-100 1% & 100%, `pool4`, attention readout, 512-d matched PCA + channel standardization), Geometry (DIODE depth `d1` & normals `mean_deg`, KITTI depth `d1`, unpooled multiscale head, 512-d matched PCA), Cross-view (NAVI `recall@2cm`, ScanNet `recall@10px`, SPair-71k `PCK@0.1`, training-free Probe3D), Occlusion (ImageNet-100 50% kept, fixed clean readout).
+- **Axes:**
+  - Recognition: ImageNet-100 (1% & 100%), `pool4`, attention readout, 512-d matched PCA + channel standardization.
+  - Geometry: DIODE depth (`d1`) & normals (`mean_deg`), KITTI depth (`d1`), unpooled multiscale head, 512-d matched PCA.
+  - Cross-view: NAVI (`recall@2cm`), ScanNet (`recall@10px`), SPair-71k (`PCK@0.1`), training-free Probe3D.
+  - Occlusion: ImageNet-100 50% kept, fixed clean readout.
 - **Metric:** `Δ(k) = score[llm@k] − score[projected]` across 3 seeds with 10,000-resample 95% paired bootstrap CIs.
 - **Run:** `vdp.extract` → `vtb.probe_run`, `vdp.geometry_run`, `vdp.correspondence_run`, `vdp.perturbation_run` → `scripts/summarize_e1.py`.
 
@@ -29,5 +33,8 @@ Every parent passes `vdp.parity` (`output_hidden_states` + causal invariance) an
 
 - **What:** Drop visual tokens from prefill on the E3 clean test set and stem at keep rates `75%`, `50%`, `25%`, and `10%` (preserving original 2D RoPE / M-RoPE positions for kept tokens).
 - **Rules:** `random` (3 seeds), `uniform` (2D strided grid), and `edges_first` (outer border rings dropped first).
-- **Metrics:** `KL(p_full || p_pruned)` over the full vocabulary at the final stem token, top-1 next-token agreement, 100-class accuracy retention, and Tower spectral redundancy (`normalized_effective_rank = erank / N`, pairwise cosine, PCA-95 dim fraction) at `projected`.
+- **Metrics:**
+  - `KL(p_full || p_pruned)` over the full vocabulary at the final stem token.
+  - Top-1 next-token agreement and 100-class accuracy retention.
+  - Tower spectral redundancy at `projected` (`normalized_effective_rank = erank / N`, pairwise cosine, PCA-95 dim fraction).
 - **Run:** `uv run python -m vdp.prune --parent <slug> ...`
