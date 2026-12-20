@@ -32,7 +32,7 @@ uv sync --group dev
 
 ## Results & Figures
 
-Measurements live in the private Hugging Face Dataset [`immanuelpeter/vdp-results`](https://huggingface.co/datasets/immanuelpeter/vdp-results), never in Git.
+Measurements live in the private Hugging Face Dataset [`immanuelpeter/vdp-results`](https://huggingface.co/datasets/immanuelpeter/vdp-results).
 
 ```bash
 hf download immanuelpeter/vdp-results --type dataset --include 'results/*' --local-dir .
