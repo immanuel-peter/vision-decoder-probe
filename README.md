@@ -32,10 +32,10 @@ uv sync --group dev
 
 ## Results & Figures
 
-Measurements live in the private Hugging Face Dataset [`immanuelpeter/vision-decoder-probe-results`](https://huggingface.co/datasets/immanuelpeter/vision-decoder-probe-results), never in Git.
+Measurements live in the private Hugging Face Dataset [`immanuelpeter/vdp-results`](https://huggingface.co/datasets/immanuelpeter/vdp-results), never in Git.
 
 ```bash
-hf download immanuelpeter/vision-decoder-probe-results --type dataset --include 'results/*' --local-dir .
+hf download immanuelpeter/vdp-results --type dataset --include 'results/*' --local-dir .
 uv run --with matplotlib python scripts/figures.py
 ```
 
