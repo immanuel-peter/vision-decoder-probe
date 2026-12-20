@@ -1,0 +1,33 @@
+# Experiments
+
+All four experiments read a single BF16 prefill pass with zero generated tokens. Image tokens sit after a fixed parent prefix and before any user text, so E1/E2 image-token states are prompt-free (verified by causal-invariance parity).
+
+Every parent passes `vdp.parity` (`output_hidden_states` + causal invariance) and `scripts/check_projected_parity.py` (against `vtb`) before extraction.
+
+## E1 · Residual-Stream Probes
+
+- **What:** Capture image-token hidden states after 8 even relative decoder depths (`llm@0.125` … `llm@1.0`) plus `projected`, mapped to a square raster grid.
+- **Axes:** Recognition (ImageNet-100 1% & 100%, `pool4`, attention readout, 512-d matched PCA + channel standardization), Geometry (DIODE depth `d1` & normals `mean_deg`, KITTI depth `d1`, unpooled multiscale head, 512-d matched PCA), Cross-view (NAVI `recall@2cm`, ScanNet `recall@10px`, SPair-71k `PCK@0.1`, training-free Probe3D), Occlusion (ImageNet-100 50% kept, fixed clean readout).
+- **Metric:** `Δ(k) = score[llm@k] − score[projected]` across 3 seeds with 10,000-resample 95% paired bootstrap CIs.
+- **Run:** `vdp.extract` → `vtb.probe_run`, `vdp.geometry_run`, `vdp.correspondence_run`, `vdp.perturbation_run` → `scripts/summarize_e1.py`.
+
+## E2 · Shared-Context Cross-View
+
+- **What:** Run two views of the same scene (NAVI, ScanNet, SPair-71k) in **one shared context** (`[prefix, imgA, imgB]`) vs. **two separate contexts**, probing correspondence at all 8 decoder depths.
+- **Control:** Swapped image order (`[prefix, imgB, imgA]`) to measure causal order asymmetry.
+- **Metric:** `gain(k) = corr[1 ctx] − corr[2 ctx]` with 95% paired bootstrap CIs.
+- **Run:** `uv run python -m vdp.context --parent <slug> --datasets navi scannet spair ...`
+
+## E3 · First-Token & Summed Logit Readout
+
+- **What:** Prefill ImageNet-100 test images (0%, 25%, 50% occlusion) followed by the fixed stem `"This is a photo of a"` and score next-token logits over the 100 class names without sampling.
+- **Control:** Multi-token class names use exact summed log-probabilities over the full name (reusing the `[prefix + image + stem]` KV cache).
+- **Metric:** `gap = acc[summed log-prob] − acc[probe]` (vs. both `projected` and `llm@1.0`) with 95% paired bootstrap CIs.
+- **Run:** `uv run python -m vdp.readout --parent <slug> ...`
+
+## E4 · KV-Cache Visual-Token Pruning
+
+- **What:** Drop visual tokens from prefill on the E3 clean test set and stem at keep rates `75%`, `50%`, `25%`, and `10%` (preserving original 2D RoPE / M-RoPE positions for kept tokens).
+- **Rules:** `random` (3 seeds), `uniform` (2D strided grid), and `edges_first` (outer border rings dropped first).
+- **Metrics:** `KL(p_full || p_pruned)` over the full vocabulary at the final stem token, top-1 next-token agreement, 100-class accuracy retention, and Tower spectral redundancy (`normalized_effective_rank = erank / N`, pairwise cosine, PCA-95 dim fraction) at `projected`.
+- **Run:** `uv run python -m vdp.prune --parent <slug> ...`
