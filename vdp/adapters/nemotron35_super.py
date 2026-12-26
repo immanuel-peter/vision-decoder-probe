@@ -165,7 +165,7 @@ class Nemotron35SuperAdapter:
 
     def _condition_pixels(self, pixel_values: torch.Tensor) -> torch.Tensor:
         assert self._norm_mean is not None and self._norm_std is not None
-        return (pixel_values.float() - self._norm_mean) / self._norm_std
+        return (pixel_values.to(self._norm_mean.device).float() - self._norm_mean) / self._norm_std
 
     @torch.inference_mode()
     def forward_prefill(

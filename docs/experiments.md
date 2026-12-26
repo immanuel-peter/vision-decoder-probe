@@ -13,7 +13,7 @@ Every parent passes `vdp.parity` (`output_hidden_states` + causal invariance) an
   - Cross-view: NAVI (`recall@2cm`), ScanNet (`recall@10px`), SPair-71k (`PCK@0.1`), training-free Probe3D.
   - Occlusion: ImageNet-100 50% kept, fixed clean readout.
 - **Metric:** `Δ(k) = score[llm@k] − score[projected]` across 3 seeds with 10,000-resample 95% paired bootstrap CIs.
-- **Channel-scaling control:** The recognition probes standardize channels; the published geometry probes and cross-view matching do not. `scripts/run_scaling.sh <slug>` reruns the six spatial tests with standardized channels (geometry: training split statistics; matching: statistics over every view in the dataset) and writes `results/<slug>_scaling/summary.json`.
+- **Channel-scaling control:** The recognition probes standardize channels; the published geometry probes and cross-view matching do not. `scripts/run_scaling.sh <slug>` reruns the six spatial tests with standardized channels (geometry: training split statistics; matching: statistics over every view in the dataset) and writes `results/<slug>_scaling/summary.json`. Set `DEVICE=auto` to split a model too large for one GPU across all visible GPUs.
 - **Run:** `vdp.extract` → `vtb.probe_run`, `vdp.geometry_run`, `vdp.correspondence_run`, `vdp.perturbation_run` → `scripts/summarize_e1.py`.
 
 ## E2 · Shared-Context Cross-View

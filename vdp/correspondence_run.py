@@ -195,10 +195,11 @@ def main(argv: list[str] | None = None) -> None:
     schedule = DepthSchedule(adapter.spec.num_layers, args.depths)
     layer_indices = schedule.layer_indices()
     adapter.load(max_layer=max(layer_indices))
+    score_device = default_device() if device == "auto" else device
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     score_args = argparse.Namespace(
-        device=device,
+        device=score_device,
         resolution=adapter.resolution,
         evaluation_side=args.evaluation_side,
         num_correspondences=args.num_correspondences,
@@ -222,7 +223,7 @@ def main(argv: list[str] | None = None) -> None:
         scalings = {"raw": None}
         concentration = None
         if args.standardize_channels:
-            scalings["standardized"], concentration = _channel_stats(bank, device)
+            scalings["standardized"], concentration = _channel_stats(bank, score_device)
 
         scaled_rows: dict[str, list[dict]] = {name: [] for name in scalings}
         score_start = time.perf_counter()

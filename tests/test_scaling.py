@@ -6,6 +6,7 @@ import pytest
 import torch
 
 from vdp import correspondence_run, geometry_run
+from vdp.adapters import get_adapter
 from vdp.correspondence_run import _channel_stats, _standardize
 from vdp.sink import DecoderBatch, VtbFeatureSink
 
@@ -96,6 +97,20 @@ def test_matching_recovers_positions_hidden_by_one_large_channel(run_matching):
         return next(c["pck_0.1"] for c in payload["cells"] if c["stage"] == "llm")
 
     assert score(both["spair"]) < score(both["spair_standardized"]) == 1.0
+
+
+def test_matching_scores_on_one_device_when_the_model_is_split(run_matching, monkeypatch):
+    monkeypatch.setattr(correspondence_run, "default_device", lambda: "cpu")
+    split = run_matching("split", "--standardize-channels", "--device", "auto")
+    single = run_matching("single", "--standardize-channels")
+    assert {k: v["measurements"] for k, v in split.items()} == {k: v["measurements"] for k, v in single.items()}
+
+
+@pytest.mark.parametrize("slug", ["nemotron35_bolt", "nemotron35_super"])
+def test_pixels_follow_the_vision_tower_device(slug):
+    adapter = get_adapter(slug)(device="auto")
+    adapter._norm_mean = adapter._norm_std = torch.ones(1, 3, 1, 1, device="meta")
+    assert adapter._condition_pixels(torch.zeros(1, 3, 4, 4)).device.type == "meta"
 
 
 def test_geometry_probe_records_and_applies_standardization(tmp_path):
