@@ -8,7 +8,7 @@ from pathlib import Path
 import torch
 from vtb import cache, geometry, geometry_run, probe
 from vtb.bootstrap import paired_metric_bootstrap
-from vtb.probe_run import feature_provenance, fit_reducer, split_indices
+from vtb.probe_run import feature_provenance, fit_reducer, reducer_method, split_indices
 
 from vdp.sink import DecoderBatch
 
@@ -37,6 +37,7 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--head", default="multiscale", choices=("multiscale", "linear"))
     ap.add_argument("--width", type=int, default=512)
     ap.add_argument("--match-capacity", action="store_true")
+    ap.add_argument("--standardize-channels", action="store_true", help="standardize training channels before matched PCA")
     ap.add_argument("--epochs", type=int, default=10)
     ap.add_argument("--batch-size", type=int, default=8)
     ap.add_argument(
@@ -55,6 +56,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> None:
     args = build_parser().parse_args(argv)
+    method = reducer_method(standardize_channels=args.standardize_channels, matched=args.match_capacity)
     args.max_depth = geometry_run.depth_range(args.targets, args.max_depth)
     scenes = geometry_run.manifest(args.targets).get("scenes", {})
     headline, higher_is_better = geometry_run.SELECTION[args.task]
@@ -75,7 +77,7 @@ def main(argv: list[str] | None = None) -> None:
         split = split_indices(len(order))
 
         if args.match_capacity:
-            reducer = fit_reducer(batch.tokens.float(), split, args.width)
+            reducer = fit_reducer(batch.tokens.float(), split, args.width, standardize_channels=args.standardize_channels)
             batch = replace(batch, tokens=reducer(batch.tokens.float()))
 
         features = geometry.batch_dense_maps(batch).float()
@@ -161,6 +163,7 @@ def main(argv: list[str] | None = None) -> None:
         "device": args.device,
         "batch_size": args.batch_size,
         "capacity_matched": args.match_capacity,
+        "method": method,
         "width": args.width,
         "head": args.head,
         "epochs": args.epochs,
