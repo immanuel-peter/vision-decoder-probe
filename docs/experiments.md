@@ -2,7 +2,7 @@
 
 All four experiments read a single BF16 prefill pass with zero generated tokens. Image tokens sit after a fixed parent prefix and before any user text, so E1/E2 image-token states are prompt-free (verified by causal-invariance parity).
 
-Every parent passes `vdp.parity` (`output_hidden_states` + causal invariance) and `scripts/check_projected_parity.py` (against `vtb`) before extraction.
+Every parent passes `vdp.parity` (`output_hidden_states` + causal invariance) and `scripts/check_projected_parity.py` (against `vtb`) before extraction, except that Nemotron 3 Omni fails the causal-invariance check in BF16 (first over tolerance at layer 6, by 0.016). This is rounding: the largest leak over its first 13 layers is about 10 in BF16, 1e-5 in float32, and exactly 0 in float64.
 
 ## E1 · Residual-Stream Probes
 
