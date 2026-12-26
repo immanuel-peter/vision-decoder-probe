@@ -8,3 +8,4 @@ figures/
 results/
 *.safetensors
 .DS_Store
+tmp/
