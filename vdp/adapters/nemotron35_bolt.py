@@ -10,7 +10,6 @@ import torch.nn.functional as F
 from PIL import Image
 from torch import nn
 from transformers import AutoModelForCausalLM, AutoTokenizer
-from transformers.models.nemotron_h.modeling_nemotron_h import mamba2_chunk_scan
 from vtb.adapters.common import default_device
 from vtb.adapters.nemotron35 import BOLT, DOWNSAMPLE, PATCH_SIZE, Preprocess
 
@@ -22,6 +21,7 @@ from vdp.adapters.nemotron3_omni import (
     IMG_START_TOKEN_ID,
     NEWLINE_TOKEN_ID,
     USER_TOKEN_ID,
+    _patch_mamba_prefill,
 )
 from vdp.adapters.qwen3_8 import _locate_spans
 from vdp.types import ParentSpec, PreparedBatch
@@ -84,81 +84,6 @@ def _ensure_rmsnorm_gated_fallback() -> None:
     sys.modules["mamba_ssm.ops.triton.layernorm_gated"].rmsnorm_fn = rmsnorm_fn  # type: ignore[attr-defined]
 
 
-def _patch_bolt_mamba_prefill(model: Any) -> None:
-    """Fix inter-chunk causal sum dim bug in Bolt's remote torch_forward via transformers mamba2_chunk_scan."""
-    nh_mod = sys.modules[model.language_model.model.__class__.__module__]
-    mixer_cls = getattr(nh_mod, "NemotronHMamba2Mixer", None)
-    if mixer_cls is None or getattr(mixer_cls.torch_forward, "_vdp_fixed", False):
-        return
-    orig_torch_forward = mixer_cls.torch_forward
-
-    def fixed_torch_forward(
-        self: Any,
-        input_states: torch.Tensor,
-        cache_params: Any = None,
-        attention_mask: torch.Tensor | None = None,
-    ) -> torch.Tensor:
-        if cache_params is not None and cache_params.has_previous_state:
-            return orig_torch_forward(
-                self, input_states, cache_params=cache_params, attention_mask=attention_mask
-            )
-        batch_size, seq_len, _ = input_states.shape
-        dtype = input_states.dtype
-        if attention_mask is not None and not torch.all(attention_mask == 1):
-            input_states = (input_states * attention_mask[:, :, None]).to(dtype)
-        projected_states = self.in_proj(input_states)
-        d_mlp = (
-            projected_states.shape[-1]
-            - 2 * self.intermediate_size
-            - 2 * self.n_groups * self.ssm_state_size
-            - self.num_heads
-        ) // 2
-        _, _, gate, hidden_states, dt = projected_states.split(
-            [d_mlp, d_mlp, self.intermediate_size, self.conv_dim, self.num_heads], dim=-1
-        )
-        hidden_states_t = hidden_states.transpose(1, 2)
-        if cache_params is not None:
-            conv_state = F.pad(hidden_states_t, (self.conv_kernel_size - hidden_states_t.shape[-1], 0))
-            cache_params.conv_states[self.layer_idx].copy_(conv_state)
-        hidden_states = self.act(self.conv1d(hidden_states_t)[..., :seq_len].transpose(1, 2))
-        if attention_mask is not None and not torch.all(attention_mask == 1):
-            hidden_states = (hidden_states * attention_mask[:, :, None]).to(dtype)
-        hidden_states, b_mat, c_mat = torch.split(
-            hidden_states,
-            [
-                self.intermediate_size,
-                self.n_groups * self.ssm_state_size,
-                self.n_groups * self.ssm_state_size,
-            ],
-            dim=-1,
-        )
-        a_mat = -torch.exp(self.A_log.float())
-        scan_out = mamba2_chunk_scan(
-            hidden_states.reshape(batch_size, seq_len, self.num_heads, self.head_dim),
-            dt,
-            a_mat,
-            b_mat.reshape(batch_size, seq_len, self.n_groups, self.ssm_state_size),
-            c_mat.reshape(batch_size, seq_len, self.n_groups, self.ssm_state_size),
-            chunk_size=self.chunk_size,
-            D=self.D,
-            dt_bias=self.dt_bias,
-            dt_softplus=True,
-            dt_limit=(self.time_step_min, float("inf")),
-            return_final_states=cache_params is not None,
-        )
-        if cache_params is not None:
-            y, final_state = scan_out
-            cache_params.ssm_states[self.layer_idx].copy_(final_state)
-        else:
-            y = scan_out
-        y = y.reshape(batch_size, seq_len, -1)
-        scan_output = self.norm(y, gate)
-        return self.out_proj(scan_output.to(dtype))
-
-    fixed_torch_forward._vdp_fixed = True  # type: ignore[attr-defined]
-    mixer_cls.torch_forward = fixed_torch_forward
-
-
 @register_adapter("nemotron35_bolt")
 class Nemotron35BoltAdapter:
     """Adapter for nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16 (C-RADIOv4-H + NemotronHPuzzle)."""
@@ -217,7 +142,7 @@ class Nemotron35BoltAdapter:
         if self.device != "auto":
             self.model.to(self.device)
 
-        _patch_bolt_mamba_prefill(self.model)
+        _patch_mamba_prefill(sys.modules[self.model.language_model.model.__class__.__module__])
 
         target_device = next(self.model.vision_model.parameters()).device
         self._norm_mean = torch.tensor(
