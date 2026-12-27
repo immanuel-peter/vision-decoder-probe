@@ -17,8 +17,6 @@ uv sync --group dev
 | **E3 · First-token readout** | How much of what a linear probe finds does zero-shot next-token readout extract? | ImageNet-100 (0%, 25%, 50% occlusion) |
 | **E4 · KV-cache pruning** | How much visual-token pruning does each parent tolerate vs. Tower redundancy? | ImageNet-100 (random, uniform, edges-first) |
 
-See [docs/experiments.md](docs/experiments.md) for protocols, controls, and CLI entry points.
-
 ## Roster
 
 | Parent | Slug | Role | Source |
@@ -47,7 +45,6 @@ uv run --with matplotlib python scripts/figures.py
 vdp/       # parent adapters, hooks, E1-E4 runners, parity gatekeeper, vtb cache sink
 scripts/   # phase runners, E1 summarizer, prefix ablation, blog figures
 tests/     # hooks, token-map, parity, causal invariance, and pruning tests
-docs/      # experiment protocols (E1-E4)
 ```
 
 ## Tests
