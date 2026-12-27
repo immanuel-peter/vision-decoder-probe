@@ -1,8 +1,13 @@
 # Experiments
 
-All four experiments read a single BF16 prefill pass with zero generated tokens. Image tokens sit after a fixed parent prefix and before any user text, so E1/E2 image-token states are prompt-free (verified by causal-invariance parity).
+All four experiments read a single BF16 prefill pass with zero generated tokens. Image tokens sit after a fixed parent prefix and before any user text, so E1/E2 image-token states are prompt-free (checked by causal-invariance parity, see below).
 
-Every parent passes `vdp.parity` (`output_hidden_states` + causal invariance) and `scripts/check_projected_parity.py` (against `vtb`) before extraction, except that Nemotron 3 Omni fails the causal-invariance check in BF16 (first over tolerance at layer 6, by 0.016). This is rounding: the largest leak over its first 13 layers is about 10 in BF16, 1e-5 in float32, and exactly 0 in float64.
+Before extraction, every parent passes the `output_hidden_states` check in `vdp.parity` and `scripts/check_projected_parity.py` (against `vtb`). Four parents fail the causal-invariance check in BF16: Nemotron 3 Omni, Nemotron 3.5 Bolt, Nemotron 3.5 Super, and Qwen4. Follow-up runs point to rounding, not a leak from later tokens:
+
+- **Nemotron 3 Omni:** the largest leak over its first 13 layers is about 10 in BF16, 1e-5 in float32, and exactly 0 in float64.
+- **Nemotron 3.5 Bolt:** the gap at the last layer, relative to the norm of the image tokens, falls from 0.19 in BF16 to 6e-6 in float32.
+- **Nemotron 3.5 Super:** the same gap is 0.63 in BF16, 0.45 in float32, and 2e-5 in float32 without the fused GPU kernels.
+- **Qwen4:** the same gap is 0.43 in BF16, 0.20 in float32, and 9e-4 in float32 with expert choices held fixed. Rounding flips nearly tied expert choices, which magnifies the gap.
 
 ## E1 · Residual-Stream Probes
 
@@ -13,7 +18,7 @@ Every parent passes `vdp.parity` (`output_hidden_states` + causal invariance) an
   - Cross-view: NAVI (`recall@2cm`), ScanNet (`recall@10px`), SPair-71k (`PCK@0.1`), training-free Probe3D.
   - Occlusion: ImageNet-100 50% kept, fixed clean readout.
 - **Metric:** `Δ(k) = score[llm@k] − score[projected]` across 3 seeds with 10,000-resample 95% paired bootstrap CIs.
-- **Channel-scaling control:** The recognition probes standardize channels; the published geometry probes and cross-view matching do not. `scripts/run_scaling.sh <slug>` reruns the six spatial tests with standardized channels (geometry: training split statistics; matching: statistics over every view in the dataset) and writes `results/<slug>_scaling/summary.json`. Set `DEVICE=auto` to split a model too large for one GPU across all visible GPUs.
+- **Channel-scaling control:** The recognition probes standardize channels; the published geometry probes and cross-view matching do not. `scripts/run_scaling.sh <slug>` reruns the six spatial tests with standardized channels (geometry: training split statistics; matching: statistics over every view in the dataset) and writes `results/<slug>_scaling/summary.json`. Set `DEVICE=auto` to split a model too large for one GPU across all visible GPUs. All 48 last-layer drops (8 parents, 6 tests) stay clearly below the projector, but many drops in the first half of the decoder shrink or reverse. The intervals don't cover probe-training noise: in Bolt's DIODE depth rerun, switching between two nearly tied learning rates moved scores by up to 0.016.
 - **Run:** `vdp.extract` → `vtb.probe_run`, `vdp.geometry_run`, `vdp.correspondence_run`, `vdp.perturbation_run` → `scripts/summarize_e1.py`.
 
 ## E2 · Shared-Context Cross-View
