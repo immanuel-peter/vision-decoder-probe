@@ -93,7 +93,6 @@ def _prefill_with_cache(adapter: ParentAdapter, batch: Any) -> tuple[torch.Tenso
     elif adapter.spec.slug in ("nemotron35_bolt", "nemotron35_super"):
         input_ids = batch.model_inputs["input_ids"].to(target_device)
         attention_mask = batch.model_inputs["attention_mask"].to(target_device)
-        image_flags = batch.model_inputs["image_flags"].to(target_device)
         pixel_values = adapter._condition_pixels(
             batch.model_inputs["pixel_values"].to(device=target_device, dtype=torch.float32)
         )
@@ -111,7 +110,6 @@ def _prefill_with_cache(adapter: ParentAdapter, batch: Any) -> tuple[torch.Tenso
             input_ids=input_ids,
             attention_mask=attention_mask,
             pixel_values=pixel_values,
-            image_flags=image_flags,
             use_cache=True,
             return_dict=True,
             **extra_kwargs,

@@ -113,6 +113,40 @@ def _extract_view_bank(
     return bank, time.perf_counter() - started
 
 
+def _top_share(values: torch.Tensor, count: int) -> float:
+    return round((values.topk(min(count, len(values))).values.sum() / values.sum()).item(), 6)
+
+
+@torch.inference_mode()
+def _channel_stats(
+    bank: dict[Any, dict[tuple[str, int], torch.Tensor]], device: str
+) -> tuple[dict[tuple[str, int], tuple[torch.Tensor, torch.Tensor]], dict[str, dict]]:
+    """Per-stage channel mean and std over every token in the view bank, plus how concentrated the channels are."""
+    scalers, concentration = {}, {}
+    for key in next(iter(bank.values())):
+        count, total, square = 0, 0.0, 0.0
+        for entry in bank.values():
+            tokens = entry[key].to(device).double()
+            count += len(tokens)
+            total = total + tokens.sum(dim=0)
+            square = square + tokens.square().sum(dim=0)
+        mean = total / count
+        variance = (square - count * mean.square()).clamp_min(0) / (count - 1)
+        scalers[key] = (mean.float(), variance.sqrt().clamp_min(1e-6).float())
+        concentration[f"{key[0]}:{key[1]}"] = {
+            "channels": len(mean),
+            "energy_top1": _top_share(square, 1),
+            "energy_top10": _top_share(square, 10),
+            "variance_top1": _top_share(variance, 1),
+            "variance_top10": _top_share(variance, 10),
+        }
+    return scalers, concentration
+
+
+def _standardize(tokens: torch.Tensor, mean: torch.Tensor, scale: torch.Tensor) -> torch.Tensor:
+    return (tokens.to(mean.device).float() - mean) / scale
+
+
 def _pair_bootstrap(rows: list[dict], first_key: str, second_key: str, metric: str, resamples: int) -> dict:
     paired = [
         (row["cells"][first_key][metric], row["cells"][second_key][metric])
@@ -140,6 +174,7 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--evaluation-side", type=int, default=64)
     ap.add_argument("--num-correspondences", type=int, default=1000)
     ap.add_argument("--resamples", type=int, default=10_000)
+    ap.add_argument("--standardize-channels", action="store_true", help="also score channel-standardized features")
     ap.add_argument("--device", default=None)
     return ap
 
@@ -160,10 +195,11 @@ def main(argv: list[str] | None = None) -> None:
     schedule = DepthSchedule(adapter.spec.num_layers, args.depths)
     layer_indices = schedule.layer_indices()
     adapter.load(max_layer=max(layer_indices))
+    score_device = default_device() if device == "auto" else device
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     score_args = argparse.Namespace(
-        device=device,
+        device=score_device,
         resolution=adapter.resolution,
         evaluation_side=args.evaluation_side,
         num_correspondences=args.num_correspondences,
@@ -184,66 +220,79 @@ def main(argv: list[str] | None = None) -> None:
             include_projected=True,
         )
 
-        rows = []
+        scalings = {"raw": None}
+        concentration = None
+        if args.standardize_channels:
+            scalings["standardized"], concentration = _channel_stats(bank, score_device)
+
+        scaled_rows: dict[str, list[dict]] = {name: [] for name in scalings}
         score_start = time.perf_counter()
         for index in range(len(dataset)):
             instance = dataset[index]
             k0, k1 = pair_keys[index]
-            pair_features = {
-                stage_layer: (bank[k0][stage_layer], bank[k1][stage_layer])
-                for stage_layer in bank[k0]
-            }
-            cells = vtb_corr.score_pair(dataset_name, instance, pair_features, score_args)
-            row = {"pair_id": instance["id"], "cells": cells}
-            for key in ("angle", "class", "viewpoint"):
-                if key in instance:
-                    row[key] = instance[key]
-            rows.append(row)
+            for name, scalers in scalings.items():
+                pair_features = {
+                    stage_layer: tuple(
+                        bank[k][stage_layer] if scalers is None else _standardize(bank[k][stage_layer], *scalers[stage_layer])
+                        for k in (k0, k1)
+                    )
+                    for stage_layer in bank[k0]
+                }
+                cells = vtb_corr.score_pair(dataset_name, instance, pair_features, score_args)
+                row = {"pair_id": instance["id"], "cells": cells}
+                for key in ("angle", "class", "viewpoint"):
+                    if key in instance:
+                        row[key] = instance[key]
+                scaled_rows[name].append(row)
             if (index + 1) % 250 == 0 or index + 1 == len(dataset):
                 print(f"scored {index + 1}/{len(dataset)} pairs", flush=True)
         score_seconds = time.perf_counter() - score_start
 
-        summary_cells = vtb_corr.summarise(dataset_name, rows)
-        primary_metric = PRIMARY[dataset_name]
-        proj_key = f"projected:{adapter.spec.num_layers}"
-        deltas_vs_projected = {}
-        for layer_idx in layer_indices:
-            llm_key = f"llm:{layer_idx}"
-            boot = _pair_bootstrap(rows, llm_key, proj_key, primary_metric, args.resamples)
-            deltas_vs_projected[f"llm@L{layer_idx}"] = {
-                "layer_index": layer_idx,
-                "relative_depth": layer_idx / adapter.spec.num_layers,
-                "metric": primary_metric,
-                "delta_llm_minus_projected": boot["point_estimate"],
-                "bootstrap_95ci": boot,
-            }
+        for scaling, rows in scaled_rows.items():
+            suffix = "" if scaling == "raw" else f"_{scaling}"
+            summary_cells = vtb_corr.summarise(dataset_name, rows)
+            primary_metric = PRIMARY[dataset_name]
+            proj_key = f"projected:{adapter.spec.num_layers}"
+            deltas_vs_projected = {}
+            for layer_idx in layer_indices:
+                llm_key = f"llm:{layer_idx}"
+                boot = _pair_bootstrap(rows, llm_key, proj_key, primary_metric, args.resamples)
+                deltas_vs_projected[f"llm@L{layer_idx}"] = {
+                    "layer_index": layer_idx,
+                    "relative_depth": layer_idx / adapter.spec.num_layers,
+                    "metric": primary_metric,
+                    "delta_llm_minus_projected": boot["point_estimate"],
+                    "bootstrap_95ci": boot,
+                }
 
-        payload = {
-            "dataset": dataset_name,
-            "parent": args.parent,
-            "model_id": adapter.spec.model_id,
-            "revision": adapter.spec.revision,
-            "resolution": adapter.resolution,
-            "batch_size": args.batch_size,
-            "evaluation_side": args.evaluation_side,
-            "num_correspondences": args.num_correspondences,
-            "pairs": len(rows),
-            "unique_views": len(views),
-            "extract_seconds": round(extract_seconds, 2),
-            "score_seconds": round(score_seconds, 2),
-            "primary_metric": primary_metric,
-            "cells": summary_cells,
-            "deltas_vs_projected": deltas_vs_projected,
-            "measurements": rows,
-        }
-        out_path = args.out_dir / f"{args.parent}_correspondence_{dataset_name}.json"
-        out_path.write_text(json.dumps(payload, indent=2, allow_nan=True) + "\n")
-        for cell in summary_cells:
-            print(
-                f"{cell['stage']:>9} L{cell['layer_index']:02d}  {primary_metric}={cell[primary_metric]:.4f}",
-                flush=True,
-            )
-        print(f"wrote {out_path}", flush=True)
+            payload = {
+                "dataset": dataset_name,
+                "parent": args.parent,
+                "model_id": adapter.spec.model_id,
+                "revision": adapter.spec.revision,
+                "channel_scaling": scaling,
+                "resolution": adapter.resolution,
+                "batch_size": args.batch_size,
+                "evaluation_side": args.evaluation_side,
+                "num_correspondences": args.num_correspondences,
+                "pairs": len(rows),
+                "unique_views": len(views),
+                "channel_concentration": concentration,
+                "extract_seconds": round(extract_seconds, 2),
+                "score_seconds": round(score_seconds, 2),
+                "primary_metric": primary_metric,
+                "cells": summary_cells,
+                "deltas_vs_projected": deltas_vs_projected,
+                "measurements": rows,
+            }
+            out_path = args.out_dir / f"{args.parent}_correspondence_{dataset_name}{suffix}.json"
+            out_path.write_text(json.dumps(payload, indent=2, allow_nan=True) + "\n")
+            for cell in summary_cells:
+                print(
+                    f"{cell['stage']:>9} L{cell['layer_index']:02d}  {scaling} {primary_metric}={cell[primary_metric]:.4f}",
+                    flush=True,
+                )
+            print(f"wrote {out_path}", flush=True)
         del bank
 
 

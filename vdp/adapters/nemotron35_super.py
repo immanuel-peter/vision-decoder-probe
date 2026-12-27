@@ -121,7 +121,6 @@ class Nemotron35SuperAdapter:
 
         flat_images = [img for row in images_per_row for img in row]
         pixel_values = torch.stack([self._preprocess(img) for img in flat_images], dim=0)
-        image_flags = torch.ones((len(flat_images), 1), dtype=torch.long)
 
         prefix_ids = [IM_START_TOKEN_ID, USER_TOKEN_ID, NEWLINE_TOKEN_ID]
         suffix_ids = (
@@ -138,7 +137,6 @@ class Nemotron35SuperAdapter:
                 "input_ids": input_ids,
                 "attention_mask": attention_mask,
                 "pixel_values": pixel_values,
-                "image_flags": image_flags,
             },
             spans=spans,
             prefix_token_ids=list(prefix_ids),
@@ -165,7 +163,7 @@ class Nemotron35SuperAdapter:
 
     def _condition_pixels(self, pixel_values: torch.Tensor) -> torch.Tensor:
         assert self._norm_mean is not None and self._norm_std is not None
-        return (pixel_values.float() - self._norm_mean) / self._norm_std
+        return (pixel_values.to(self._norm_mean.device).float() - self._norm_mean) / self._norm_std
 
     @torch.inference_mode()
     def forward_prefill(
@@ -178,7 +176,6 @@ class Nemotron35SuperAdapter:
         target_device = next(self.model.parameters()).device
         input_ids = batch.model_inputs["input_ids"].to(target_device)
         attention_mask = batch.model_inputs["attention_mask"].to(target_device)
-        image_flags = batch.model_inputs["image_flags"].to(target_device)
         pixel_values = self._condition_pixels(
             batch.model_inputs["pixel_values"].to(device=target_device, dtype=torch.float32)
         )
@@ -186,7 +183,6 @@ class Nemotron35SuperAdapter:
             input_ids=input_ids,
             attention_mask=attention_mask,
             pixel_values=pixel_values,
-            image_flags=image_flags,
             use_cache=False,
             output_hidden_states=output_hidden_states,
             return_dict=True,
