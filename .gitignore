@@ -9,4 +9,3 @@ results/
 *.safetensors
 .DS_Store
 tmp/
-/docs/
